@@ -1,0 +1,174 @@
+{
+  "app": {
+    "title": "Penilaian Kredit QRIS",
+    "subtitle": "Prototipe penilaian kelayakan kredit UMKM dari riwayat transaksi QRIS. Semua data adalah data sintetis.",
+    "language": "Bahasa"
+  },
+  "common": {
+    "next": "Lanjut",
+    "back": "Kembali",
+    "retry": "Coba lagi",
+    "loading": "Memuat…",
+    "error": "Terjadi kesalahan",
+    "serviceDown": "Layanan {{service}} tidak dapat dihubungi. Pastikan server sudah berjalan."
+  },
+  "steps": {
+    "data": "Pilih Data",
+    "merchant": "Info Merchant",
+    "result": "Hasil"
+  },
+  "dataset": {
+    "title": "Pilih jenis merchant",
+    "subtitle": "Setiap kartu adalah contoh usaha dengan pola penjualan yang berbeda. Pilih satu untuk membuat datanya.",
+    "groups": {
+      "standard": "Pola usaha",
+      "with_shock": "Usaha yang pernah tutup sementara"
+    },
+    "choose": "Pilih",
+    "generating": "Membuat data…",
+    "selected": "Terpilih",
+    "customize": {
+      "title": "Atur sendiri",
+      "comingSoon": "Pengaturan khusus (jenis usaha, skala, lokasi, penutupan) akan tersedia di tahap berikutnya."
+    },
+    "expected": {
+      "true": "Diperkirakan layak",
+      "false": "Diperkirakan tidak layak",
+      "ambiguous": "Kasus sulit"
+    },
+    "closure": "Tutup {{days}} hari sejak {{date}}",
+    "recovery": {
+      "full": "pulih penuh",
+      "partial": "pulih sebagian",
+      "none": "tidak buka lagi"
+    },
+    "preview": {
+      "title": "Ringkasan data",
+      "period": "Periode",
+      "transactions": "Jumlah transaksi",
+      "activeDays": "Hari berjualan",
+      "totalRevenue": "Total penjualan",
+      "avgDaily": "Rata-rata per hari jualan",
+      "download": "Unduh CSV",
+      "sample": "Contoh transaksi",
+      "date": "Tanggal",
+      "amount": "Jumlah",
+      "reference": "No. referensi"
+    }
+  },
+  "archetypes": {
+    "steady": {
+      "name": "Stabil",
+      "desc": "Penjualan harian konsisten sepanjang tahun."
+    },
+    "growing": {
+      "name": "Bertumbuh",
+      "desc": "Penjualan naik perlahan dari bulan ke bulan."
+    },
+    "declining": {
+      "name": "Menurun",
+      "desc": "Penjualan turun perlahan dari bulan ke bulan."
+    },
+    "volatile": {
+      "name": "Naik-turun",
+      "desc": "Penjualan harian sangat berubah-ubah."
+    },
+    "seasonal": {
+      "name": "Musiman",
+      "desc": "Stabil, dengan lonjakan menjelang Lebaran."
+    },
+    "event_based": {
+      "name": "Bazaar",
+      "desc": "Hanya berjualan saat ada acara; banyak hari tanpa penjualan."
+    }
+  },
+  "scales": {
+    "UMI": "Usaha mikro",
+    "UKE": "Usaha kecil",
+    "UME": "Usaha menengah"
+  },
+  "locations": {
+    "residential": "Perumahan",
+    "office_district": "Perkantoran",
+    "attraction": "Tempat wisata",
+    "market": "Pasar"
+  },
+  "merchant": {
+    "title": "Informasi merchant",
+    "subtitle": "Isi data dasar usaha, atau tekan \"Isi otomatis\".",
+    "autofill": "Isi otomatis",
+    "note": "Informasi ini hanya untuk ditampilkan. Penilaian saat ini hanya memakai riwayat transaksi.",
+    "fields": {
+      "businessName": "Nama usaha",
+      "ownerName": "Nama pemilik",
+      "businessType": "Jenis usaha",
+      "scale": "Skala usaha",
+      "location": "Lokasi",
+      "city": "Kota",
+      "yearsOperated": "Lama beroperasi (tahun)"
+    },
+    "errors": {
+      "required": "Wajib diisi",
+      "years": "Masukkan angka 0 sampai 100"
+    },
+    "run": "Jalankan penilaian"
+  },
+  "running": {
+    "title": "Sedang menilai…",
+    "steps": [
+      "Membaca transaksi",
+      "Menghitung pola penjualan",
+      "Menerapkan aturan penilaian"
+    ]
+  },
+  "result": {
+    "title": "Hasil penilaian",
+    "verdict": {
+      "eligible": "Layak",
+      "manual_review": "Perlu Ditinjau",
+      "not_eligible": "Tidak Layak",
+      "not_assessed": "Tidak Dapat Dinilai"
+    },
+    "verdictDesc": {
+      "eligible": "Pola transaksi merchant ini memenuhi semua syarat utama.",
+      "manual_review": "Sebagian syarat belum terpenuhi. Petugas perlu meninjau secara manual.",
+      "not_eligible": "Pola transaksi merchant ini belum memenuhi syarat.",
+      "not_assessed": "Data tidak cukup atau tidak valid untuk dinilai. Ini bukan nilai rendah."
+    },
+    "score": "Skor",
+    "asOf": "Dinilai per {{date}}",
+    "blockedBy": "Ditahan oleh: {{rules}}",
+    "waterfall": "Bagaimana skor terbentuk",
+    "rules": "Rincian penilaian",
+    "points": "{{points}} dari {{max}} poin",
+    "passed": "Lulus",
+    "failed": "Tidak lulus",
+    "notApplicable": "Tidak berlaku",
+    "blocker": "Penahan persetujuan",
+    "startOver": "Mulai lagi",
+    "placeholder": "Visual lengkap akan dibuat di tahap berikutnya.",
+    "start": "Titik awal (netral)"
+  },
+  "rules": {
+    "revenue_stability": {
+      "title": "Kestabilan penjualan",
+      "summary": "Apakah penjualan harian cukup stabil?"
+    },
+    "trend_direction": {
+      "title": "Arah tren",
+      "summary": "Apakah penjualan tidak menurun tajam?"
+    },
+    "shock_recovery": {
+      "title": "Pemulihan setelah tutup",
+      "summary": "Apakah usaha pulih setelah tutup sementara?"
+    },
+    "structural_irregularity_handling": {
+      "title": "Kontinuitas usaha",
+      "summary": "Apakah ada terlalu banyak hari tanpa penjualan?"
+    },
+    "recent_activity": {
+      "title": "Masih aktif",
+      "summary": "Apakah usaha masih berjualan akhir-akhir ini?"
+    }
+  }
+}

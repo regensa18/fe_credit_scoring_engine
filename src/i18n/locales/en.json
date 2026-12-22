@@ -1,0 +1,174 @@
+{
+  "app": {
+    "title": "QRIS Credit Scoring",
+    "subtitle": "A prototype that assesses MSME credit eligibility from QRIS transaction history. All data is synthetic.",
+    "language": "Language"
+  },
+  "common": {
+    "next": "Next",
+    "back": "Back",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "serviceDown": "The {{service}} service cannot be reached. Make sure the server is running."
+  },
+  "steps": {
+    "data": "Choose Data",
+    "merchant": "Merchant Info",
+    "result": "Result"
+  },
+  "dataset": {
+    "title": "Choose a merchant type",
+    "subtitle": "Each card is an example business with a different sales pattern. Choose one to generate its data.",
+    "groups": {
+      "standard": "Business patterns",
+      "with_shock": "Businesses that closed temporarily"
+    },
+    "choose": "Choose",
+    "generating": "Generating data…",
+    "selected": "Selected",
+    "customize": {
+      "title": "Customize",
+      "comingSoon": "Custom settings (business type, scale, location, closure) arrive in the next phase."
+    },
+    "expected": {
+      "true": "Expected eligible",
+      "false": "Expected not eligible",
+      "ambiguous": "Hard case"
+    },
+    "closure": "Closed {{days}} days from {{date}}",
+    "recovery": {
+      "full": "full recovery",
+      "partial": "partial recovery",
+      "none": "never reopened"
+    },
+    "preview": {
+      "title": "Data summary",
+      "period": "Period",
+      "transactions": "Transactions",
+      "activeDays": "Trading days",
+      "totalRevenue": "Total sales",
+      "avgDaily": "Average per trading day",
+      "download": "Download CSV",
+      "sample": "Sample transactions",
+      "date": "Date",
+      "amount": "Amount",
+      "reference": "Reference no."
+    }
+  },
+  "archetypes": {
+    "steady": {
+      "name": "Steady",
+      "desc": "Consistent daily sales all year."
+    },
+    "growing": {
+      "name": "Growing",
+      "desc": "Sales rise slowly month by month."
+    },
+    "declining": {
+      "name": "Declining",
+      "desc": "Sales fall slowly month by month."
+    },
+    "volatile": {
+      "name": "Volatile",
+      "desc": "Daily sales swing a lot."
+    },
+    "seasonal": {
+      "name": "Seasonal",
+      "desc": "Steady, with a peak before Lebaran."
+    },
+    "event_based": {
+      "name": "Bazaar",
+      "desc": "Sells only at events; many days without sales."
+    }
+  },
+  "scales": {
+    "UMI": "Micro business",
+    "UKE": "Small business",
+    "UME": "Medium business"
+  },
+  "locations": {
+    "residential": "Residential",
+    "office_district": "Office district",
+    "attraction": "Tourist attraction",
+    "market": "Market"
+  },
+  "merchant": {
+    "title": "Merchant information",
+    "subtitle": "Fill in the basic business details, or press \"Auto-fill\".",
+    "autofill": "Auto-fill",
+    "note": "This information is for display only. The assessment currently uses the transaction history alone.",
+    "fields": {
+      "businessName": "Business name",
+      "ownerName": "Owner name",
+      "businessType": "Business type",
+      "scale": "Business scale",
+      "location": "Location",
+      "city": "City",
+      "yearsOperated": "Years in operation"
+    },
+    "errors": {
+      "required": "Required",
+      "years": "Enter a number from 0 to 100"
+    },
+    "run": "Run assessment"
+  },
+  "running": {
+    "title": "Assessing…",
+    "steps": [
+      "Reading transactions",
+      "Measuring sales patterns",
+      "Applying the rules"
+    ]
+  },
+  "result": {
+    "title": "Assessment result",
+    "verdict": {
+      "eligible": "Eligible",
+      "manual_review": "Needs Review",
+      "not_eligible": "Not Eligible",
+      "not_assessed": "Cannot Be Assessed"
+    },
+    "verdictDesc": {
+      "eligible": "This merchant's transactions meet all the main requirements.",
+      "manual_review": "Some requirements are not met. A staff member should review it manually.",
+      "not_eligible": "This merchant's transactions do not meet the requirements yet.",
+      "not_assessed": "The data is insufficient or invalid for an assessment. This is not a low score."
+    },
+    "score": "Score",
+    "asOf": "Assessed as of {{date}}",
+    "blockedBy": "Held back by: {{rules}}",
+    "waterfall": "How the score was built",
+    "rules": "Assessment details",
+    "points": "{{points}} of {{max}} points",
+    "passed": "Passed",
+    "failed": "Failed",
+    "notApplicable": "Not applicable",
+    "blocker": "Approval blocker",
+    "startOver": "Start over",
+    "placeholder": "The full visual comes in the next phase.",
+    "start": "Starting point (neutral)"
+  },
+  "rules": {
+    "revenue_stability": {
+      "title": "Sales stability",
+      "summary": "Are daily sales stable enough?"
+    },
+    "trend_direction": {
+      "title": "Trend direction",
+      "summary": "Are sales not falling sharply?"
+    },
+    "shock_recovery": {
+      "title": "Recovery after closure",
+      "summary": "Did the business recover after a temporary closure?"
+    },
+    "structural_irregularity_handling": {
+      "title": "Business continuity",
+      "summary": "Are there too many days without sales?"
+    },
+    "recent_activity": {
+      "title": "Still active",
+      "summary": "Is the business still selling recently?"
+    }
+  }
+}
