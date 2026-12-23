@@ -42,6 +42,53 @@ export interface Catalog {
   location_types: { key: string; weekday_mult: number; weekend_mult: number }[]
   shock_recoveries: string[]
   defaults: { days: number; start_date: string }
+  advanced_defaults: Record<string, unknown>
+  limits: Record<string, { min: number; max: number }>
+}
+
+/** POST /datasets/custom. Every `advanced` field is optional; left out = archetype/scale default. */
+export interface CustomDatasetBody {
+  general: Omit<DatasetParams, 'seed'>
+  advanced?: {
+    seed?: number
+    merchant?: { merchant_id?: string; business_name?: string }
+    volume?: { base_daily_revenue?: number; mean_tx_per_day?: number; amount_spread_sigma?: number }
+    pattern?: {
+      trend_slope?: number
+      noise_sigma?: number
+      seasonal?: { peak_date: string; amplitude: number; width_days?: number }
+    }
+    holidays?: string[]
+    event?: {
+      n_events?: number
+      event_revenue?: number
+      duration_min?: number
+      duration_max?: number
+      noise_sigma?: number
+    }
+  }
+}
+
+/** GET /glossary: plain-language help for every request param. */
+export interface GlossaryField {
+  path: string
+  label: string
+  description: string
+  unit: string | null
+  default: unknown
+  default_note: string | null
+  example: unknown
+  required: boolean
+  min: number | null
+  min_exclusive: boolean
+  max: number | null
+  max_exclusive: boolean
+  values: { key: string; label: string; description: string }[] | null
+}
+
+export interface Glossary {
+  lang: 'id' | 'en'
+  sections: { key: string; title: string; description: string; fields: GlossaryField[] }[]
 }
 
 export interface DatasetSummary {
@@ -74,6 +121,7 @@ export interface Dataset {
   expected_eligible: ExpectedEligible
   summary: DatasetSummary
   suggested_profile: SuggestedProfile
+  advanced?: CustomDatasetBody['advanced'] | null
   created_at: string
 }
 

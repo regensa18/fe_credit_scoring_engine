@@ -28,11 +28,6 @@
     },
     "generating": "Menyiapkan data…",
     "selected": "Dipilih",
-    "customize": {
-      "title": "Atur sendiri",
-      "comingSoon": "Pengaturan khusus (jenis usaha, skala, lokasi, penutupan) akan tersedia di tahap berikutnya.",
-      "soon": "Segera hadir"
-    },
     "expected": {
       "true": "Perkiraan: layak",
       "false": "Perkiraan: belum layak",
@@ -230,6 +225,71 @@
       "title": "Masih aktif berjualan",
       "summary": "Apakah masih ada transaksi akhir-akhir ini?",
       "check": "Pastikan usaha masih buka: kunjungi lokasi atau hubungi pemilik."
+    }
+  },
+  "customize": {
+    "group": "Atau buat sendiri",
+    "title": "Atur sendiri",
+    "desc": "Pilih sendiri pola penjualan, jenis usaha, skala, dan lokasi.",
+    "general": "Pengaturan umum",
+    "fields": {
+      "archetype": "Pola penjualan",
+      "businessType": "Jenis usaha",
+      "scale": "Skala usaha",
+      "location": "Lokasi usaha",
+      "days": "Lama riwayat (hari)",
+      "startDate": "Tanggal mulai",
+      "hasShock": "Usaha pernah tutup sementara",
+      "shockDate": "Mulai tutup",
+      "shockDays": "Lama tutup (hari)",
+      "recovery": "Setelah buka lagi",
+      "hasSeasonal": "Tambahkan masa ramai musiman"
+    },
+    "hints": {
+      "business": "Kode MCC {{mcc}}. Pola yang umum: {{archetypes}}.",
+      "unusual": "Pola ini jarang untuk {{business}}, tetapi tetap bisa dipakai.",
+      "scale": "Sekitar {{revenue}} per hari, ±{{tx}} transaksi per hari.",
+      "scaleEvent": "±{{tx}} transaksi per hari acara. Omzet acara diatur di Opsi lanjutan.",
+      "days": "Data berakhir pada {{end}}. 365 = satu tahun.",
+      "holidays": "Tulis tanggal dengan format TTTT-BB-HH, dipisah koma.",
+      "locations": {
+        "residential": "Sedikit lebih ramai di akhir pekan.",
+        "office_district": "Ramai di hari kerja, sepi di akhir pekan.",
+        "attraction": "Jauh lebih ramai di akhir pekan.",
+        "market": "Sama ramainya setiap hari."
+      },
+      "recovery": {
+        "full": "Omzet kembali seperti semula.",
+        "partial": "Omzet hanya kembali sekitar 60% dari semula.",
+        "none": "Usaha tutup sampai akhir periode."
+      }
+    },
+    "recovery": {
+      "full": "Pulih penuh",
+      "partial": "Pulih sebagian",
+      "none": "Tidak buka lagi"
+    },
+    "advanced": "Opsi lanjutan",
+    "advancedHint": "Tidak wajib. Kolom yang dikosongkan memakai nilai bawaan.",
+    "groups": {
+      "identity": "Identitas dan kode acak",
+      "volume": "Omzet dan jumlah transaksi",
+      "pattern": "Pola omzet",
+      "event": "Acara / bazar"
+    },
+    "patternNote": "Jika diisi, perkiraan kelayakan menjadi \"tidak diketahui\", karena data tidak lagi sesuai pola yang dipilih.",
+    "default": "Bawaan: {{value}}.",
+    "example": "Contoh: {{value}}",
+    "glossaryError": "Penjelasan kolom tidak dapat dimuat. Kolom tetap bisa diisi.",
+    "errors": {
+      "required": "Wajib diisi.",
+      "number": "Isi dengan angka.",
+      "integer": "Isi dengan angka bulat.",
+      "range": "Isi angka antara {{min}} dan {{max}}.",
+      "rangeAbove": "Isi angka lebih dari {{min}}, paling besar {{max}}.",
+      "date": "Isi tanggal yang benar.",
+      "inPeriod": "Tanggal harus antara {{start}} dan {{end}}.",
+      "holiday": "{{date}} tidak valid. Tanggal harus antara {{start}} dan {{end}}."
     }
   }
 }

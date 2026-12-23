@@ -311,3 +311,38 @@ felt abrupt, and the "Atur sendiri" card looked usable although it is not built 
   - Users who set "reduce motion" on their device get no animation.
   - `main` uses `overflow-x: clip`, so the slide never causes sideways scrolling, without
     breaking the sticky bar.
+
+## FE-015: The "Atur sendiri" form, with explained dropdowns
+
+**Context:** The generator gained `POST /datasets/custom` (general settings plus optional
+advanced ones) and `GET /glossary` (plain-language help for every param). The person filling
+in a custom merchant should not need to know the API's keys, such as `event_based` or `UKE`.
+This replaces the greyed-out card from FE-014.
+
+**Decision:**
+- **A selectable card like the presets.** "Atau buat sendiri" is a card in its own group.
+  Selecting it opens the form under it. The sticky "Lanjut" submits that form through the
+  button's `form` attribute (`StepNav` `nextForm`). A custom dataset is always generated anew.
+  The form values are kept in the wizard store, so going back shows what was filled in.
+- **Every choice is a dropdown filled from `GET /catalog`,** so the options always match the
+  generator: sales pattern, business type, scale, location and recovery. These are native
+  `<select>` elements (FE-008). Under each one, a sentence says what the chosen option means:
+  - **Pattern:** the archetype description that the preset cards use, plus a note when the
+    pattern is unusual for the chosen business type.
+  - **Business type:** its MCC and the patterns that are common for it.
+  - **Scale:** its typical daily revenue and number of transactions.
+  - **Location and recovery:** how they change revenue.
+- **Only fields that apply are shown.** For "Jualan saat ada acara", location, closure,
+  revenue pattern and holidays are hidden and the event settings appear. `buildBody()` leaves
+  the same fields out of the request, because the API rejects them.
+- **"Opsi lanjutan" is collapsed** and every field in it is optional; empty means the default.
+  Its labels, help, units, defaults, examples and min/max come from `GET /glossary` in the
+  current language, so the form and the API cannot disagree. If the glossary fails, the
+  fields still work and a message says the help could not be loaded.
+- **Validation in the browser,** in plain words ("Isi angka antara 1 dan 500."). Each rule
+  first checks that its field is still shown, because react-hook-form keeps the rules of
+  hidden fields. An error inside the closed "Opsi lanjutan" opens it.
+- **Numbers as people type them:** rupiah fields accept `1.200.000` and `Rp 350.000`; other
+  fields accept `0,5` or `0.5`.
+- **Code:** `src/features/dataset/customize/` contains `CustomizePanel.tsx`, `fields.tsx` and
+  `buildBody.ts` (form → request, tested).

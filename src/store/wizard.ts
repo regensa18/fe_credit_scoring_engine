@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import type { CustomForm } from '@/features/dataset/customize/buildBody'
 import type { Dataset } from '@/lib/api/types'
 
 export type Step = 1 | 2 | 3
@@ -19,14 +20,17 @@ interface WizardState {
   direction: 1 | -1
   dataset: Dataset | null
   profile: MerchantProfile | null
+  /** The last "Atur sendiri" form, so going back to step 1 shows what was filled in. */
+  customForm: CustomForm | null
   goTo: (step: Step) => void
   /** Store a freshly generated dataset and move on to step 2. */
   chooseDataset: (dataset: Dataset) => void
   submitProfile: (profile: MerchantProfile) => void
+  saveCustomForm: (form: CustomForm) => void
   reset: () => void
 }
 
-const initial = { step: 1 as Step, direction: 1 as const, dataset: null, profile: null }
+const initial = { step: 1 as Step, direction: 1 as const, dataset: null, profile: null, customForm: null }
 
 export const useWizard = create<WizardState>()((set) => ({
   ...initial,
@@ -34,5 +38,6 @@ export const useWizard = create<WizardState>()((set) => ({
   // A new dataset invalidates any profile filled in for the previous one.
   chooseDataset: (dataset) => set({ dataset, profile: null, step: 2, direction: 1 }),
   submitProfile: (profile) => set({ profile, step: 3, direction: 1 }),
+  saveCustomForm: (customForm) => set({ customForm }),
   reset: () => set({ ...initial, direction: -1 }),
 }))

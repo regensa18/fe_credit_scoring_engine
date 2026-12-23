@@ -28,11 +28,6 @@
     },
     "generating": "Preparing data…",
     "selected": "Selected",
-    "customize": {
-      "title": "Customize",
-      "comingSoon": "Custom settings (business type, scale, location, closure) will come in a later phase.",
-      "soon": "Coming soon"
-    },
     "expected": {
       "true": "Expected: eligible",
       "false": "Expected: not yet eligible",
@@ -230,6 +225,71 @@
       "title": "Still trading",
       "summary": "Are there still transactions recently?",
       "check": "Confirm the business is still open: visit the location or call the owner."
+    }
+  },
+  "customize": {
+    "group": "Or build your own",
+    "title": "Set up your own",
+    "desc": "Choose the sales pattern, business type, scale and location yourself.",
+    "general": "General settings",
+    "fields": {
+      "archetype": "Sales pattern",
+      "businessType": "Business type",
+      "scale": "Business scale",
+      "location": "Location",
+      "days": "History length (days)",
+      "startDate": "Start date",
+      "hasShock": "The business closed for a while",
+      "shockDate": "Closed from",
+      "shockDays": "Closed for (days)",
+      "recovery": "After reopening",
+      "hasSeasonal": "Add a busy season"
+    },
+    "hints": {
+      "business": "MCC {{mcc}}. Common patterns: {{archetypes}}.",
+      "unusual": "This pattern is unusual for {{business}}, but you can still use it.",
+      "scale": "About {{revenue}} a day, ±{{tx}} transactions a day.",
+      "scaleEvent": "±{{tx}} transactions per event day. Set event revenue under Advanced options.",
+      "days": "Data ends on {{end}}. 365 = one year.",
+      "holidays": "Write dates as YYYY-MM-DD, separated by commas.",
+      "locations": {
+        "residential": "A little busier at weekends.",
+        "office_district": "Busy on weekdays, quiet at weekends.",
+        "attraction": "Much busier at weekends.",
+        "market": "Equally busy every day."
+      },
+      "recovery": {
+        "full": "Revenue returns to normal.",
+        "partial": "Revenue only returns to about 60% of before.",
+        "none": "The business stays closed until the end of the period."
+      }
+    },
+    "recovery": {
+      "full": "Full recovery",
+      "partial": "Partial recovery",
+      "none": "Never reopens"
+    },
+    "advanced": "Advanced options",
+    "advancedHint": "Optional. Empty fields use the default.",
+    "groups": {
+      "identity": "Identity and random seed",
+      "volume": "Revenue and transactions",
+      "pattern": "Revenue pattern",
+      "event": "Events / bazaars"
+    },
+    "patternNote": "When set, the expected eligibility becomes \"unknown\", because the data no longer matches the chosen pattern.",
+    "default": "Default: {{value}}.",
+    "example": "e.g. {{value}}",
+    "glossaryError": "Field explanations could not be loaded. You can still fill in the fields.",
+    "errors": {
+      "required": "Required.",
+      "number": "Enter a number.",
+      "integer": "Enter a whole number.",
+      "range": "Enter a number from {{min}} to {{max}}.",
+      "rangeAbove": "Enter a number above {{min}}, at most {{max}}.",
+      "date": "Enter a valid date.",
+      "inPeriod": "The date must be between {{start}} and {{end}}.",
+      "holiday": "{{date}} is not valid. Dates must be between {{start}} and {{end}}."
     }
   }
 }

@@ -11,6 +11,8 @@ interface Props {
   nextLabel?: ReactNode
   /** Render the Next button as a form submit button instead of using onNext. */
   nextIsSubmit?: boolean
+  /** With nextIsSubmit: the id of a form elsewhere on the page that Next submits. */
+  nextForm?: string
   /** Another action between Back and Next (e.g. "Start over"). */
   extra?: ReactNode
   /** Drop the arrow, e.g. while the label is a spinner. */
@@ -28,6 +30,7 @@ export function StepNav({
   nextDisabled,
   nextLabel,
   nextIsSubmit,
+  nextForm,
   extra,
   hideNextArrow,
   className,
@@ -51,6 +54,7 @@ export function StepNav({
       {(onNext || nextIsSubmit) && (
         <Button
           type={nextIsSubmit ? 'submit' : 'button'}
+          form={nextIsSubmit ? nextForm : undefined}
           size="xl"
           onClick={onNext}
           disabled={nextDisabled}
