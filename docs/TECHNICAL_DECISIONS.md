@@ -2,9 +2,10 @@
 
 Short records of the decisions behind the demo front end of the QRIS credit scoring engine, in
 the same lightweight ADR shape as the engine's own `docs/TECHNICAL_DECISIONS.md`: context,
-decision, consequences. Status on 2026-12-22: **decided; the back-end APIs are built; the
-front-end skeleton is built** (wizard, API client, i18n and state work end to end; the gauge,
-waterfall chart and Customize panel are placeholders for the next phase).
+decision, consequences. Status on 2026-12-23: **decided; the back-end APIs are built; the
+front end works end to end**, with wording for loan officers (FE-011), an action-oriented result
+page with the gauge and waterfall (FE-007, FE-012) and a phone layout (FE-013). The Customize
+panel is still a placeholder.
 
 ---
 
@@ -15,11 +16,11 @@ had only a CLI. We want a proof-of-concept web page that shows the whole loop to
 including older and non-technical users.
 
 **Decision:** One guided flow:
-1. **Pilih Data** (choose data): see every available synthetic merchant type, pick one; it
+1. **Pilih Contoh** (pick a sample; originally "Pilih Data", renamed in FE-011): see every available synthetic merchant type, pick one; it
    is generated live and can be previewed and downloaded as CSV.
-2. **Info Merchant**: fill in basic merchant info, or press "Isi otomatis" to fill it from
+2. **Data Usaha** (originally "Info Merchant"): fill in basic merchant info, or press "Isi otomatis" to fill it from
    the chosen dataset.
-3. **Hasil** (result): run the engine, see a short loading screen, then a readable, visual
+3. **Hasil Analisa** (result): run the engine, see a short loading screen, then a readable, visual
    result.
 
 **Consequences:** The merchant info is mostly for display. The engine's `MerchantProfile`
@@ -110,8 +111,8 @@ translated rule title and a short plain-language summary.
 
 ## FE-006: Layout: a three-step wizard with a short loading screen
 
-**Decision:** A single page with a large step indicator (1 Pilih Data, 2 Info Merchant,
-3 Hasil) and large Back/Next buttons. Between steps 2 and 3, a loading screen of at least
+**Decision:** A single page with a large step indicator (1 Pilih Contoh, 2 Data Usaha,
+3 Hasil Analisa; FE-011) and large Back/Next buttons. Between steps 2 and 3, a loading screen of at least
 about 2 seconds with three staged messages (Membaca transaksi, Menghitung pola, Menerapkan
 aturan), even when the engine answers faster.
 
@@ -122,16 +123,30 @@ and non-technical users better than free navigation between pages.
 
 ## FE-007: Result visualisation
 
-**Decision:** Three components:
-- **Score gauge + verdict banner:** a 0–100 semicircle with bands at the engine's thresholds
-  (50, 80 from `GET /rules`) and a plain-word verdict: Layak, Perlu Ditinjau, Tidak Layak,
-  Tidak Dapat Dinilai.
-- **Score waterfall:** starts at 50 (neutral) and moves by `points × 50 / best_possible` for
-  each applicable rule, which reproduces the engine's score exactly (engine TD-015).
-- **Rule checklist cards:** one per rule, with a pass/fail/not-applicable icon, points out of
-  `max_points`, the explanation, and approval blockers highlighted.
+**Decision:** Three components, built as plain SVG/HTML rather than with Recharts:
+- **Score gauge:** a 0–100 semicircle. The score is the large number in the middle; three
+  zones (Belum Layak / Perlu Dicek / Layak) use the engine's thresholds (50, 80). The zone the
+  score is in is drawn at full colour and the others are faded. A legend under the arc repeats
+  each zone as icon + word + range, so colour is never the only cue. When a required check holds
+  back a high score, a note under the gauge says which one.
+- **Score waterfall:** horizontal rows on a shared 0–100 track. It starts at 50 and each scored
+  check moves it by `points × 50 / best_possible` (`lib/score.ts`, which reproduces the engine's
+  formula; engine TD-015). Each row prints the running total it lands on ("naik ke 67") rather
+  than a rounded delta, so the rows always add up to the final score exactly. Checks that do not
+  score (not applicable, or required checks) are listed under the chart.
+- **Rule cards:** one per check, with a status icon + word, the 5C aspect it informs (FE-012),
+  its effect on the score in words, and the engine's explanation. They double as the table view
+  of the two charts.
 
-A `not_assessed` result shows the reason instead of a score; it is not an error state.
+A `not_assessed` result shows the reason and hides the gauge and waterfall; it is not an error
+state.
+
+**Why not Recharts:** a gauge is not a Recharts chart type, and a waterfall in Recharts puts
+long Indonesian labels on an axis, which does not fit a 360px phone. Rows with the label above
+the bar fit any width. Recharts stays installed for the sales-over-time chart that is planned.
+
+**Colours:** the status palette from the dataviz reference (good `#0aac23`, warning `#fbb315`,
+critical `#dc3c3d`), defined once in `features/assessment/status.ts`.
 
 ---
 
@@ -156,7 +171,9 @@ jargon.
 The Vite dev server proxies `/engine-api` to `:8000` and `/generator-api` to `:8001`
 (override with the `ENGINE_URL` and `GENERATOR_URL` environment variables). Both
 APIs also allow CORS from `http://localhost:5173`. Start order does not matter. A single
-`make dev` here that starts all three is planned together with the front-end code.
+`make dev` here that starts all three is still planned.
+
+To open the site from a phone, see FE-013.
 
 ---
 
@@ -172,10 +189,12 @@ src/
   i18n/             i18next setup, locales/id.json and en.json (same keys, checked)
   store/wizard.ts   Zustand: step, dataset, merchant profile
   features/wizard/      WizardShell, Stepper, StepNav, LanguageToggle, ErrorPanel
-  features/dataset/     DatasetStep, PresetCard, CustomizePanel (placeholder), DatasetPreview
+  features/dataset/     DatasetStep, PresetCard, CustomizePanel (greyed-out placeholder),
+                        DatasetPreview (rendered on step 2, FE-014)
   features/merchant/    MerchantStep, schema.ts (zod schema + autofill)
-  features/assessment/  ResultStep, useAssessment, RunningScreen, VerdictBanner,
-                        ScoreGauge (placeholder), ScoreWaterfall (placeholder), RuleCard
+  lib/results.ts    result logic: gauge zone, rule→5C map, rule effect, next steps, monthly sales
+  features/assessment/  ResultStep, useAssessment, RunningScreen, VerdictBanner, NextSteps,
+                        ScoreGauge, ScoreWaterfall, BusinessFacts, RuleCard, status.ts (colours)
   components/ui/    shadcn components (button has an extra `xl` size for FE-008)
 ```
 
@@ -187,3 +206,108 @@ Notes:
   familiar on every device and accessible by default (FE-008).
 - **Engine explanations are marked `lang="id"`**, so screen readers pronounce them correctly
   when the UI is in English.
+
+---
+
+## FE-011: Wording for a rural bank (BPR) loan officer
+
+**Context:** The intended user is a BPR loan officer. They know lending well (the 5C, field
+surveys, credit committees) but not tech terms. "Synthetic dataset", "archetype", "CSV" and
+"as_of" mean nothing to them.
+
+**Decision:** All UI text uses the officer's vocabulary, kept in `i18n/locales/id.json` (with
+`en.json` mirroring it; a test checks that the keys match):
+- **Purpose:** the header says what the tool is: an analysis aid, where the decision stays with
+  the officer and the credit committee.
+- **Sample data:** a "Data contoh" badge is always visible, so sample data is never mistaken for
+  a real applicant.
+- **Steps:** Pilih Contoh → Data Usaha → Hasil Analisa. The applicant is a *calon debitur*.
+- **Merchant types:** sales patterns are described in words ("Penjualan menurun", "Naik-turun
+  tajam"), and scales show their meaning ("Usaha Mikro (UMI)").
+- **Money and data:** money is *omzet* in rupiah. The download says "Unduh riwayat transaksi"
+  with "bisa dibuka dengan Excel".
+- **Verdicts:** Layak Dipertimbangkan / Perlu Dicek Lebih Lanjut / Belum Layak / Data Belum
+  Cukup. They are softer than a yes/no, because the tool advises and does not decide.
+- **Checks:** each engine rule is a plain question ("Apakah omzet bulanan tidak terus menurun?").
+- **Form fields:** every field shows an example value as a placeholder.
+
+The wording has not been checked with a real loan officer yet; that is the next validation step.
+
+---
+
+## FE-012: An action-oriented result page
+
+**Decision:** The result page answers the officer's questions in this order:
+1. **The verdict:** a banner with the business name.
+2. **What to do next:** each failed check becomes a question to ask during the field survey,
+   with required checks first. A `not_assessed` result asks for a longer history instead. A note
+   says Capital and Collateral are outside this tool.
+3. **Why:** the gauge and the waterfall (FE-007).
+4. **The business in rupiah:** average sales per month and per open day, days with sales, and
+   the data period. Monthly sales are total ÷ days × 30.4, because officers reason in monthly
+   income.
+5. **Each check in detail,** tagged with the 5C aspect it informs:
+
+   | Check | 5C aspect |
+   |---|---|
+   | stability, trend | Capacity |
+   | regular trading | Character |
+   | recovery after closing, still trading | Condition |
+
+   This mapping is a product judgement, not engine output. It lives in `RULE_ASPECT` in
+   `lib/results.ts`, so it is easy to change.
+
+The rule cards show each check's effect in words ("Menaikkan skor") instead of raw engine
+points. The engine's points (+20) and the score movement (+16.7) are different numbers, and
+showing both would confuse.
+
+---
+
+## FE-013: Phones
+
+**Decision:** The site is built for a ~360px screen first. It is checked at 390px and 1280px in
+headless Chrome, with no horizontal scrolling on any step.
+- **Stepper:** labels sit under the circles, and "Langkah 2 dari 3" is spelled out.
+- **Buttons:** Back/Next stack at full width, with the main action on top.
+- **Layout:** cards are one column, and the gauge and waterfall stack. The waterfall puts each
+  label above its bar.
+- **Tables:** the long reference column of the sample table is hidden on phones.
+- **Scrolling:** step 1's "Lanjut" button sits in a sticky bar, so it is reachable below ten
+  cards (FE-014). Each step opens at the top of the page.
+- **Slow connections:** the loading screen adds "Koneksi lambat, mohon tunggu" after 8 seconds.
+
+**Opening it on a phone:** `npm run dev:lan` (`vite --host`) serves the site on the laptop's
+network address, for example `http://192.168.1.20:5173`. A phone on the same Wi-Fi opens that
+address. The back ends stay on `localhost`, because the Vite proxy on the laptop reaches them.
+Notes:
+- Vite allows only one dev server per project, so stop `npm run dev` first.
+- macOS may ask to allow incoming connections for `node`.
+- `dev:lan` exposes the dev server to everyone on that network, so use it only on a trusted
+  network.
+
+---
+
+## FE-014: Select first, then one "Lanjut"; greyed-out Customize; page transitions
+
+**Context:** User feedback on 2026-12-23. Tapping a card generated data immediately, which
+felt abrupt, and the "Atur sendiri" card looked usable although it is not built yet.
+
+**Decision:**
+- **Select, then proceed.** Tapping a card only selects it. A sticky bar at the bottom of
+  step 1 names the selection ("Dipilih: …"), or says to pick one first, and has the one
+  "Lanjut" button. That button generates the data (showing "Menyiapkan data…") and moves to
+  step 2. Going back and pressing "Lanjut" on the same card reuses the data already generated.
+- **The transaction summary and download moved to step 2,** above the form. Data now exists
+  only after "Lanjut", and the officer sees the business's numbers before filling in its
+  details. The sample transactions are collapsed behind "Lihat 5 transaksi pertama".
+- **"Atur sendiri" is greyed out** with a "Segera hadir" badge (`aria-disabled`, not focusable)
+  until the Customize form is built.
+- **Motion:**
+  - Each step slides in (280 ms) from the side you came from: from the right going forward,
+    from the left going back. The wizard store records the direction.
+  - Result sections fade up one after another, 90 ms apart.
+  - Cards shrink slightly when pressed.
+  - Everything is plain CSS keyframes in `index.css`, with no animation library.
+  - Users who set "reduce motion" on their device get no animation.
+  - `main` uses `overflow-x: clip`, so the slide never causes sideways scrolling, without
+    breaking the sticky bar.

@@ -1,7 +1,8 @@
 {
   "app": {
-    "title": "QRIS Credit Scoring",
-    "subtitle": "A prototype that assesses MSME credit eligibility from QRIS transaction history. All data is synthetic.",
+    "title": "Business Analysis from QRIS Transactions",
+    "subtitle": "A credit analysis aid: it judges how healthy a business is from its QRIS transaction history. The decision stays with you and the credit committee.",
+    "sampleData": "Sample data",
     "language": "Language"
   },
   "common": {
@@ -13,162 +14,222 @@
     "serviceDown": "The {{service}} service cannot be reached. Make sure the server is running."
   },
   "steps": {
-    "data": "Choose Data",
-    "merchant": "Merchant Info",
-    "result": "Result"
+    "progress": "Step {{current}} of {{total}}",
+    "data": "Pick a Sample",
+    "merchant": "Business Details",
+    "result": "Analysis Result"
   },
   "dataset": {
-    "title": "Choose a merchant type",
-    "subtitle": "Each card is an example business with a different sales pattern. Choose one to generate its data.",
+    "title": "Pick a sample business",
+    "subtitle": "Each card is a sample seller with a different sales pattern. Pick one, then press \"Next\".",
     "groups": {
-      "standard": "Business patterns",
-      "with_shock": "Businesses that closed temporarily"
+      "standard": "Sales patterns",
+      "with_shock": "Closed for a while"
     },
-    "choose": "Choose",
-    "generating": "Generating data…",
+    "generating": "Preparing data…",
     "selected": "Selected",
     "customize": {
       "title": "Customize",
-      "comingSoon": "Custom settings (business type, scale, location, closure) arrive in the next phase."
+      "comingSoon": "Custom settings (business type, scale, location, closure) will come in a later phase.",
+      "soon": "Coming soon"
     },
     "expected": {
-      "true": "Expected eligible",
-      "false": "Expected not eligible",
-      "ambiguous": "Hard case"
+      "true": "Expected: eligible",
+      "false": "Expected: not yet eligible",
+      "ambiguous": "Expected: needs checking"
     },
     "closure": "Closed {{days}} days from {{date}}",
     "recovery": {
-      "full": "full recovery",
-      "partial": "partial recovery",
+      "full": "fully recovered",
+      "partial": "partly recovered",
       "none": "never reopened"
     },
     "preview": {
-      "title": "Data summary",
-      "period": "Period",
-      "transactions": "Transactions",
-      "activeDays": "Trading days",
+      "title": "Transaction history summary",
+      "period": "Data period",
+      "transactions": "QRIS transactions",
+      "activeDays": "Days with sales",
+      "activeDaysValue": "{{active}} of {{total}} days",
       "totalRevenue": "Total sales",
-      "avgDaily": "Average per trading day",
-      "download": "Download CSV",
-      "sample": "Sample transactions",
+      "avgDaily": "Average sales per open day",
+      "download": "Download transaction history",
+      "downloadHint": "CSV file, opens in Excel",
       "date": "Date",
       "amount": "Amount",
-      "reference": "Reference no."
-    }
+      "reference": "Reference no.",
+      "showSample": "Show the first 5 transactions"
+    },
+    "selectedLabel": "Selected:",
+    "pickFirst": "Pick a sample business first."
   },
   "archetypes": {
     "steady": {
-      "name": "Steady",
-      "desc": "Consistent daily sales all year."
+      "name": "Steady sales",
+      "desc": "Daily sales are consistent all year."
     },
     "growing": {
-      "name": "Growing",
+      "name": "Rising sales",
       "desc": "Sales rise slowly month by month."
     },
     "declining": {
-      "name": "Declining",
+      "name": "Falling sales",
       "desc": "Sales fall slowly month by month."
     },
     "volatile": {
-      "name": "Volatile",
-      "desc": "Daily sales swing a lot."
+      "name": "Big ups and downs",
+      "desc": "Daily sales swing a lot and are hard to predict."
     },
     "seasonal": {
-      "name": "Seasonal",
-      "desc": "Steady, with a peak before Lebaran."
+      "name": "Seasonal peaks",
+      "desc": "Steady, with a rush before Lebaran."
     },
     "event_based": {
-      "name": "Bazaar",
-      "desc": "Sells only at events; many days without sales."
+      "name": "Sells at events only",
+      "desc": "Only sells at bazaars or events; many days without sales."
     }
   },
   "scales": {
-    "UMI": "Micro business",
-    "UKE": "Small business",
-    "UME": "Medium business"
+    "UMI": "Micro business (UMI)",
+    "UKE": "Small business (UKE)",
+    "UME": "Medium business (UME)"
   },
   "locations": {
-    "residential": "Residential",
+    "residential": "Residential area",
     "office_district": "Office district",
-    "attraction": "Tourist attraction",
+    "attraction": "Tourist spot",
     "market": "Market"
   },
   "merchant": {
-    "title": "Merchant information",
-    "subtitle": "Fill in the basic business details, or press \"Auto-fill\".",
+    "title": "Applicant details",
+    "subtitle": "Fill in the basic business details, or press \"Auto-fill\" to use the sample data.",
     "autofill": "Auto-fill",
-    "note": "This information is for display only. The assessment currently uses the transaction history alone.",
+    "note": "These details are for the report only. The assessment uses only the QRIS transaction history.",
     "fields": {
       "businessName": "Business name",
       "ownerName": "Owner name",
       "businessType": "Business type",
       "scale": "Business scale",
-      "location": "Location",
-      "city": "City",
-      "yearsOperated": "Years in operation"
+      "location": "Business location",
+      "city": "City / Regency",
+      "yearsOperated": "Years in business"
+    },
+    "placeholders": {
+      "businessName": "e.g. Bu Sari's Grocery",
+      "ownerName": "e.g. Sari Wulandari",
+      "businessType": "e.g. Grocery store",
+      "city": "e.g. Sleman Regency",
+      "yearsOperated": "e.g. 3"
     },
     "errors": {
       "required": "Required",
       "years": "Enter a number from 0 to 100"
     },
-    "run": "Run assessment"
+    "run": "Start analysis"
   },
   "running": {
-    "title": "Assessing…",
+    "title": "Analysing…",
+    "slow": "Slow connection, please wait a moment…",
     "steps": [
-      "Reading transactions",
-      "Measuring sales patterns",
-      "Applying the rules"
+      "Reading the transaction history",
+      "Working out the sales pattern",
+      "Checking against the assessment rules"
     ]
   },
   "result": {
-    "title": "Assessment result",
+    "title": "Analysis result",
     "verdict": {
-      "eligible": "Eligible",
-      "manual_review": "Needs Review",
-      "not_eligible": "Not Eligible",
-      "not_assessed": "Cannot Be Assessed"
+      "eligible": "Worth Considering",
+      "manual_review": "Needs a Closer Look",
+      "not_eligible": "Not Yet Eligible",
+      "not_assessed": "Not Enough Data"
     },
     "verdictDesc": {
-      "eligible": "This merchant's transactions meet all the main requirements.",
-      "manual_review": "Some requirements are not met. A staff member should review it manually.",
-      "not_eligible": "This merchant's transactions do not meet the requirements yet.",
-      "not_assessed": "The data is insufficient or invalid for an assessment. This is not a low score."
+      "eligible": "This business's QRIS transactions look healthy. Continue to the field survey before deciding on the loan.",
+      "manual_review": "Some points need confirming during the survey before the loan is decided.",
+      "not_eligible": "This business's QRIS transactions do not yet show enough ability to repay.",
+      "not_assessed": "The transaction history is too short or cannot be read. This is not a bad score."
     },
+    "assessedAs": "Assessed as of {{date}}",
+    "blockedBy": "The score is high enough, but a required check is not met: {{rules}}.",
     "score": "Score",
-    "asOf": "Assessed as of {{date}}",
-    "blockedBy": "Held back by: {{rules}}",
+    "scoreOutOf": "out of {{max}}",
+    "gaugeLabel": "Score {{score}} out of {{max}}, in the {{zone}} zone",
+    "zones": {
+      "low": "Not Yet Eligible",
+      "review": "Check Further",
+      "good": "Eligible"
+    },
     "waterfall": "How the score was built",
-    "rules": "Assessment details",
-    "points": "{{points}} of {{max}} points",
-    "passed": "Passed",
-    "failed": "Failed",
-    "notApplicable": "Not applicable",
-    "blocker": "Approval blocker",
-    "startOver": "Start over",
-    "placeholder": "The full visual comes in the next phase.",
-    "start": "Starting point (neutral)"
+    "waterfallHint": "Every business starts at {{start}}. Each check raises (green) or lowers (red) the score.",
+    "start": "Starting point",
+    "final": "Final score",
+    "wentUp": "up to {{value}}",
+    "wentDown": "down to {{value}}",
+    "notCounted": "Not counted in the score: {{rules}}.",
+    "nextSteps": {
+      "title": "Next steps for the officer",
+      "eligible": "Do the field survey as usual.",
+      "checkDuringSurvey": "Confirm these points during the survey:",
+      "not_eligible": "If you still want to process it, confirm these points during the survey:",
+      "explain": "Explain the result kindly. The applicant can apply again once sales improve.",
+      "moreData": "Ask for a longer QRIS transaction history (at least 6 months), then analyse again.",
+      "fiveC": "This tool only judges the transaction history. Capital and Collateral are still assessed during the survey."
+    },
+    "facts": {
+      "title": "Business summary",
+      "monthly": "Average sales per month",
+      "daily": "Average sales per open day",
+      "activeDays": "Days with sales",
+      "period": "Data period"
+    },
+    "rules": "Check details",
+    "status": {
+      "passed": "Good",
+      "failed": "Weak",
+      "notApplicable": "Not assessed"
+    },
+    "effect": {
+      "up": "Raises the score",
+      "down": "Lowers the score",
+      "none": "Does not affect the score",
+      "notApplicable": "Not assessed for this business",
+      "required": "Required check: adds no points, but holds approval if not met"
+    },
+    "requiredBadge": "Required",
+    "aspect": "5C: {{aspect}}",
+    "engineNote": "System explanation",
+    "startOver": "Start over"
+  },
+  "aspects": {
+    "capacity": "Capacity (ability to repay)",
+    "character": "Character",
+    "condition": "Condition"
   },
   "rules": {
     "revenue_stability": {
-      "title": "Sales stability",
-      "summary": "Are daily sales stable enough?"
+      "title": "Steady daily sales",
+      "summary": "Do daily sales avoid sharp ups and downs?",
+      "check": "Ask why daily sales swing so much. Is there other income outside QRIS (for example, cash)?"
     },
     "trend_direction": {
-      "title": "Trend direction",
-      "summary": "Are sales not falling sharply?"
+      "title": "Sales direction",
+      "summary": "Are monthly sales not falling steadily?",
+      "check": "Ask why sales have fallen in recent months: a new competitor, a move, or higher supply prices?"
     },
     "shock_recovery": {
-      "title": "Recovery after closure",
-      "summary": "Did the business recover after a temporary closure?"
+      "title": "Recovered after closing",
+      "summary": "If the business closed for a while, did sales return to normal?",
+      "check": "Ask why the business closed for a while, and whether sales are back to normal now."
     },
     "structural_irregularity_handling": {
-      "title": "Business continuity",
-      "summary": "Are there too many days without sales?"
+      "title": "Sells regularly",
+      "summary": "Does the business rarely close without a clear reason?",
+      "check": "Ask why there are many days without sales. Is the business open every day?"
     },
     "recent_activity": {
-      "title": "Still active",
-      "summary": "Is the business still selling recently?"
+      "title": "Still trading",
+      "summary": "Are there still transactions recently?",
+      "check": "Confirm the business is still open: visit the location or call the owner."
     }
   }
 }

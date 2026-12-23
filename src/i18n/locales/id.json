@@ -1,7 +1,8 @@
 {
   "app": {
-    "title": "Penilaian Kredit QRIS",
-    "subtitle": "Prototipe penilaian kelayakan kredit UMKM dari riwayat transaksi QRIS. Semua data adalah data sintetis.",
+    "title": "Analisa Usaha dari Transaksi QRIS",
+    "subtitle": "Alat bantu analisa kredit: menilai kesehatan usaha dari riwayat transaksi QRIS. Keputusan tetap di tangan Anda dan komite kredit.",
+    "sampleData": "Data contoh",
     "language": "Bahasa"
   },
   "common": {
@@ -13,28 +14,29 @@
     "serviceDown": "Layanan {{service}} tidak dapat dihubungi. Pastikan server sudah berjalan."
   },
   "steps": {
-    "data": "Pilih Data",
-    "merchant": "Info Merchant",
-    "result": "Hasil"
+    "progress": "Langkah {{current}} dari {{total}}",
+    "data": "Pilih Contoh",
+    "merchant": "Data Usaha",
+    "result": "Hasil Analisa"
   },
   "dataset": {
-    "title": "Pilih jenis merchant",
-    "subtitle": "Setiap kartu adalah contoh usaha dengan pola penjualan yang berbeda. Pilih satu untuk membuat datanya.",
+    "title": "Pilih contoh usaha",
+    "subtitle": "Setiap kartu adalah contoh pedagang dengan pola penjualan yang berbeda. Pilih satu, lalu tekan \"Lanjut\".",
     "groups": {
-      "standard": "Pola usaha",
-      "with_shock": "Usaha yang pernah tutup sementara"
+      "standard": "Pola penjualan",
+      "with_shock": "Pernah tutup sementara"
     },
-    "choose": "Pilih",
-    "generating": "Membuat data…",
-    "selected": "Terpilih",
+    "generating": "Menyiapkan data…",
+    "selected": "Dipilih",
     "customize": {
       "title": "Atur sendiri",
-      "comingSoon": "Pengaturan khusus (jenis usaha, skala, lokasi, penutupan) akan tersedia di tahap berikutnya."
+      "comingSoon": "Pengaturan khusus (jenis usaha, skala, lokasi, penutupan) akan tersedia di tahap berikutnya.",
+      "soon": "Segera hadir"
     },
     "expected": {
-      "true": "Diperkirakan layak",
-      "false": "Diperkirakan tidak layak",
-      "ambiguous": "Kasus sulit"
+      "true": "Perkiraan: layak",
+      "false": "Perkiraan: belum layak",
+      "ambiguous": "Perkiraan: perlu dicek"
     },
     "closure": "Tutup {{days}} hari sejak {{date}}",
     "recovery": {
@@ -43,49 +45,53 @@
       "none": "tidak buka lagi"
     },
     "preview": {
-      "title": "Ringkasan data",
-      "period": "Periode",
-      "transactions": "Jumlah transaksi",
-      "activeDays": "Hari berjualan",
-      "totalRevenue": "Total penjualan",
-      "avgDaily": "Rata-rata per hari jualan",
-      "download": "Unduh CSV",
-      "sample": "Contoh transaksi",
+      "title": "Ringkasan riwayat transaksi",
+      "period": "Periode data",
+      "transactions": "Jumlah transaksi QRIS",
+      "activeDays": "Hari ada penjualan",
+      "activeDaysValue": "{{active}} dari {{total}} hari",
+      "totalRevenue": "Total omzet",
+      "avgDaily": "Rata-rata omzet per hari buka",
+      "download": "Unduh riwayat transaksi",
+      "downloadHint": "File CSV, bisa dibuka dengan Excel",
       "date": "Tanggal",
-      "amount": "Jumlah",
-      "reference": "No. referensi"
-    }
+      "amount": "Nominal",
+      "reference": "No. referensi",
+      "showSample": "Lihat 5 transaksi pertama"
+    },
+    "selectedLabel": "Dipilih:",
+    "pickFirst": "Pilih satu contoh usaha terlebih dahulu."
   },
   "archetypes": {
     "steady": {
-      "name": "Stabil",
-      "desc": "Penjualan harian konsisten sepanjang tahun."
+      "name": "Penjualan stabil",
+      "desc": "Omzet harian konsisten sepanjang tahun."
     },
     "growing": {
-      "name": "Bertumbuh",
-      "desc": "Penjualan naik perlahan dari bulan ke bulan."
+      "name": "Penjualan naik",
+      "desc": "Omzet naik perlahan dari bulan ke bulan."
     },
     "declining": {
-      "name": "Menurun",
-      "desc": "Penjualan turun perlahan dari bulan ke bulan."
+      "name": "Penjualan menurun",
+      "desc": "Omzet turun perlahan dari bulan ke bulan."
     },
     "volatile": {
-      "name": "Naik-turun",
-      "desc": "Penjualan harian sangat berubah-ubah."
+      "name": "Naik-turun tajam",
+      "desc": "Omzet harian sangat berubah-ubah, sulit ditebak."
     },
     "seasonal": {
-      "name": "Musiman",
-      "desc": "Stabil, dengan lonjakan menjelang Lebaran."
+      "name": "Ramai musiman",
+      "desc": "Stabil, dan ramai menjelang Lebaran."
     },
     "event_based": {
-      "name": "Bazaar",
-      "desc": "Hanya berjualan saat ada acara; banyak hari tanpa penjualan."
+      "name": "Jualan saat ada acara",
+      "desc": "Hanya berjualan saat ada bazar atau acara; banyak hari tanpa penjualan."
     }
   },
   "scales": {
-    "UMI": "Usaha mikro",
-    "UKE": "Usaha kecil",
-    "UME": "Usaha menengah"
+    "UMI": "Usaha Mikro (UMI)",
+    "UKE": "Usaha Kecil (UKE)",
+    "UME": "Usaha Menengah (UME)"
   },
   "locations": {
     "residential": "Perumahan",
@@ -94,81 +100,136 @@
     "market": "Pasar"
   },
   "merchant": {
-    "title": "Informasi merchant",
-    "subtitle": "Isi data dasar usaha, atau tekan \"Isi otomatis\".",
+    "title": "Data calon debitur",
+    "subtitle": "Isi data dasar usaha, atau tekan \"Isi otomatis\" untuk memakai data contoh.",
     "autofill": "Isi otomatis",
-    "note": "Informasi ini hanya untuk ditampilkan. Penilaian saat ini hanya memakai riwayat transaksi.",
+    "note": "Data ini hanya untuk laporan. Penilaian hanya memakai riwayat transaksi QRIS.",
     "fields": {
       "businessName": "Nama usaha",
       "ownerName": "Nama pemilik",
       "businessType": "Jenis usaha",
       "scale": "Skala usaha",
-      "location": "Lokasi",
-      "city": "Kota",
-      "yearsOperated": "Lama beroperasi (tahun)"
+      "location": "Lokasi usaha",
+      "city": "Kota / Kabupaten",
+      "yearsOperated": "Lama usaha berjalan (tahun)"
+    },
+    "placeholders": {
+      "businessName": "contoh: Toko Sembako Bu Sari",
+      "ownerName": "contoh: Sari Wulandari",
+      "businessType": "contoh: Toko sembako",
+      "city": "contoh: Kab. Sleman",
+      "yearsOperated": "contoh: 3"
     },
     "errors": {
       "required": "Wajib diisi",
       "years": "Masukkan angka 0 sampai 100"
     },
-    "run": "Jalankan penilaian"
+    "run": "Mulai analisa"
   },
   "running": {
-    "title": "Sedang menilai…",
+    "title": "Sedang menganalisa…",
+    "slow": "Koneksi lambat, mohon tunggu sebentar…",
     "steps": [
-      "Membaca transaksi",
+      "Membaca riwayat transaksi",
       "Menghitung pola penjualan",
-      "Menerapkan aturan penilaian"
+      "Mencocokkan dengan aturan penilaian"
     ]
   },
   "result": {
-    "title": "Hasil penilaian",
+    "title": "Hasil analisa",
     "verdict": {
-      "eligible": "Layak",
-      "manual_review": "Perlu Ditinjau",
-      "not_eligible": "Tidak Layak",
-      "not_assessed": "Tidak Dapat Dinilai"
+      "eligible": "Layak Dipertimbangkan",
+      "manual_review": "Perlu Dicek Lebih Lanjut",
+      "not_eligible": "Belum Layak",
+      "not_assessed": "Data Belum Cukup"
     },
     "verdictDesc": {
-      "eligible": "Pola transaksi merchant ini memenuhi semua syarat utama.",
-      "manual_review": "Sebagian syarat belum terpenuhi. Petugas perlu meninjau secara manual.",
-      "not_eligible": "Pola transaksi merchant ini belum memenuhi syarat.",
-      "not_assessed": "Data tidak cukup atau tidak valid untuk dinilai. Ini bukan nilai rendah."
+      "eligible": "Pola transaksi QRIS usaha ini sehat. Lanjutkan ke survei lapangan sebelum kredit diputuskan.",
+      "manual_review": "Ada hal yang perlu dipastikan saat survei sebelum kredit diputuskan.",
+      "not_eligible": "Pola transaksi QRIS usaha ini belum menunjukkan kemampuan bayar yang cukup.",
+      "not_assessed": "Riwayat transaksi terlalu pendek atau tidak bisa dibaca. Ini bukan nilai jelek."
     },
+    "assessedAs": "Dinilai per {{date}}",
+    "blockedBy": "Skor sudah cukup, tetapi ada syarat wajib yang belum terpenuhi: {{rules}}.",
     "score": "Skor",
-    "asOf": "Dinilai per {{date}}",
-    "blockedBy": "Ditahan oleh: {{rules}}",
-    "waterfall": "Bagaimana skor terbentuk",
-    "rules": "Rincian penilaian",
-    "points": "{{points}} dari {{max}} poin",
-    "passed": "Lulus",
-    "failed": "Tidak lulus",
-    "notApplicable": "Tidak berlaku",
-    "blocker": "Penahan persetujuan",
-    "startOver": "Mulai lagi",
-    "placeholder": "Visual lengkap akan dibuat di tahap berikutnya.",
-    "start": "Titik awal (netral)"
+    "scoreOutOf": "dari {{max}}",
+    "gaugeLabel": "Skor {{score}} dari {{max}}, masuk zona {{zone}}",
+    "zones": {
+      "low": "Belum Layak",
+      "review": "Perlu Dicek",
+      "good": "Layak"
+    },
+    "waterfall": "Bagaimana skor dihitung",
+    "waterfallHint": "Semua usaha mulai dari {{start}}. Setiap pemeriksaan menaikkan (hijau) atau menurunkan (merah) skor.",
+    "start": "Titik awal",
+    "final": "Skor akhir",
+    "wentUp": "naik ke {{value}}",
+    "wentDown": "turun ke {{value}}",
+    "notCounted": "Tidak dihitung dalam skor: {{rules}}.",
+    "nextSteps": {
+      "title": "Langkah berikutnya untuk petugas",
+      "eligible": "Lakukan survei lapangan seperti biasa.",
+      "checkDuringSurvey": "Pastikan hal berikut saat survei:",
+      "not_eligible": "Jika tetap ingin diproses, pastikan hal berikut saat survei:",
+      "explain": "Sampaikan hasil ini dengan baik. Pemohon dapat mengajukan lagi setelah penjualannya membaik.",
+      "moreData": "Minta riwayat transaksi QRIS yang lebih panjang (minimal 6 bulan), lalu analisa ulang.",
+      "fiveC": "Alat ini hanya menilai riwayat transaksi. Modal (Capital) dan agunan (Collateral) tetap dinilai saat survei."
+    },
+    "facts": {
+      "title": "Ringkasan usaha",
+      "monthly": "Rata-rata omzet per bulan",
+      "daily": "Rata-rata omzet per hari buka",
+      "activeDays": "Hari ada penjualan",
+      "period": "Periode data"
+    },
+    "rules": "Rincian pemeriksaan",
+    "status": {
+      "passed": "Baik",
+      "failed": "Kurang baik",
+      "notApplicable": "Tidak dinilai"
+    },
+    "effect": {
+      "up": "Menaikkan skor",
+      "down": "Menurunkan skor",
+      "none": "Tidak memengaruhi skor",
+      "notApplicable": "Tidak dinilai untuk usaha ini",
+      "required": "Syarat wajib: tidak menambah skor, tetapi menahan persetujuan jika tidak terpenuhi"
+    },
+    "requiredBadge": "Syarat wajib",
+    "aspect": "5C: {{aspect}}",
+    "engineNote": "Penjelasan sistem",
+    "startOver": "Mulai dari awal"
+  },
+  "aspects": {
+    "capacity": "Kemampuan bayar (Capacity)",
+    "character": "Karakter (Character)",
+    "condition": "Kondisi usaha (Condition)"
   },
   "rules": {
     "revenue_stability": {
-      "title": "Kestabilan penjualan",
-      "summary": "Apakah penjualan harian cukup stabil?"
+      "title": "Penjualan harian stabil",
+      "summary": "Apakah omzet harian tidak naik-turun terlalu tajam?",
+      "check": "Tanyakan kenapa penjualan harian naik-turun tajam. Apakah ada pemasukan lain di luar QRIS (misalnya tunai)?"
     },
     "trend_direction": {
-      "title": "Arah tren",
-      "summary": "Apakah penjualan tidak menurun tajam?"
+      "title": "Arah penjualan",
+      "summary": "Apakah omzet bulanan tidak terus menurun?",
+      "check": "Tanyakan kenapa penjualan menurun beberapa bulan terakhir: ada pesaing baru, pindah lokasi, atau harga bahan naik?"
     },
     "shock_recovery": {
-      "title": "Pemulihan setelah tutup",
-      "summary": "Apakah usaha pulih setelah tutup sementara?"
+      "title": "Pulih setelah tutup",
+      "summary": "Jika usaha pernah tutup sementara, apakah omzet kembali normal?",
+      "check": "Tanyakan alasan usaha tutup sementara, dan apakah penjualan sekarang sudah kembali normal."
     },
     "structural_irregularity_handling": {
-      "title": "Kontinuitas usaha",
-      "summary": "Apakah ada terlalu banyak hari tanpa penjualan?"
+      "title": "Rutin berjualan",
+      "summary": "Apakah usaha jarang libur tanpa alasan yang jelas?",
+      "check": "Tanyakan kenapa ada banyak hari tanpa penjualan. Apakah usaha buka setiap hari?"
     },
     "recent_activity": {
-      "title": "Masih aktif",
-      "summary": "Apakah usaha masih berjualan akhir-akhir ini?"
+      "title": "Masih aktif berjualan",
+      "summary": "Apakah masih ada transaksi akhir-akhir ini?",
+      "check": "Pastikan usaha masih buka: kunjungi lokasi atau hubungi pemilik."
     }
   }
 }

@@ -130,3 +130,29 @@
     @apply font-sans;
     }
 }
+/*
+ * FE-014: short, simple motion between pages. A step slides in from the side it comes from;
+ * result sections fade up one after another. Everyone who asks their device for reduced motion
+ * gets no animation at all.
+ */
+@keyframes step-in-forward {
+  from { opacity: 0; transform: translateX(1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes step-in-back {
+  from { opacity: 0; transform: translateX(-1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: none; }
+}
+.step-in-forward { animation: step-in-forward 280ms ease-out both; }
+.step-in-back { animation: step-in-back 280ms ease-out both; }
+.fade-up { animation: fade-up 320ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .step-in-forward,
+  .step-in-back,
+  .fade-up { animation: none; }
+}

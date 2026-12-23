@@ -1,42 +1,65 @@
-import { CircleCheck, CircleMinus, CircleX, ShieldAlert } from 'lucide-react'
+import { ArrowDown, ArrowUp, CircleCheck, CircleMinus, CircleX, ShieldAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { RuleOutcome } from '@/lib/api/types'
+import { effectOf, RULE_ASPECT } from '@/lib/results'
 import { cn } from '@/lib/utils'
+import { STATUS } from './status'
 
-/** One rule: status icon + word, points out of max, the engine's explanation (FE-007). */
+/**
+ * One check: status icon + word, which of the 5C it informs, its effect on the score in words,
+ * and the engine's own explanation (FE-007, FE-012). This list is also the table view of the charts.
+ */
 export function RuleCard({ rule }: { rule: RuleOutcome }) {
   const { t } = useTranslation()
   const status = !rule.applicable ? 'notApplicable' : rule.passed ? 'passed' : 'failed'
   const Icon = { passed: CircleCheck, failed: CircleX, notApplicable: CircleMinus }[status]
-  const color = { passed: 'text-green-700', failed: 'text-red-700', notApplicable: 'text-muted-foreground' }[status]
+  const iconColor = { passed: STATUS.good, failed: STATUS.critical, notApplicable: undefined }[status]
+  const effect = effectOf(rule)
+  const EffectIcon = effect === 'up' ? ArrowUp : effect === 'down' ? ArrowDown : null
+  const aspect = RULE_ASPECT[rule.rule]
 
   return (
-    <Card className={cn(rule.blocks_approval && !rule.passed && 'ring-2 ring-amber-500')}>
-      <CardHeader className="space-y-1">
+    <Card className={cn(rule.blocks_approval && rule.applicable && !rule.passed && 'ring-2 ring-amber-500')}>
+      <CardHeader className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Icon className={cn('size-6', color)} aria-hidden />
+            <Icon className={cn('size-6 shrink-0', !iconColor && 'text-muted-foreground')} style={{ color: iconColor }} aria-hidden />
             {t(`rules.${rule.rule}.title`)}
           </CardTitle>
-          <div className="flex gap-2">
-            {rule.blocks_approval && (
-              <Badge variant="outline">
-                <ShieldAlert aria-hidden /> {t('result.blocker')}
-              </Badge>
-            )}
-            <Badge variant={status === 'failed' ? 'destructive' : 'secondary'}>{t(`result.${status}`)}</Badge>
-          </div>
+          <Badge variant={status === 'failed' ? 'destructive' : 'secondary'} className="text-sm">
+            {t(`result.status.${status}`)}
+          </Badge>
         </div>
         <p className="text-muted-foreground">{t(`rules.${rule.rule}.summary`)}</p>
+        <div className="flex flex-wrap gap-2">
+          {aspect && (
+            <Badge variant="outline" className="text-sm">
+              {t('result.aspect', { aspect: t(`aspects.${aspect}`) })}
+            </Badge>
+          )}
+          {rule.blocks_approval && (
+            <Badge variant="outline" className="text-sm">
+              <ShieldAlert aria-hidden /> {t('result.requiredBadge')}
+            </Badge>
+          )}
+        </div>
       </CardHeader>
       <CardContent className="space-y-2">
-        {rule.applicable && rule.max_points > 0 && (
-          <p className="font-semibold">{t('result.points', { points: rule.points, max: rule.max_points })}</p>
-        )}
-        {/* The engine's own explanation, always in Bahasa Indonesia (FE-005). */}
-        <p lang="id" className="text-base">{rule.explanation}</p>
+        <p className="flex items-center gap-2 font-semibold">
+          {EffectIcon && (
+            <EffectIcon className="size-5" style={{ color: effect === 'up' ? STATUS.good : STATUS.critical }} aria-hidden />
+          )}
+          {t(`result.effect.${effect}`)}
+        </p>
+        <div className="rounded-lg bg-muted/50 p-3">
+          <p className="text-sm text-muted-foreground">{t('result.engineNote')}</p>
+          {/* The engine's own explanation, always in Bahasa Indonesia (FE-005). */}
+          <p lang="id" className="text-base">
+            {rule.explanation}
+          </p>
+        </div>
       </CardContent>
     </Card>
   )

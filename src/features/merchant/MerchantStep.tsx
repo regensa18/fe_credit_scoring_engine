@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { DatasetPreview } from '@/features/dataset/DatasetPreview'
 import { StepNav } from '@/features/wizard/StepNav'
 import { useWizard } from '@/store/wizard'
 import { autofill, LOCATIONS, merchantSchema, SCALES, type MerchantForm } from './schema'
@@ -54,11 +55,19 @@ export function MerchantStep() {
           <p className="text-muted-foreground">{t('merchant.subtitle')}</p>
         </div>
         {dataset && (
-          <Button type="button" variant="secondary" size="xl" onClick={() => reset(autofill(dataset) as MerchantForm)}>
+          <Button
+            type="button"
+            variant="secondary"
+            size="xl"
+            className="w-full sm:w-auto"
+            onClick={() => reset(autofill(dataset) as MerchantForm)}
+          >
             <Wand2 aria-hidden /> {t('merchant.autofill')}
           </Button>
         )}
       </div>
+
+      {dataset && <DatasetPreview dataset={dataset} />}
 
       <Alert>
         <Info aria-hidden />
@@ -66,10 +75,10 @@ export function MerchantStep() {
       </Alert>
 
       <Card>
-        <CardContent className="grid grid-cols-1 gap-6 pt-6 md:grid-cols-2">
-          {field('businessName', t('merchant.fields.businessName'), <Input id="businessName" className="h-12 text-base" {...register('businessName')} />)}
-          {field('ownerName', t('merchant.fields.ownerName'), <Input id="ownerName" className="h-12 text-base" {...register('ownerName')} />)}
-          {field('businessType', t('merchant.fields.businessType'), <Input id="businessType" className="h-12 text-base" {...register('businessType')} />)}
+        <CardContent className="grid grid-cols-1 gap-5 pt-6 md:grid-cols-2 md:gap-6">
+          {field('businessName', t('merchant.fields.businessName'), <Input id="businessName" className="h-12 text-base" placeholder={t('merchant.placeholders.businessName')} {...register('businessName')} />)}
+          {field('ownerName', t('merchant.fields.ownerName'), <Input id="ownerName" className="h-12 text-base" placeholder={t('merchant.placeholders.ownerName')} {...register('ownerName')} />)}
+          {field('businessType', t('merchant.fields.businessType'), <Input id="businessType" className="h-12 text-base" placeholder={t('merchant.placeholders.businessType')} {...register('businessType')} />)}
           {field(
             'scale',
             t('merchant.fields.scale'),
@@ -88,11 +97,11 @@ export function MerchantStep() {
               ))}
             </select>,
           )}
-          {field('city', t('merchant.fields.city'), <Input id="city" className="h-12 text-base" {...register('city')} />)}
+          {field('city', t('merchant.fields.city'), <Input id="city" className="h-12 text-base" placeholder={t('merchant.placeholders.city')} {...register('city')} />)}
           {field(
             'yearsOperated',
             t('merchant.fields.yearsOperated'),
-            <Input id="yearsOperated" type="number" min={0} max={100} step={0.5} className="h-12 text-base" {...register('yearsOperated', { valueAsNumber: true })} />,
+            <Input id="yearsOperated" type="number" inputMode="decimal" placeholder={t('merchant.placeholders.yearsOperated')} min={0} max={100} step={0.5} className="h-12 text-base" {...register('yearsOperated', { valueAsNumber: true })} />,
           )}
         </CardContent>
       </Card>

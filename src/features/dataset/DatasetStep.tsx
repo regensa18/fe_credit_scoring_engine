@@ -1,4 +1,6 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
+import { LoaderCircle } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ErrorPanel } from '@/features/wizard/ErrorPanel'
 import { StepNav } from '@/features/wizard/StepNav'
@@ -6,14 +8,19 @@ import { generatorApi } from '@/lib/api/generator'
 import type { Preset } from '@/lib/api/types'
 import { useWizard } from '@/store/wizard'
 import { CustomizePanel } from './CustomizePanel'
-import { DatasetPreview } from './DatasetPreview'
 import { PresetCard } from './PresetCard'
 
 const GROUPS: Preset['group'][] = ['standard', 'with_shock']
 
+/**
+ * Step 1 (FE-004, FE-014): tapping a card only selects it. The one "Lanjut" button generates the
+ * data and moves to step 2, where the summary and download now live. Going back and pressing
+ * "Lanjut" on the same card reuses the data already generated.
+ */
 export function DatasetStep() {
   const { t } = useTranslation()
   const { dataset, chooseDataset, goTo } = useWizard()
+  const [selectedId, setSelectedId] = useState<string | null>(dataset?.preset_id ?? null)
 
   const presets = useQuery({ queryKey: ['presets'], queryFn: generatorApi.presets })
   const catalog = useQuery({ queryKey: ['catalog'], queryFn: generatorApi.catalog })
@@ -23,6 +30,13 @@ export function DatasetStep() {
   })
 
   const businessLabel = (key: string) => catalog.data?.business_types.find((b) => b.key === key)?.label ?? key
+  const selected = presets.data?.find((p) => p.id === selectedId)
+
+  const proceed = () => {
+    if (!selectedId) return
+    if (dataset?.preset_id === selectedId) goTo(2)
+    else generate.mutate(selectedId)
+  }
 
   return (
     <section className="space-y-6">
@@ -32,7 +46,9 @@ export function DatasetStep() {
       </div>
 
       {presets.isPending && <p>{t('common.loading')}</p>}
-      {presets.isError && <ErrorPanel error={presets.error} service="generator" onRetry={() => presets.refetch()} />}
+      {presets.isError && (
+        <ErrorPanel error={presets.error} service="generator" onRetry={() => presets.refetch()} />
+      )}
 
       {presets.data &&
         GROUPS.map((group) => (
@@ -46,10 +62,9 @@ export function DatasetStep() {
                     key={preset.id}
                     preset={preset}
                     businessLabel={businessLabel(preset.params.business_type)}
-                    selected={dataset?.preset_id === preset.id}
-                    loading={generate.isPending && generate.variables === preset.id}
+                    selected={selectedId === preset.id}
                     disabled={generate.isPending}
-                    onChoose={() => generate.mutate(preset.id)}
+                    onSelect={() => setSelectedId(preset.id)}
                   />
                 ))}
             </div>
@@ -58,10 +73,37 @@ export function DatasetStep() {
 
       <CustomizePanel />
 
-      {generate.isError && <ErrorPanel error={generate.error} service="generator" />}
-      {dataset && <DatasetPreview dataset={dataset} />}
+      {generate.isError && <ErrorPanel error={generate.error} service="generator" onRetry={proceed} />}
 
-      <StepNav onNext={() => goTo(2)} nextDisabled={!dataset} />
+      {/* Sticky on every screen size: on a phone the button would otherwise sit below ten cards. */}
+      <div className="sticky bottom-0 z-10 -mx-4 border-t bg-background/95 px-4 pb-4 backdrop-blur supports-backdrop-filter:bg-background/80">
+        <p className="pt-3 text-base" aria-live="polite">
+          {selected ? (
+            <>
+              <span className="text-muted-foreground">{t('dataset.selectedLabel')} </span>
+              <strong>
+                {t(`archetypes.${selected.params.archetype}.name`)} ·{' '}
+                {businessLabel(selected.params.business_type)}
+              </strong>
+            </>
+          ) : (
+            <span className="text-muted-foreground">{t('dataset.pickFirst')}</span>
+          )}
+        </p>
+        <StepNav
+          className="border-t-0 pt-3"
+          onNext={proceed}
+          nextDisabled={!selectedId || generate.isPending}
+          nextLabel={
+            generate.isPending ? (
+              <>
+                <LoaderCircle className="animate-spin" aria-hidden /> {t('dataset.generating')}
+              </>
+            ) : undefined
+          }
+          hideNextArrow={generate.isPending}
+        />
+      </div>
     </section>
   )
 }

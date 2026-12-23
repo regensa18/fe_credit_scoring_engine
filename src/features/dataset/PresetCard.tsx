@@ -1,4 +1,4 @@
-import { CircleCheck, LoaderCircle } from 'lucide-react'
+import { CircleCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -12,13 +12,15 @@ interface Props {
   preset: Preset
   businessLabel: string
   selected: boolean
-  loading: boolean
   disabled: boolean
-  onChoose: () => void
+  onSelect: () => void
 }
 
-/** One merchant type. The whole card is a single large button (FE-004, FE-008). */
-export function PresetCard({ preset, businessLabel, selected, loading, disabled, onChoose }: Props) {
+/**
+ * One merchant type. The whole card is a single large button (FE-004, FE-008). Tapping it only
+ * selects it; the step's "Lanjut" button generates the data (FE-014).
+ */
+export function PresetCard({ preset, businessLabel, selected, disabled, onSelect }: Props) {
   const { t, i18n } = useTranslation()
   const { params } = preset
   const Icon = ARCHETYPE_ICONS[params.archetype] ?? CircleCheck
@@ -26,19 +28,23 @@ export function PresetCard({ preset, businessLabel, selected, loading, disabled,
   return (
     <button
       type="button"
-      onClick={onChoose}
+      onClick={onSelect}
       disabled={disabled}
       aria-pressed={selected}
       className="rounded-xl text-left focus-visible:outline-3 focus-visible:outline-ring disabled:cursor-wait"
     >
-      <Card className={cn('h-full transition-shadow hover:shadow-md', selected && 'ring-3 ring-primary')}>
+      <Card
+        className={cn(
+          'h-full transition-[box-shadow,transform] duration-200 hover:shadow-md motion-safe:active:scale-[0.99]',
+          selected && 'ring-3 ring-primary',
+        )}
+      >
         <CardHeader>
           <div className="flex items-start justify-between gap-3">
             <span className="flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Icon className="size-7" aria-hidden />
             </span>
-            {loading && <LoaderCircle className="size-6 animate-spin text-muted-foreground" aria-label={t('dataset.generating')} />}
-            {selected && !loading && (
+            {selected && (
               <Badge>
                 <CircleCheck aria-hidden /> {t('dataset.selected')}
               </Badge>
@@ -55,7 +61,8 @@ export function PresetCard({ preset, businessLabel, selected, loading, disabled,
             <Badge variant="outline">{t(`locations.${params.location_type}`)}</Badge>
           )}
           {params.shock && (
-            <Badge variant="outline">
+            // Long on phones: let this one badge wrap instead of running past the card edge.
+            <Badge variant="outline" className="h-auto text-left whitespace-normal">
               {t('dataset.closure', {
                 days: params.shock.duration_days,
                 date: formatDate(params.shock.date, i18n.language),
