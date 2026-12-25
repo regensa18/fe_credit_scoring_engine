@@ -346,3 +346,23 @@ This replaces the greyed-out card from FE-014.
   fields accept `0,5` or `0.5`.
 - **Code:** `src/features/dataset/customize/` contains `CustomizePanel.tsx`, `fields.tsx` and
   `buildBody.ts` (form → request, tested).
+
+---
+
+## FE-016: Dark mode
+
+**Context:** Loan officers often work in the evening or in dim rooms, and many phones are set to
+dark mode.
+
+**Decision:**
+- **One toggle in the header,** next to the language switch. It shows the mode you switch to,
+  as icon + word ("Gelap" / "Terang"); on a phone only the icon shows (FE-013).
+- **Default follows the device** (`prefers-color-scheme`), also when the device changes while
+  the page is open. Once the toggle is used, that choice is saved in `localStorage` and wins.
+- **No white flash:** an inline script in `index.html` sets the `dark` class on `<html>` before
+  the first paint; `src/lib/theme.ts` keeps it in sync afterwards. `color-scheme` is set too, so
+  native dropdowns and scrollbars turn dark.
+- **Colours:** the shadcn tokens in `index.css` already had a `.dark` set. The status colours
+  (gauge, waterfall, rule icons) moved from hex in `status.ts` to `--status-*` variables, with
+  slightly lighter green and red in dark mode to keep their contrast. The amber, green, red and
+  slate banners got `dark:` variants. Status still never relies on colour alone (FE-008).

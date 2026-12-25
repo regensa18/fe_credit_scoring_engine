@@ -35,7 +35,7 @@ export function NextSteps({ assessment }: { assessment: Assessment }) {
                 const Icon = blocking.has(rule) ? ShieldAlert : MessageCircleQuestion
                 return (
                   <li key={rule} className="flex gap-3 rounded-lg bg-muted/60 p-3">
-                    <Icon className="mt-0.5 size-5 shrink-0 text-amber-700" aria-hidden />
+                    <Icon className="mt-0.5 size-5 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
                     <div>
                       <p className="font-semibold">{t(`rules.${rule}.title`)}</p>
                       <p>{t(`rules.${rule}.check`)}</p>

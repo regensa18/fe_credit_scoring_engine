@@ -7,6 +7,7 @@ import { MerchantStep } from '@/features/merchant/MerchantStep'
 import { ResultStep } from '@/features/assessment/ResultStep'
 import { useWizard } from '@/store/wizard'
 import { LanguageToggle } from './LanguageToggle'
+import { ThemeToggle } from './ThemeToggle'
 import { Stepper } from './Stepper'
 
 export function WizardShell() {
@@ -25,11 +26,14 @@ export function WizardShell() {
         <div className="mx-auto max-w-5xl space-y-2 px-4 py-4">
           <div className="flex items-start justify-between gap-3">
             <h1 className="text-xl leading-tight font-bold sm:text-2xl">{t('app.title')}</h1>
-            <LanguageToggle />
+            <div className="flex shrink-0 items-center gap-2">
+              <ThemeToggle />
+              <LanguageToggle />
+            </div>
           </div>
           <p className="text-sm text-muted-foreground sm:text-base">{t('app.subtitle')}</p>
           {/* Always visible: this demo must never be mistaken for a real applicant's data (FE-011). */}
-          <Badge variant="outline" className="border-amber-500 bg-amber-50 text-sm text-amber-950">
+          <Badge variant="outline" className="border-amber-500 bg-amber-50 text-sm text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">
             <FlaskConical aria-hidden /> {t('app.sampleData')}
           </Badge>
         </div>

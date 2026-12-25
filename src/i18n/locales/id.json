@@ -3,6 +3,9 @@
     "title": "Analisa Usaha dari Transaksi QRIS",
     "subtitle": "Alat bantu analisa kredit: menilai kesehatan usaha dari riwayat transaksi QRIS. Keputusan tetap di tangan Anda dan komite kredit.",
     "sampleData": "Data contoh",
+    "darkMode": "Mode gelap",
+    "themeDark": "Gelap",
+    "themeLight": "Terang",
     "language": "Bahasa"
   },
   "common": {

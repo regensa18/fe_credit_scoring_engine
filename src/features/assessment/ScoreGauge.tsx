@@ -84,8 +84,8 @@ export function ScoreGauge({ assessment }: { assessment: Assessment }) {
           <text x={CX + R} y={CY + 28} textAnchor="middle" className="fill-muted-foreground text-[10px]">
             {max}
           </text>
-          {/* The score marker: a dark dot on the arc with a white ring so it stands off any zone colour. */}
-          <circle cx={marker.x} cy={marker.y} r={STROKE / 2 + 1} className="fill-foreground" stroke="white" strokeWidth={3} />
+          {/* The score marker: a dot in the text colour, ringed in the card colour so it stands off any zone colour. */}
+          <circle cx={marker.x} cy={marker.y} r={STROKE / 2 + 1} className="fill-foreground stroke-card" strokeWidth={3} />
           <text x={CX} y={CY - 14} textAnchor="middle" className="fill-foreground text-[52px] font-bold">
             {score}
           </text>
@@ -118,7 +118,7 @@ export function ScoreGauge({ assessment }: { assessment: Assessment }) {
         </ul>
 
         {blockers && (
-          <p className="flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-base text-amber-950">
+          <p className="flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-base text-amber-950 dark:bg-amber-950/40 dark:text-amber-50">
             <ShieldAlert className="mt-0.5 size-5 shrink-0" aria-hidden />
             {t('result.blockedBy', { rules: blockers })}
           </p>

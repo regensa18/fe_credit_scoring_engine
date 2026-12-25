@@ -3,6 +3,9 @@
     "title": "Business Analysis from QRIS Transactions",
     "subtitle": "A credit analysis aid: it judges how healthy a business is from its QRIS transaction history. The decision stays with you and the credit committee.",
     "sampleData": "Sample data",
+    "darkMode": "Dark mode",
+    "themeDark": "Dark",
+    "themeLight": "Light",
     "language": "Language"
   },
   "common": {
