@@ -1,17 +1,20 @@
 import { RotateCcw } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { ErrorPanel } from '@/features/wizard/ErrorPanel'
 import { StepNav } from '@/features/wizard/StepNav'
+import type { Audience } from '@/lib/api/types'
 import { cn } from '@/lib/utils'
 import { useWizard } from '@/store/wizard'
+import { AudienceToggle } from './AudienceToggle'
 import { BusinessFacts } from './BusinessFacts'
 import { NextSteps } from './NextSteps'
 import { RuleCard } from './RuleCard'
 import { RunningScreen } from './RunningScreen'
 import { ScoreGauge } from './ScoreGauge'
 import { ScoreWaterfall } from './ScoreWaterfall'
+import { SummaryPanel } from './SummaryPanel'
 import { useAssessment } from './useAssessment'
 import { VerdictBanner } from './VerdictBanner'
 
@@ -27,11 +30,13 @@ function Reveal({ order, className, children }: { order: number; className?: str
 /**
  * Result page, in the order an officer needs it (FE-012): the verdict, what to do next, why
  * (gauge and waterfall), the business in rupiah, then each check in detail.
+ * The engine's texts can be read as the loan officer's or the merchant's version (FE-017).
  */
 export function ResultStep() {
   const { t } = useTranslation()
   const { dataset, profile, goTo, reset } = useWizard()
   const assessment = useAssessment(dataset, profile)
+  const [audience, setAudience] = useState<Audience>('loan_officer')
 
   // Guard: step 3 without data (should not happen through the wizard) sends the user back.
   if (!dataset || !profile) return <StepNav onBack={() => goTo(1)} />
@@ -39,7 +44,10 @@ export function ResultStep() {
 
   return (
     <section className="space-y-6">
-      <h2 className="text-2xl font-bold">{t('result.title')}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-bold">{t('result.title')}</h2>
+        {assessment.data && <AudienceToggle value={audience} onChange={setAudience} />}
+      </div>
 
       {assessment.isError && (
         <ErrorPanel error={assessment.error} service="engine" onRetry={() => assessment.refetch()} />
@@ -50,6 +58,12 @@ export function ResultStep() {
           <Reveal order={0}>
             <VerdictBanner assessment={assessment.data} businessName={profile.businessName} />
           </Reveal>
+          {/* For not_assessed the officer's summary is the banner's reason; don't say it twice. */}
+          {!(assessment.data.decision === 'not_assessed' && audience === 'loan_officer') && (
+            <Reveal order={1}>
+              <SummaryPanel assessment={assessment.data} audience={audience} />
+            </Reveal>
+          )}
           <Reveal order={1}>
             <NextSteps assessment={assessment.data} />
           </Reveal>
@@ -67,7 +81,7 @@ export function ResultStep() {
               <h3 className="text-xl font-semibold">{t('result.rules')}</h3>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {assessment.data.rules.map((r) => (
-                  <RuleCard key={r.rule} rule={r} />
+                  <RuleCard key={r.rule} rule={r} audience={audience} />
                 ))}
               </div>
             </Reveal>

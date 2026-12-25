@@ -2,16 +2,17 @@ import { ArrowDown, ArrowUp, CircleCheck, CircleMinus, CircleX, ShieldAlert } fr
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import type { RuleOutcome } from '@/lib/api/types'
+import type { Audience, RuleOutcome } from '@/lib/api/types'
 import { effectOf, RULE_ASPECT } from '@/lib/results'
 import { cn } from '@/lib/utils'
 import { STATUS } from './status'
 
 /**
  * One check: status icon + word, which of the 5C it informs, its effect on the score in words,
- * and the engine's own explanation (FE-007, FE-012). This list is also the table view of the charts.
+ * and the engine's own explanation for the chosen reader (FE-007, FE-012, FE-017). This list is
+ * also the table view of the charts.
  */
-export function RuleCard({ rule }: { rule: RuleOutcome }) {
+export function RuleCard({ rule, audience = 'loan_officer' }: { rule: RuleOutcome; audience?: Audience }) {
   const { t } = useTranslation()
   const status = !rule.applicable ? 'notApplicable' : rule.passed ? 'passed' : 'failed'
   const Icon = { passed: CircleCheck, failed: CircleX, notApplicable: CircleMinus }[status]
@@ -25,7 +26,11 @@ export function RuleCard({ rule }: { rule: RuleOutcome }) {
       <CardHeader className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Icon className={cn('size-6 shrink-0', !iconColor && 'text-muted-foreground')} style={{ color: iconColor }} aria-hidden />
+            <Icon
+              className={cn('size-6 shrink-0', !iconColor && 'text-muted-foreground')}
+              style={{ color: iconColor }}
+              aria-hidden
+            />
             {t(`rules.${rule.rule}.title`)}
           </CardTitle>
           <Badge variant={status === 'failed' ? 'destructive' : 'secondary'} className="text-sm">
@@ -49,7 +54,11 @@ export function RuleCard({ rule }: { rule: RuleOutcome }) {
       <CardContent className="space-y-2">
         <p className="flex items-center gap-2 font-semibold">
           {EffectIcon && (
-            <EffectIcon className="size-5" style={{ color: effect === 'up' ? STATUS.good : STATUS.critical }} aria-hidden />
+            <EffectIcon
+              className="size-5"
+              style={{ color: effect === 'up' ? STATUS.good : STATUS.critical }}
+              aria-hidden
+            />
           )}
           {t(`result.effect.${effect}`)}
         </p>
@@ -57,7 +66,7 @@ export function RuleCard({ rule }: { rule: RuleOutcome }) {
           <p className="text-sm text-muted-foreground">{t('result.engineNote')}</p>
           {/* The engine's own explanation, always in Bahasa Indonesia (FE-005). */}
           <p lang="id" className="text-base">
-            {rule.explanation}
+            {rule.explanation[audience]}
           </p>
         </div>
       </CardContent>

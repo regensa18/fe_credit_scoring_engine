@@ -195,6 +195,13 @@
     },
     "requiredBadge": "Syarat wajib",
     "aspect": "5C: {{aspect}}",
+    "summaryTitle": "Ringkasan hasil",
+    "audience": {
+      "label": "Penjelasan untuk",
+      "loan_officer": "Petugas",
+      "merchant": "Pelaku usaha",
+      "merchantHint": "Bahasa sederhana untuk dibacakan atau ditunjukkan kepada pemilik usaha."
+    },
     "engineNote": "Penjelasan sistem",
     "startOver": "Mulai dari awal"
   },

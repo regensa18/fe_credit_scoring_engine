@@ -137,6 +137,16 @@ export type CreateDatasetBody = { preset_id: string } | { params: Partial<Datase
 // ---------- engine ----------
 export type Decision = 'eligible' | 'manual_review' | 'not_eligible' | 'not_assessed'
 
+/** The same finding for two readers, both in Bahasa Indonesia (engine TD-017, FE-017). */
+export interface Explanation {
+  /** For the BPR loan officer: measured values and limits. */
+  loan_officer: string
+  /** For the business owner: plain words, no limits, a tip when a check fails. */
+  merchant: string
+}
+
+export type Audience = keyof Explanation
+
 export interface RuleOutcome {
   rule: string
   applicable: boolean
@@ -144,7 +154,7 @@ export interface RuleOutcome {
   points: number
   max_points: number
   blocks_approval: boolean
-  explanation: string
+  explanation: Explanation
 }
 
 export interface ScoringConfig {
@@ -160,6 +170,7 @@ export interface Assessment {
   score: number | null
   decision: Decision
   reason: string | null
+  summary: Explanation
   approval_blocked_by: string[]
   rules: RuleOutcome[]
   scoring: ScoringConfig & { best_possible: number }

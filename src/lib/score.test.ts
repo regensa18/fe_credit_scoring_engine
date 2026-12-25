@@ -9,12 +9,13 @@ const rule = (name: string, points: number, max: number, applicable = true): Rul
   points,
   max_points: max,
   blocks_approval: false,
-  explanation: '',
+  explanation: { loan_officer: '', merchant: '' },
 })
 
 const assessment = (rules: RuleOutcome[], score: number): Assessment => ({
   merchant_id: 'SYN-test',
   engine: 'rule_based_v1',
+  summary: { loan_officer: '', merchant: '' },
   as_of: '2025-12-31',
   score,
   decision: 'eligible',

@@ -195,6 +195,13 @@
     },
     "requiredBadge": "Required",
     "aspect": "5C: {{aspect}}",
+    "summaryTitle": "Summary",
+    "audience": {
+      "label": "Explanations for",
+      "loan_officer": "Loan officer",
+      "merchant": "Business owner",
+      "merchantHint": "Plain words to read out or show to the business owner."
+    },
     "engineNote": "System explanation",
     "startOver": "Start over"
   },

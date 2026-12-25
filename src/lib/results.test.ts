@@ -11,13 +11,14 @@ const rule = (name: string, o: Partial<RuleOutcome> = {}): RuleOutcome => ({
   points: 15,
   max_points: 15,
   blocks_approval: false,
-  explanation: '',
+  explanation: { loan_officer: '', merchant: '' },
   ...o,
 })
 
 const assessment = (decision: Decision, rules: RuleOutcome[]): Assessment => ({
   merchant_id: 'SYN-test',
   engine: 'rule_based_v1',
+  summary: { loan_officer: '', merchant: '' },
   as_of: '2025-12-31',
   score: decision === 'not_assessed' ? null : 70,
   decision,

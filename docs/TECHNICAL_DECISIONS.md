@@ -366,3 +366,27 @@ dark mode.
   (gauge, waterfall, rule icons) moved from hex in `status.ts` to `--status-*` variables, with
   slightly lighter green and red in dark mode to keep their contrast. The amber, green, red and
   slate banners got `dark:` variants. Status still never relies on colour alone (FE-008).
+
+---
+
+## FE-017: Explanations for the loan officer or the business owner
+
+**Context:** The engine now returns every explanation in two versions (engine TD-017): each
+rule's `explanation` and a new `summary` are `{loan_officer, merchant}`. The merchant version
+uses plain words with a tip when a check fails, so the officer can read it out or show the
+screen to the business owner.
+
+**Decision:**
+- **A "Penjelasan untuk: Petugas | Pelaku usaha" switch** next to the result title. It looks
+  like the language switch (icon + word). It starts on "Petugas" every time a result opens,
+  because the officer is the main user (FE-011).
+- **The switch changes only the engine's texts:** the new summary card under the verdict and
+  the explanation in each rule card. The verdict, gauge, waterfall and next steps stay the
+  officer's view, because they are the bank's working tools.
+- **Summary card:** it shows `summary[audience]`. In the merchant view it adds a hint that the
+  text is meant for the owner. It is hidden for `not_assessed` in the officer view, because
+  there it equals the `reason` already shown in the verdict banner.
+- Both versions are written by the engine in Bahasa Indonesia, so they keep `lang="id"` in the
+  English UI too (FE-005).
+- **Code:** `AudienceToggle.tsx` and `SummaryPanel.tsx` in `src/features/assessment/`. The
+  audience is local state in `ResultStep`, and `RuleCard` takes an optional `audience` prop.
