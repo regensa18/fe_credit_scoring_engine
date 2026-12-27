@@ -9,31 +9,45 @@ const STEPS: { step: Step; key: string }[] = [
   { step: 3, key: 'steps.result' },
 ]
 
-/** Large step indicator (FE-006). Steps are not clickable: navigation is by Back/Next only. */
+/**
+ * Large step indicator (FE-006). Steps are not clickable: navigation is by Back/Next only.
+ * On phones each label sits under its circle, and "Langkah 2 dari 3" is spelled out (FE-013).
+ */
 export function Stepper({ current }: { current: Step }) {
   const { t } = useTranslation()
   return (
-    <ol className="flex items-center gap-2 sm:gap-4" aria-label="progress">
-      {STEPS.map(({ step, key }, i) => {
-        const done = step < current
-        const active = step === current
-        return (
-          <li key={step} className="flex flex-1 items-center gap-2 sm:gap-4" aria-current={active ? 'step' : undefined}>
-            <span
-              className={cn(
-                'flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-lg font-bold',
-                done && 'border-primary bg-primary text-primary-foreground',
-                active && 'border-primary text-primary',
-                !done && !active && 'border-muted-foreground/40 text-muted-foreground',
-              )}
+    <nav aria-label={t('steps.progress', { current, total: STEPS.length })} className="space-y-2">
+      <p className="text-sm font-medium text-muted-foreground sm:hidden">
+        {t('steps.progress', { current, total: STEPS.length })}
+      </p>
+      <ol className="flex items-start gap-2 sm:items-center sm:gap-4">
+        {STEPS.map(({ step, key }, i) => {
+          const done = step < current
+          const active = step === current
+          return (
+            <li
+              key={step}
+              className="flex flex-1 flex-col items-center gap-1 text-center sm:flex-row sm:gap-4 sm:text-left"
+              aria-current={active ? 'step' : undefined}
             >
-              {done ? <Check className="size-5" aria-hidden /> : step}
-            </span>
-            <span className={cn('text-base font-medium', !active && 'text-muted-foreground')}>{t(key)}</span>
-            {i < STEPS.length - 1 && <span className="hidden h-0.5 flex-1 bg-border sm:block" aria-hidden />}
-          </li>
-        )
-      })}
-    </ol>
+              <span
+                className={cn(
+                  'flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-lg font-bold',
+                  done && 'border-primary bg-primary text-primary-foreground',
+                  active && 'border-primary text-primary',
+                  !done && !active && 'border-muted-foreground/40 text-muted-foreground',
+                )}
+              >
+                {done ? <Check className="size-5" aria-hidden /> : step}
+              </span>
+              <span className={cn('text-sm leading-tight font-medium sm:text-base', active ? 'font-bold' : 'text-muted-foreground')}>
+                {t(key)}
+              </span>
+              {i < STEPS.length - 1 && <span className="hidden h-0.5 flex-1 bg-border sm:block" aria-hidden />}
+            </li>
+          )
+        })}
+      </ol>
+    </nav>
   )
 }

@@ -42,6 +42,53 @@ export interface Catalog {
   location_types: { key: string; weekday_mult: number; weekend_mult: number }[]
   shock_recoveries: string[]
   defaults: { days: number; start_date: string }
+  advanced_defaults: Record<string, unknown>
+  limits: Record<string, { min: number; max: number }>
+}
+
+/** POST /datasets/custom. Every `advanced` field is optional; left out = archetype/scale default. */
+export interface CustomDatasetBody {
+  general: Omit<DatasetParams, 'seed'>
+  advanced?: {
+    seed?: number
+    merchant?: { merchant_id?: string; business_name?: string }
+    volume?: { base_daily_revenue?: number; mean_tx_per_day?: number; amount_spread_sigma?: number }
+    pattern?: {
+      trend_slope?: number
+      noise_sigma?: number
+      seasonal?: { peak_date: string; amplitude: number; width_days?: number }
+    }
+    holidays?: string[]
+    event?: {
+      n_events?: number
+      event_revenue?: number
+      duration_min?: number
+      duration_max?: number
+      noise_sigma?: number
+    }
+  }
+}
+
+/** GET /glossary: plain-language help for every request param. */
+export interface GlossaryField {
+  path: string
+  label: string
+  description: string
+  unit: string | null
+  default: unknown
+  default_note: string | null
+  example: unknown
+  required: boolean
+  min: number | null
+  min_exclusive: boolean
+  max: number | null
+  max_exclusive: boolean
+  values: { key: string; label: string; description: string }[] | null
+}
+
+export interface Glossary {
+  lang: 'id' | 'en'
+  sections: { key: string; title: string; description: string; fields: GlossaryField[] }[]
 }
 
 export interface DatasetSummary {
@@ -74,6 +121,7 @@ export interface Dataset {
   expected_eligible: ExpectedEligible
   summary: DatasetSummary
   suggested_profile: SuggestedProfile
+  advanced?: CustomDatasetBody['advanced'] | null
   created_at: string
 }
 
@@ -89,6 +137,16 @@ export type CreateDatasetBody = { preset_id: string } | { params: Partial<Datase
 // ---------- engine ----------
 export type Decision = 'eligible' | 'manual_review' | 'not_eligible' | 'not_assessed'
 
+/** The same finding for two readers, both in Bahasa Indonesia (engine TD-017, FE-017). */
+export interface Explanation {
+  /** For the BPR loan officer: measured values and limits. */
+  loan_officer: string
+  /** For the business owner: plain words, no limits, a tip when a check fails. */
+  merchant: string
+}
+
+export type Audience = keyof Explanation
+
 export interface RuleOutcome {
   rule: string
   applicable: boolean
@@ -96,7 +154,7 @@ export interface RuleOutcome {
   points: number
   max_points: number
   blocks_approval: boolean
-  explanation: string
+  explanation: Explanation
 }
 
 export interface ScoringConfig {
@@ -112,6 +170,7 @@ export interface Assessment {
   score: number | null
   decision: Decision
   reason: string | null
+  summary: Explanation
   approval_blocked_by: string[]
   rules: RuleOutcome[]
   scoring: ScoringConfig & { best_possible: number }

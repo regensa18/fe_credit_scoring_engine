@@ -6,15 +6,23 @@ import { Progress } from '@/components/ui/progress'
 import { cn } from '@/lib/utils'
 import { MIN_LOADING_MS } from './useAssessment'
 
+const SLOW_AFTER_MS = 8000
+
 /** Short loading screen with three staged messages (FE-006). */
 export function RunningScreen() {
   const { t } = useTranslation()
   const steps = t('running.steps', { returnObjects: true }) as string[]
   const [stage, setStage] = useState(0)
+  const [slow, setSlow] = useState(false)
 
   useEffect(() => {
     const id = setInterval(() => setStage((s) => Math.min(s + 1, steps.length - 1)), MIN_LOADING_MS / steps.length)
-    return () => clearInterval(id)
+    // On a slow mobile connection the real request can outlast the staged messages (FE-013).
+    const slowId = setTimeout(() => setSlow(true), SLOW_AFTER_MS)
+    return () => {
+      clearInterval(id)
+      clearTimeout(slowId)
+    }
   }, [steps.length])
 
   return (
@@ -36,6 +44,7 @@ export function RunningScreen() {
             </li>
           ))}
         </ul>
+        {slow && <p className="text-center text-base text-muted-foreground">{t('running.slow')}</p>}
       </CardContent>
     </Card>
   )

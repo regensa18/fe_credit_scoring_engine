@@ -1,33 +1,29 @@
-import { CircleCheck, CircleHelp, CircleX, Eye, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import type { Assessment, Decision } from '@/lib/api/types'
+import type { Assessment } from '@/lib/api/types'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
-
-const STYLE: Record<Decision, { icon: LucideIcon; className: string }> = {
-  eligible: { icon: CircleCheck, className: 'border-green-600 bg-green-50 text-green-900' },
-  manual_review: { icon: Eye, className: 'border-amber-500 bg-amber-50 text-amber-900' },
-  not_eligible: { icon: CircleX, className: 'border-red-600 bg-red-50 text-red-900' },
-  not_assessed: { icon: CircleHelp, className: 'border-slate-400 bg-slate-50 text-slate-900' },
-}
+import { DECISION_STYLE } from './status'
 
 /** The plain-word verdict: icon + text + colour, never colour alone (FE-007, FE-008). */
-export function VerdictBanner({ assessment }: { assessment: Assessment }) {
+export function VerdictBanner({ assessment, businessName }: { assessment: Assessment; businessName: string }) {
   const { t, i18n } = useTranslation()
-  const { icon: Icon, className } = STYLE[assessment.decision]
-  const blockers = assessment.approval_blocked_by.map((r) => t(`rules.${r}.title`)).join(', ')
+  const { icon: Icon, className } = DECISION_STYLE[assessment.decision]
 
   return (
-    <div className={cn('flex items-start gap-4 rounded-xl border-2 p-6', className)}>
-      <Icon className="size-12 shrink-0" aria-hidden />
-      <div className="space-y-1">
-        <p className="text-3xl font-bold">{t(`result.verdict.${assessment.decision}`)}</p>
+    <div className={cn('flex items-start gap-3 rounded-xl border-2 p-4 sm:gap-4 sm:p-6', className)} role="status">
+      <Icon className="size-10 shrink-0 sm:size-12" aria-hidden />
+      <div className="min-w-0 space-y-1">
+        <p className="text-sm font-medium opacity-80">{businessName}</p>
+        <p className="text-2xl leading-tight font-bold sm:text-3xl">{t(`result.verdict.${assessment.decision}`)}</p>
         <p className="text-lg">{t(`result.verdictDesc.${assessment.decision}`)}</p>
-        {assessment.reason && <p className="text-base">{assessment.reason}</p>}
-        {blockers && <p className="text-base font-semibold">{t('result.blockedBy', { rules: blockers })}</p>}
-        <p className="text-sm opacity-80">
-          {assessment.merchant_id} · {t('result.asOf', { date: formatDate(assessment.as_of, i18n.language) })}
-        </p>
+        {/* The engine's reason for not_assessed, always in Bahasa Indonesia (FE-005). */}
+        {assessment.reason && (
+          <p lang="id" className="text-base">
+            {assessment.reason}
+          </p>
+        )}
+        <p className="text-sm opacity-80">{t('result.assessedAs', { date: formatDate(assessment.as_of, i18n.language) })}</p>
+        <p className="font-mono text-xs break-all opacity-70">{assessment.merchant_id}</p>
       </div>
     </div>
   )

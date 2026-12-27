@@ -5,9 +5,10 @@ A proof-of-concept web page for the
 or download its transactions, fill in (or auto-fill) basic merchant info, run the engine, and
 see an explained result. All data is synthetic.
 
-**Status:** decisions made, back-end APIs built, front-end skeleton working. The result
-visuals (gauge, waterfall chart) and the Customize panel are placeholders for the next phase.
-See [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md).
+**Status:** works end to end, worded for a rural bank (BPR) loan officer, with a result page
+that shows the verdict, next steps for the field survey, a score gauge and a score waterfall.
+It works on phones. The Customize panel is still a placeholder. See
+[`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md).
 
 ## Running the back ends
 
@@ -33,6 +34,7 @@ The dev server forwards `/generator-api/*` to `localhost:8001` and `/engine-api/
 | Script | What it does |
 |---|---|
 | `npm run dev` | development server with hot reload |
+| `npm run dev:lan` | the same, reachable from a phone on the same Wi-Fi (stop `npm run dev` first; see FE-013) |
 | `npm run build` | type-check and production build into `dist/` |
 | `npm test` | unit tests (Vitest) |
 | `npm run typecheck` | TypeScript only |
