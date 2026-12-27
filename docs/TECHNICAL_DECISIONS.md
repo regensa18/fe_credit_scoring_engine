@@ -2,10 +2,11 @@
 
 Short records of the decisions behind the demo front end of the QRIS credit scoring engine, in
 the same lightweight ADR shape as the engine's own `docs/TECHNICAL_DECISIONS.md`: context,
-decision, consequences. Status on 2026-12-23: **decided; the back-end APIs are built; the
+decision, consequences. Status on 2026-12-27: **decided; the back-end APIs are built; the
 front end works end to end**, with wording for loan officers (FE-011), an action-oriented result
-page with the gauge and waterfall (FE-007, FE-012) and a phone layout (FE-013). The Customize
-panel is still a placeholder.
+page with the gauge and waterfall (FE-007, FE-012), a phone layout (FE-013), the "Atur sendiri"
+form (FE-015), dark mode (FE-016) and explanations for two readers (FE-017). All three services
+can be started together with Docker Compose (FE-018).
 
 ---
 
@@ -160,7 +161,8 @@ jargon.
 
 ## FE-009: Running locally
 
-**Decision:** Each service runs natively in its own repo; there is no Docker yet.
+**Decision:** For development, each service runs natively in its own repo. To run all three
+together without hot reload, use Docker Compose (FE-018).
 
 | Service | Port | Start (from that repo's root) |
 |---|---|---|
@@ -170,8 +172,10 @@ jargon.
 
 The Vite dev server proxies `/engine-api` to `:8000` and `/generator-api` to `:8001`
 (override with the `ENGINE_URL` and `GENERATOR_URL` environment variables). Both
-APIs also allow CORS from `http://localhost:5173`. Start order does not matter. A single
-`make dev` here that starts all three is still planned.
+APIs also allow CORS from `http://localhost:5173`. Start order does not matter.
+
+**Update:** the single `make dev` that was planned here is superseded by `docker compose up`
+(FE-018).
 
 To open the site from a phone, see FE-013.
 
@@ -189,7 +193,7 @@ src/
   i18n/             i18next setup, locales/id.json and en.json (same keys, checked)
   store/wizard.ts   Zustand: step, dataset, merchant profile
   features/wizard/      WizardShell, Stepper, StepNav, LanguageToggle, ErrorPanel
-  features/dataset/     DatasetStep, PresetCard, CustomizePanel (greyed-out placeholder),
+  features/dataset/     DatasetStep, PresetCard, customize/ (the "Atur sendiri" form, FE-015),
                         DatasetPreview (rendered on step 2, FE-014)
   features/merchant/    MerchantStep, schema.ts (zod schema + autofill)
   lib/results.ts    result logic: gauge zone, rule→5C map, rule effect, next steps, monthly sales
@@ -390,3 +394,40 @@ screen to the business owner.
   English UI too (FE-005).
 - **Code:** `AudienceToggle.tsx` and `SummaryPanel.tsx` in `src/features/assessment/`. The
   audience is local state in `ResultStep`, and `RuleCard` takes an optional `audience` prop.
+
+---
+
+## FE-018: Docker image, Docker Compose and CI
+
+**Context:** The engine and the generator already have Docker images and CI (engine TD-018,
+TD-019). The front end had neither, and a demo needed three terminals.
+
+**Decision:**
+- **Two-stage image:** `node:26-slim` runs `npm ci` and the build, then
+  `nginxinc/nginx-unprivileged:stable-alpine` serves `dist/` on port 8080 as a non-root user.
+  The front end is only static files, so Node is not needed at runtime.
+- **nginx replaces the Vite dev proxy** (`nginx/default.conf.template`). It forwards
+  `/engine-api/` and `/generator-api/` with the prefix stripped, as `vite.config.ts` does, so the
+  code is the same in both setups and the browser sees one origin (no CORS). The targets are the
+  environment variables `ENGINE_URL` and `GENERATOR_URL`, read when the container starts.
+- **Upload limit of 11 MB in nginx,** whose default is 1 MB. The engine's own 10 MB limit then
+  applies, with its clearer error message.
+- **Caching:** files in `/assets/` have a hash in their name and are cached for a year;
+  `index.html` is always revalidated, so a new build shows up at once.
+- **`docker-compose.yml` lives in this repo,** because the front end is the only service that
+  needs the other two. It builds them from `../qris-credit-scoring-engine` and
+  `../qris_synthetic_data_generation`, waits until both are healthy, and publishes only the front
+  end. The parent folder is not a git repo, and a separate deployment repo is not worth it yet.
+- **Port 3000 on the host, not 8080:** on Windows, WSL's relay can listen on 8080 as well, and
+  requests to the container were reset.
+- **CI** (`.github/workflows/ci.yml`), on pull requests and pushes to `main`: a `test` job (lint,
+  unit tests, build with type-check), then a `docker` job that builds the image and checks that
+  the page is served.
+
+**Consequences:**
+- The three repos must be cloned side by side under their current names.
+- The containers do not hot-reload, so `npm run dev` stays the way to develop (FE-009).
+- nginx looks up both API host names when it starts and exits if one cannot be found. On Linux, a
+  front-end container run on its own therefore needs
+  `--add-host=host.docker.internal:host-gateway`.
+- CI does not start the two APIs, so it does not cover scoring through the front end.

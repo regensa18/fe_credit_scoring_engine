@@ -1,16 +1,56 @@
 # QRIS Credit Scoring — Demo Front End
 
 A proof-of-concept web page for the
-[QRIS credit scoring engine](../qris-credit-scoring-engine): pick a synthetic merchant, look at
-or download its transactions, fill in (or auto-fill) basic merchant info, run the engine, and
-see an explained result. All data is synthetic.
+[QRIS credit scoring engine](../qris-credit-scoring-engine): pick a synthetic merchant or set up
+your own, look at or download its transactions, fill in (or auto-fill) basic merchant info, run
+the engine, and see an explained result. All data is synthetic.
 
-**Status:** works end to end, worded for a rural bank (BPR) loan officer, with a result page
-that shows the verdict, next steps for the field survey, a score gauge and a score waterfall.
-It works on phones. The Customize panel is still a placeholder. See
-[`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md).
+**Status:** works end to end, worded for a rural bank (BPR) loan officer, on desktop and phones.
 
-## Running the back ends
+- **Data:** preset merchants, or your own through the "Atur sendiri" form (FE-015).
+- **Result page:** the verdict, next steps for the field survey, a score gauge and a score
+  waterfall.
+- **Two readers:** a switch shows the engine's summary and explanations for the loan officer
+  ("Petugas") or in plain words for the business owner ("Pelaku usaha") (FE-017).
+- **Display:** Bahasa Indonesia or English, light or dark (FE-005, FE-016). The engine's own
+  texts are always in Bahasa Indonesia.
+
+The FE-numbers refer to [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md).
+
+## Ways to run it
+
+| | Use it for | Address |
+|---|---|---|
+| [Docker Compose](#run-everything-with-docker-compose) | a demo: all three services with one command | http://localhost:3000 |
+| [npm](#run-for-development) | writing code, with hot reload | http://localhost:5173 |
+
+Both need the three repositories cloned side by side, under these names:
+
+```
+masters_project/
+  fe_credit_scoring_engine/          this repo
+  qris-credit-scoring-engine/        scoring API
+  qris_synthetic_data_generation/    data generator API
+```
+
+## Run everything with Docker Compose
+
+```bash
+docker compose up --build -d --wait   # build, start, and wait until all three are healthy
+# open http://localhost:3000
+docker compose logs -f                # follow the logs
+docker compose down                   # stop and remove the containers
+```
+
+Only the front end is published to your machine. The engine and the generator are reached through
+it, under `/engine-api/` and `/generator-api/`. After changing code in any of the repositories, run
+the first command again: the containers do not hot-reload.
+
+If port 3000 is taken, change the first number in `ports: ["3000:8080"]` in
+[`docker-compose.yml`](docker-compose.yml). Port 8080 is avoided on purpose: on Windows, WSL can
+listen on it too, and requests to the container are then reset.
+
+## Run for development
 
 The front end talks to two independent services. In two terminals:
 
@@ -19,17 +59,16 @@ cd ../qris-credit-scoring-engine && make install && make api       # http://loca
 cd ../qris_synthetic_data_generation && make install && make api   # http://localhost:8001/docs
 ```
 
-`make install` is only needed once per repo.
-
-## Running the front end
+In a third terminal:
 
 ```bash
 npm install         # once
 npm run dev         # http://localhost:5173
 ```
 
-The dev server forwards `/generator-api/*` to `localhost:8001` and `/engine-api/*` to
-`localhost:8000`, so both back ends must be running.
+`make install` is also only needed once per repo. The dev server forwards `/engine-api/*` to
+`localhost:8000` and `/generator-api/*` to `localhost:8001`, so both back ends must be running.
+Set `ENGINE_URL` or `GENERATOR_URL` to point it somewhere else.
 
 | Script | What it does |
 |---|---|
@@ -43,3 +82,43 @@ The dev server forwards `/generator-api/*` to `localhost:8001` and `/engine-api/
 
 `postman/qris-local.postman_environment.json` is a Postman environment for trying the two APIs
 directly.
+
+## The Docker image
+
+To run only the front end in a container, with both APIs already on ports 8000 and 8001:
+
+```bash
+docker build -t qris-frontend .
+docker run --rm -p 3000:8080 qris-frontend
+```
+
+On Linux, add `--add-host=host.docker.internal:host-gateway` to `docker run`. Without it nginx
+cannot find the default API addresses and exits.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `ENGINE_URL` | `http://host.docker.internal:8000` | where `/engine-api/` is forwarded (no trailing slash) |
+| `GENERATOR_URL` | `http://host.docker.internal:8001` | where `/generator-api/` is forwarded (no trailing slash) |
+
+They are read when the container starts, so changing them does not need a new build.
+
+Why it is set up this way:
+
+- **Two stages.** Node builds the static files, and only those go into the nginx image, which runs
+  as a non-root user.
+- **nginx replaces the Vite dev proxy.** It uses the same paths, so the code is the same in
+  development and in Docker, and the browser sees a single origin, so CORS is not involved.
+- **Uploads up to 11 MB** pass through nginx, so that the engine's own 10 MB limit, with its
+  clearer error message, is the one that applies.
+- **The compose file lives here** because the front end is the only service that needs the other
+  two. The engine and the generator each run on their own with `docker run`.
+
+## Continuous integration
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push to
+`main` and on every pull request:
+
+| Job | What it checks |
+|---|---|
+| `test` | `npm ci`, lint, unit tests, and the production build (which includes the type-check) |
+| `docker` | Runs after `test` passes: builds the image, starts it, and checks that the page is served. The two APIs are not started, so scoring is not covered here |
