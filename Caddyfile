@@ -1,3 +1,13 @@
+# The CV (regensa_home_page) is the homepage; this demo lives on its own subdomain (FE-019).
 regensa.my.id, www.regensa.my.id {
+    root * /srv/cv
+    encode zstd gzip
+    file_server {
+        # The CV is served straight from its git checkout: never serve repo internals.
+        hide .git .github README.md
+    }
+}
+
+credit-demo.regensa.my.id {
     reverse_proxy frontend:8080
 }

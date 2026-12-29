@@ -13,6 +13,7 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data    # keeps the HTTPS certificates
+      - ../regensa_home_page:/srv/cv:ro   # the CV homepage; a git pull there is live at once
     depends_on: [frontend]
 volumes:
   caddy_data:
