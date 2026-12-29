@@ -122,3 +122,17 @@ GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on 
 |---|---|
 | `test` | `npm ci`, lint, unit tests, and the production build (which includes the type-check) |
 | `docker` | Runs after `test` passes: builds the image, starts it, and checks that the page is served. The two APIs are not started, so scoring is not covered here |
+
+## Production
+
+On the VM, `docker-compose.prod.yml` adds Caddy in front, which handles HTTPS for two hostnames
+([`Caddyfile`](Caddyfile)):
+
+| Address | Served by |
+|---|---|
+| https://regensa.my.id | the CV homepage: static files from a checkout of `regensa_home_page`, cloned next to this repo |
+| https://credit-demo.regensa.my.id | this front end (the `frontend` container) |
+
+Merging to `main` here runs the `deploy` job in CI. The CV repo deploys itself the same way, and
+its files are live as soon as the VM pulls them. Caddy must be restarted after the `Caddyfile`
+changes. See FE-019 in [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md).

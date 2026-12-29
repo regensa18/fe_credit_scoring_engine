@@ -431,3 +431,24 @@ TD-019). The front end had neither, and a demo needed three terminals.
   front-end container run on its own therefore needs
   `--add-host=host.docker.internal:host-gateway`.
 - CI does not start the two APIs, so it does not cover scoring through the front end.
+
+## FE-019: The demo moves to credit-demo.regensa.my.id
+
+**Context:** `regensa.my.id` pointed at this front end. It now has to be the homepage for the
+owner's CV (`regensa_home_page`, a static site), and the CV's Projects tab links to the demo.
+
+**Decision:**
+- **The demo is on a subdomain,** `credit-demo.regensa.my.id`, not a sub-path such as `/demo/`. A
+  sub-path would need a Vite `base`, prefixed API paths and nginx changes. A subdomain needs
+  none, so the front end's code and image are unchanged.
+- **Caddy serves the CV** with `file_server` from a read-only mount of the CV checkout
+  (`../regensa_home_page:/srv/cv:ro` in `docker-compose.prod.yml`). It is a directory mount, so a
+  `git pull` is live at once, with no restart. `.git`, `.github` and `README.md` are hidden.
+- **The CV deploys on its own:** its repo has a deploy-only workflow that calls the same `deploy`
+  command on the VM.
+
+**Consequences:**
+- DNS needs an A record for `credit-demo`, and the CV repo must be cloned next to this one on
+  the VM.
+- The `Caddyfile` is a single-file mount. After a `git pull` replaces it, Caddy keeps reading the
+  old file until the container is restarted, so the deploy has to restart Caddy when it changes.
