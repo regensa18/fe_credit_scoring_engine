@@ -11,3 +11,13 @@ regensa.my.id, www.regensa.my.id {
 credit-demo.regensa.my.id {
     reverse_proxy frontend:8080
 }
+
+read.regensa.my.id {
+	@library path /library /library/*
+	handle @library {
+		reverse_proxy library:8080
+	}
+	handle {
+		reverse_proxy readeck:8000
+	}
+}
