@@ -452,3 +452,48 @@ owner's CV (`regensa_home_page`, a static site), and the CV's Projects tab links
   the VM.
 - The `Caddyfile` is a single-file mount. After a `git pull` replaces it, Caddy keeps reading the
   old file until the container is restarted, so the deploy has to restart Caddy when it changes.
+
+## FE-020: The preset card predicts the engine's decision
+
+**Context:** each preset card showed "Perkiraan: layak / belum layak" from the generator's
+`expected_eligible`, a yes/no label set per sales pattern. The engine has three outcomes, and the
+label ignored closures. Two cards disagreed with the result page: the photocopy shop
+(declining, "belum layak") scores 70, which is manual review, and the fried-chicken stall that
+never reopens ("layak") scores 100 but is held back by the recent-activity check.
+
+**Decision:**
+- **The generator returns `expected_decision`:** `eligible`, `manual_review`, `not_eligible` or
+  `unknown` (custom pattern), the engine's own decision names. It counts a closure that never
+  reopens. The generator's tests fix the value of all 10 presets, checked against the engine.
+- **The badge uses the verdict banner's icon and colour** (`DECISION_STYLE`), so a card and its
+  result look alike when they agree. `unknown`, or a value the FE doesn't recognise, uses the
+  grey "not assessed" style.
+
+**Consequences:**
+- The FE and the generator change together: an older generator sends no `expected_decision`,
+  and the cards then say "belum diketahui" until it is updated.
+- The prediction is still a rule of thumb. It is checked for the presets only, and a custom
+  dataset can land in another band.
+
+## FE-021: The result page follows the decision and leads with recent sales
+
+**Context:** loan-officer feedback (engine TD-020). A warung with no sales for 82 days showed a
+big 100 and a highlighted green "Layak" next to a "Perlu Dicek" banner. The business summary
+showed only the whole-period average (Rp 7.1 million a month for a shop whose last month was
+about Rp 4.5 million). "Menahan persetujuan" suggested the system approves loans.
+
+**Decision:**
+- **The gauge and the waterfall's final bar use the decision's zone** (`categoryOf` in
+  `lib/results.ts`), not the score's. The marker still sits at the score, and the note under the
+  gauge says a required check keeps the business out of "Layak" whatever the score.
+- **The business summary leads with recent sales** from the engine's `revenue_facts`: the last
+  30 days (outlined, first), the monthly average of the last 3 months, and the whole-period
+  average with its change ("3 bulan terakhir turun 49% dibanding 3 bulan pertama"). A note says
+  to size the loan on recent sales. Days with sales, the daily average and the period stay below.
+  Without `revenue_facts` (an older engine) it shows the whole-period average as before.
+- **Wording:** no text says the system approves; a required check "keeps the business out of
+  the Layak category".
+
+**Consequences:** the FE needs the engine from TD-020 for the recent figures; with an older
+engine it still works, without them. "30 days" and "3 months" are counted back from the
+assessment date, so they include any days without sales at the end.

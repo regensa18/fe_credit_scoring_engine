@@ -70,7 +70,7 @@ export function PresetCard({ preset, businessLabel, selected, disabled, onSelect
               , {t(`dataset.recovery.${params.shock.recovery}`)}
             </Badge>
           )}
-          <ExpectedBadge value={preset.expected_eligible} />
+          <ExpectedBadge value={preset.expected_decision} />
         </CardContent>
       </Card>
     </button>

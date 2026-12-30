@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Card, CardContent, CardHeader, CardDescription, CardTitle } from '@/components/ui/card'
 import type { Assessment } from '@/lib/api/types'
 import { waterfall } from '@/lib/score'
-import { zoneOf } from '@/lib/results'
+import { categoryOf } from '@/lib/results'
 import { STATUS, ZONE_COLOR } from './status'
 
 const pct = (value: number, max: number) => `${(Math.max(0, Math.min(max, value)) / max) * 100}%`
@@ -110,7 +110,7 @@ export function ScoreWaterfall({ assessment }: { assessment: Assessment }) {
           >
             <span
               className="absolute inset-y-0 left-0 rounded-sm"
-              style={{ width: pct(final, max), background: ZONE_COLOR[zoneOf(final, assessment.scoring)] }}
+              style={{ width: pct(final, max), background: ZONE_COLOR[categoryOf(assessment)] }}
             />
             {guides}
           </Row>

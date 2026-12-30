@@ -8,8 +8,9 @@ import { ScoreGauge } from './ScoreGauge'
 import { ScoreWaterfall } from './ScoreWaterfall'
 import { SummaryPanel } from './SummaryPanel'
 
-// The real engine response for the seasonal fried-chicken stall that never reopened:
-// a perfect score, held back to manual review by the required "still trading" check.
+// The engine response (before TD-020) for the seasonal fried-chicken stall that never reopened:
+// a perfect score, held back to manual review by the required "still trading" check. The engine
+// now scores it 70, but the page must still handle a high score held back by a blocker (FE-021).
 const blocked: Assessment = {
   merchant_id: 'SYN-seasonal-fried_chicken_stall-UMI-3',
   engine: 'rule_based_v1',
@@ -70,10 +71,13 @@ const blocked: Assessment = {
 }
 
 describe('result components (Bahasa Indonesia)', () => {
-  it('gauge: names the zone for screen readers and explains why a top score is held back', () => {
+  it('gauge: a top score held back by a blocker highlights the decision, not "Layak"', () => {
     render(<ScoreGauge assessment={blocked} />)
-    expect(screen.getByRole('img', { name: 'Skor 100 dari 100, masuk zona Layak' })).toBeInTheDocument()
-    expect(screen.getByText(/syarat wajib yang belum terpenuhi: Masih aktif berjualan/)).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Skor 100 dari 100, masuk zona Perlu Dicek' })).toBeInTheDocument()
+    const current = screen.getByRole('listitem', { current: true })
+    expect(within(current).getByText('Perlu Dicek')).toBeInTheDocument()
+    expect(screen.getByText(/Syarat wajib belum terpenuhi: Masih aktif berjualan/)).toBeInTheDocument()
+    expect(screen.queryByText(/persetujuan/i)).toBeNull()
   })
 
   it('waterfall: each row lands on a running total, and the last one equals the score', () => {

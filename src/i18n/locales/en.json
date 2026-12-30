@@ -32,9 +32,10 @@
     "generating": "Preparing data…",
     "selected": "Selected",
     "expected": {
-      "true": "Expected: eligible",
-      "false": "Expected: not yet eligible",
-      "ambiguous": "Expected: needs checking"
+      "eligible": "Expected: eligible",
+      "manual_review": "Expected: needs checking",
+      "not_eligible": "Expected: not yet eligible",
+      "unknown": "Expected: unknown"
     },
     "closure": "Closed {{days}} days from {{date}}",
     "recovery": {
@@ -148,7 +149,7 @@
       "not_assessed": "The transaction history is too short or cannot be read. This is not a bad score."
     },
     "assessedAs": "Assessed as of {{date}}",
-    "blockedBy": "The score is high enough, but a required check is not met: {{rules}}.",
+    "blockedBy": "A required check is not met: {{rules}}. The business can't be in the Eligible category, whatever the score.",
     "score": "Score",
     "scoreOutOf": "out of {{max}}",
     "gaugeLabel": "Score {{score}} out of {{max}}, in the {{zone}} zone",
@@ -175,7 +176,15 @@
     },
     "facts": {
       "title": "Business summary",
-      "monthly": "Average sales per month",
+      "monthly": "Average sales per month, whole period",
+      "last30": "Sales in the last 30 days",
+      "last90": "Average per month, last 3 months",
+      "trend": {
+        "down": "Last 3 months down {{pct}}% on the first 3 months",
+        "up": "Last 3 months up {{pct}}% on the first 3 months",
+        "flat": "Last 3 months about the same as the first 3 months"
+      },
+      "sizingNote": "Size the loan on recent sales, not the whole-period average.",
       "daily": "Average sales per open day",
       "activeDays": "Days with sales",
       "period": "Data period"
@@ -191,7 +200,7 @@
       "down": "Lowers the score",
       "none": "Does not affect the score",
       "notApplicable": "Not assessed for this business",
-      "required": "Required check: adds no points, but holds approval if not met"
+      "required": "Required check: adds no points, but if not met the business can't be in the Eligible category"
     },
     "requiredBadge": "Required",
     "aspect": "5C: {{aspect}}",
@@ -287,7 +296,7 @@
       "pattern": "Revenue pattern",
       "event": "Events / bazaars"
     },
-    "patternNote": "When set, the expected eligibility becomes \"unknown\", because the data no longer matches the chosen pattern.",
+    "patternNote": "When set, the expected result becomes \"unknown\", because the data no longer matches the chosen pattern.",
     "default": "Default: {{value}}.",
     "example": "e.g. {{value}}",
     "glossaryError": "Field explanations could not be loaded. You can still fill in the fields.",

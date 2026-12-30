@@ -9,6 +9,28 @@ export function zoneOf(score: number, scoring: ScoringConfig): Zone {
   return 'low'
 }
 
+/**
+ * FE-021: the zone the gauge and waterfall highlight is the engine's decision, not the raw score.
+ * A required check (e.g. no recent sales) keeps a merchant out of "good" whatever the score, and
+ * the page must not show a green "Layak" next to a "Perlu Dicek" verdict.
+ */
+export function categoryOf(assessment: Pick<Assessment, 'decision' | 'score'> & { scoring: ScoringConfig }): Zone {
+  if (assessment.decision === 'eligible') return 'good'
+  if (assessment.decision === 'manual_review') return 'review'
+  if (assessment.decision === 'not_eligible') return 'low'
+  return zoneOf(assessment.score ?? 0, assessment.scoring)
+}
+
+export type SalesTrend = 'up' | 'down' | 'flat'
+
+/** Recent vs early sales, in words; changes under 5% read as flat. */
+export function salesTrendOf(change: number | null): SalesTrend | null {
+  if (change === null) return null
+  if (change <= -0.05) return 'down'
+  if (change >= 0.05) return 'up'
+  return 'flat'
+}
+
 export type Aspect = 'capacity' | 'character' | 'condition'
 
 /**
