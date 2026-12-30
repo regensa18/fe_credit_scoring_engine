@@ -32,9 +32,10 @@
     "generating": "Menyiapkan data…",
     "selected": "Dipilih",
     "expected": {
-      "true": "Perkiraan: layak",
-      "false": "Perkiraan: belum layak",
-      "ambiguous": "Perkiraan: perlu dicek"
+      "eligible": "Perkiraan: layak",
+      "manual_review": "Perkiraan: perlu dicek",
+      "not_eligible": "Perkiraan: belum layak",
+      "unknown": "Perkiraan: belum diketahui"
     },
     "closure": "Tutup {{days}} hari sejak {{date}}",
     "recovery": {
@@ -148,7 +149,7 @@
       "not_assessed": "Riwayat transaksi terlalu pendek atau tidak bisa dibaca. Ini bukan nilai jelek."
     },
     "assessedAs": "Dinilai per {{date}}",
-    "blockedBy": "Skor sudah cukup, tetapi ada syarat wajib yang belum terpenuhi: {{rules}}.",
+    "blockedBy": "Syarat wajib belum terpenuhi: {{rules}}. Usaha ini belum bisa masuk kategori Layak, berapa pun skornya.",
     "score": "Skor",
     "scoreOutOf": "dari {{max}}",
     "gaugeLabel": "Skor {{score}} dari {{max}}, masuk zona {{zone}}",
@@ -175,7 +176,15 @@
     },
     "facts": {
       "title": "Ringkasan usaha",
-      "monthly": "Rata-rata omzet per bulan",
+      "monthly": "Rata-rata omzet per bulan, seluruh periode",
+      "last30": "Omzet 30 hari terakhir",
+      "last90": "Rata-rata per bulan, 3 bulan terakhir",
+      "trend": {
+        "down": "3 bulan terakhir turun {{pct}}% dibanding 3 bulan pertama",
+        "up": "3 bulan terakhir naik {{pct}}% dibanding 3 bulan pertama",
+        "flat": "3 bulan terakhir hampir sama dengan 3 bulan pertama"
+      },
+      "sizingNote": "Untuk menentukan besar pinjaman, pakai omzet terbaru, bukan rata-rata seluruh periode.",
       "daily": "Rata-rata omzet per hari buka",
       "activeDays": "Hari ada penjualan",
       "period": "Periode data"
@@ -191,7 +200,7 @@
       "down": "Menurunkan skor",
       "none": "Tidak memengaruhi skor",
       "notApplicable": "Tidak dinilai untuk usaha ini",
-      "required": "Syarat wajib: tidak menambah skor, tetapi menahan persetujuan jika tidak terpenuhi"
+      "required": "Syarat wajib: tidak menambah skor, tetapi jika tidak terpenuhi usaha belum bisa masuk kategori Layak"
     },
     "requiredBadge": "Syarat wajib",
     "aspect": "5C: {{aspect}}",
@@ -287,7 +296,7 @@
       "pattern": "Pola omzet",
       "event": "Acara / bazar"
     },
-    "patternNote": "Jika diisi, perkiraan kelayakan menjadi \"tidak diketahui\", karena data tidak lagi sesuai pola yang dipilih.",
+    "patternNote": "Jika diisi, perkiraan hasil menjadi \"belum diketahui\", karena data tidak lagi sesuai pola yang dipilih.",
     "default": "Bawaan: {{value}}.",
     "example": "Contoh: {{value}}",
     "glossaryError": "Penjelasan kolom tidak dapat dimuat. Kolom tetap bisa diisi.",

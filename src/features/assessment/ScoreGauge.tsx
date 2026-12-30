@@ -2,7 +2,7 @@ import { ShieldAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { Assessment } from '@/lib/api/types'
-import { zoneOf, type Zone } from '@/lib/results'
+import { categoryOf, type Zone } from '@/lib/results'
 import { cn } from '@/lib/utils'
 import { ZONE_COLOR, ZONE_ICON } from './status'
 
@@ -28,7 +28,7 @@ function arc(from: number, to: number, max: number) {
 
 /**
  * FE-007: a semicircle gauge. The score is the hero number; three labelled zones use the engine's
- * thresholds; the zone the score falls in is drawn at full strength and the others are faded.
+ * thresholds; the zone of the engine's decision is drawn at full strength and the others are faded.
  * The legend below repeats each zone as icon + word + range, so colour is never the only cue.
  */
 export function ScoreGauge({ assessment }: { assessment: Assessment }) {
@@ -37,7 +37,8 @@ export function ScoreGauge({ assessment }: { assessment: Assessment }) {
   if (score === null) return null
 
   const max = scoring.scale_max
-  const current = zoneOf(score, scoring)
+  // The decision's zone, not the score's (FE-021): a blocker keeps a 100 out of "Layak".
+  const current = categoryOf(assessment)
   const zones: { zone: Zone; from: number; to: number }[] = [
     { zone: 'low', from: 0, to: scoring.review_threshold },
     { zone: 'review', from: scoring.review_threshold, to: scoring.eligible_threshold },

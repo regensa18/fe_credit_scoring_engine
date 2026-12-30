@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Assessment, Decision, RuleOutcome } from './api/types'
-import { effectOf, monthlyRevenue, nextSteps, zoneOf } from './results'
+import { categoryOf, effectOf, monthlyRevenue, nextSteps, salesTrendOf, zoneOf } from './results'
 
 const scoring = { scale_max: 100, eligible_threshold: 80, review_threshold: 50 }
 
@@ -73,5 +73,23 @@ describe('monthlyRevenue', () => {
   it('averages over calendar months, not open days', () => {
     expect(monthlyRevenue(365_250_000, 365.25)).toBeCloseTo(30_437_500)
     expect(monthlyRevenue(1, 0)).toBe(0)
+  })
+})
+
+describe('categoryOf', () => {
+  it('follows the decision, not the score (FE-021)', () => {
+    const a = { scoring, score: 100 }
+    expect(categoryOf({ ...a, decision: 'manual_review' })).toBe('review')
+    expect(categoryOf({ ...a, decision: 'eligible' })).toBe('good')
+    expect(categoryOf({ ...a, decision: 'not_eligible' })).toBe('low')
+  })
+})
+
+describe('salesTrendOf', () => {
+  it('reads changes under 5% as flat', () => {
+    expect(salesTrendOf(-0.49)).toBe('down')
+    expect(salesTrendOf(0.04)).toBe('flat')
+    expect(salesTrendOf(0.2)).toBe('up')
+    expect(salesTrendOf(null)).toBeNull()
   })
 })

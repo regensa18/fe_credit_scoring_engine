@@ -74,7 +74,7 @@ export function ResultStep() {
             </Reveal>
           )}
           <Reveal order={3}>
-            <BusinessFacts dataset={dataset} />
+            <BusinessFacts dataset={dataset} facts={assessment.data.revenue_facts} />
           </Reveal>
           {assessment.data.rules.length > 0 && (
             <Reveal order={4} className="space-y-3">

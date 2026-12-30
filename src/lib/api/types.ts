@@ -3,7 +3,8 @@
 //   engine:    qris-credit-scoring-engine/adapters/http/schemas.py (http://localhost:8000/docs)
 
 // ---------- generator ----------
-export type ExpectedEligible = boolean | string // string = "ambiguous — ..."
+/** The engine decision a dataset is expected to get; 'unknown' when a custom pattern is set. */
+export type ExpectedDecision = 'eligible' | 'manual_review' | 'not_eligible' | 'unknown'
 
 export interface Shock {
   date: string
@@ -26,7 +27,7 @@ export interface Preset {
   id: string
   group: 'standard' | 'with_shock'
   params: DatasetParams
-  expected_eligible: ExpectedEligible
+  expected_decision: ExpectedDecision
 }
 
 export interface Catalog {
@@ -35,7 +36,7 @@ export interface Catalog {
     kind: 'continuous' | 'event'
     trend_slope: number | null
     noise_sigma: number | null
-    expected_eligible: ExpectedEligible
+    expected_decision: ExpectedDecision
   }[]
   business_types: { key: string; label: string; mcc: string; typical_archetypes: string[] }[]
   scales: { key: string; base_daily_revenue: number; mean_tx_per_day: number }[]
@@ -118,7 +119,7 @@ export interface Dataset {
   merchant_id: string
   preset_id: string | null
   params: DatasetParams
-  expected_eligible: ExpectedEligible
+  expected_decision: ExpectedDecision
   summary: DatasetSummary
   suggested_profile: SuggestedProfile
   advanced?: CustomDatasetBody['advanced'] | null
@@ -174,6 +175,18 @@ export interface Assessment {
   approval_blocked_by: string[]
   rules: RuleOutcome[]
   scoring: ScoringConfig & { best_possible: number }
+  /** Sales in rupiah counted back from as_of, 30 days as a month; null when not assessed. Optional: older engines don't send it. */
+  revenue_facts?: RevenueFacts | null
+}
+
+export interface RevenueFacts {
+  period_days: number
+  avg_month: number
+  last_30_days: number
+  avg_month_last_90_days: number
+  avg_month_first_90_days: number
+  /** last 90 days / first 90 days - 1; null if the first 90 days had no sales */
+  change_first_to_last_90_days: number | null
 }
 
 export interface RulesResponse {
