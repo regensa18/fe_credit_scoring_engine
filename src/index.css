@@ -52,7 +52,9 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
+/* .paper: the decision trail is white paper on screen and in print, also in dark mode (FE-025). */
+:root,
+.paper {
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
@@ -172,4 +174,12 @@
   .step-in-forward,
   .step-in-back,
   .fade-up { animation: none; }
+}
+
+/* FE-025: printing the decision trail on A4. */
+@page { size: A4; margin: 13mm; }
+@media print {
+  html { font-size: 12.5px; color-scheme: light !important; }
+  body { background: white; }
+  .step-in-forward, .step-in-back { animation: none; }
 }

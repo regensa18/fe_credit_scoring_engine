@@ -36,8 +36,8 @@ function Reveal({ order, className, children }: { order: number; className?: str
  */
 export function ResultStep() {
   const { t } = useTranslation()
-  const { dataset, profile, goTo, reset } = useWizard()
-  const assessment = useAssessment(dataset, profile)
+  const { dataset, profile, goTo, reset, startDecision, assessment: known } = useWizard()
+  const assessment = useAssessment(dataset, profile, known)
   const [audience, setAudience] = useState<Audience>('loan_officer')
 
   // Guard: step 3 without data (should not happen through the wizard) sends the user back.
@@ -103,6 +103,8 @@ export function ResultStep() {
 
       <StepNav
         onBack={() => goTo(2)}
+        onNext={assessment.data && (() => startDecision(assessment.data))}
+        nextLabel={t('result.toDecision')}
         extra={
           <Button size="xl" variant="secondary" onClick={reset} className="w-full sm:w-auto">
             <RotateCcw aria-hidden /> {t('result.startOver')}

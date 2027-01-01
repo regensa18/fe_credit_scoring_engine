@@ -20,7 +20,8 @@
     "progress": "Langkah {{current}} dari {{total}}",
     "data": "Pilih Contoh",
     "merchant": "Data Usaha",
-    "result": "Hasil Analisa"
+    "result": "Hasil Analisa",
+    "decision": "Keputusan"
   },
   "dataset": {
     "title": "Pilih contoh usaha",
@@ -232,7 +233,85 @@
       "merchantHint": "Bahasa sederhana untuk dibacakan atau ditunjukkan kepada pemilik usaha."
     },
     "engineNote": "Penjelasan sistem",
-    "startOver": "Mulai dari awal"
+    "startOver": "Mulai dari awal",
+    "toDecision": "Lanjut ke keputusan"
+  },
+  "decision": {
+    "title": "Keputusan petugas",
+    "subtitle": "Catat temuan survei dan rekomendasi Anda. Keputusan kredit akhir tetap di komite kredit.",
+    "findings": "Temuan survei",
+    "findingsHint": "Isi setelah survei lapangan. Yang belum sempat dicek biarkan \"Belum dicek\".",
+    "onSite": {
+      "title": "Usaha di lokasi",
+      "check": "Apakah usaha terlihat berjalan di lokasi?",
+      "status": {
+        "ok": "Ya",
+        "risk": "Tidak",
+        "unchecked": "Belum dicek"
+      }
+    },
+    "findingStatus": {
+      "ok": "Penjelasan wajar",
+      "risk": "Masih berisiko",
+      "unchecked": "Belum dicek"
+    },
+    "note": "Catatan (opsional)",
+    "recommendation": "Rekomendasi petugas",
+    "recommendationHint": "Pilih satu, lalu pilih alasannya.",
+    "choices": {
+      "forward": "Teruskan ke komite",
+      "postpone": "Tunda, minta data tambahan",
+      "decline": "Tidak dilanjutkan"
+    },
+    "reason": "Alasan",
+    "reasons": {
+      "healthy": "Penjualan sehat",
+      "explained": "Risiko sudah dijelaskan saat survei",
+      "otherData": "Didukung data lain di luar QRIS",
+      "shortHistory": "Riwayat QRIS belum cukup",
+      "resurvey": "Perlu survei ulang",
+      "otherApps": "Perlu data dari aplikasi pembayaran lain",
+      "falling": "Penjualan terus menurun",
+      "notOperating": "Usaha tidak berjalan",
+      "withdrawn": "Pemohon membatalkan"
+    },
+    "risksTitle": "Anda meneruskan usaha ini walaupun ada risiko berikut:",
+    "risks": {
+      "category": "Hasil analisa: {{name}}",
+      "failedCheck": "Pemeriksaan kurang baik: {{name}}",
+      "findingRisk": "Masih berisiko setelah survei: {{name}}",
+      "findingUnchecked": "Belum dicek saat survei: {{name}}"
+    },
+    "explanationRequired": "Kenapa tetap diteruskan? (wajib diisi)",
+    "explanationOptional": "Catatan tambahan (opsional)",
+    "officerName": "Nama petugas",
+    "save": "Simpan dan buat jejak",
+    "errors": {
+      "decision": "Pilih salah satu rekomendasi",
+      "reason": "Pilih salah satu alasan",
+      "explanation": "Jelaskan alasannya, minimal 20 huruf"
+    },
+    "trail": {
+      "title": "Jejak Keputusan",
+      "ready": "Jejak Keputusan siap dicetak",
+      "notStored": "Jejak ini tidak disimpan. Cetak atau simpan sebagai PDF sebelum menutup atau memuat ulang halaman.",
+      "print": "Cetak / simpan PDF",
+      "edit": "Ubah keputusan",
+      "business": "Calon debitur",
+      "result": "Hasil analisa",
+      "assessedAt": "Dinilai per",
+      "noScore": "Tidak ada skor",
+      "note": "Catatan: {{note}}",
+      "risks": "Diteruskan walaupun ada risiko berikut:",
+      "explanation": "Penjelasan petugas",
+      "officer": "Petugas",
+      "committee": "Komite kredit",
+      "nameAndDate": "Nama dan tanggal",
+      "footer": "Data contoh. Rekomendasi petugas, bukan keputusan kredit akhir.",
+      "transactions": "Transaksi QRIS",
+      "years": "Lama usaha (tahun)",
+      "engine": "Nomor {{number}}. Mesin penilaian: {{engine}}. ID data: {{merchant}}."
+    }
   },
   "aspects": {
     "capacity": "Kemampuan bayar (Capacity)",

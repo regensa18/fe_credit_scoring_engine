@@ -20,7 +20,8 @@
     "progress": "Step {{current}} of {{total}}",
     "data": "Pick a Sample",
     "merchant": "Business Details",
-    "result": "Analysis Result"
+    "result": "Analysis Result",
+    "decision": "Decision"
   },
   "dataset": {
     "title": "Pick a sample business",
@@ -232,7 +233,85 @@
       "merchantHint": "Plain words to read out or show to the business owner."
     },
     "engineNote": "System explanation",
-    "startOver": "Start over"
+    "startOver": "Start over",
+    "toDecision": "Continue to decision"
+  },
+  "decision": {
+    "title": "Officer's decision",
+    "subtitle": "Record your survey findings and recommendation. The final credit decision stays with the credit committee.",
+    "findings": "Survey findings",
+    "findingsHint": "Fill in after the field survey. Leave anything you could not check as \"Not checked\".",
+    "onSite": {
+      "title": "Business on site",
+      "check": "Does the business appear to be running at its location?",
+      "status": {
+        "ok": "Yes",
+        "risk": "No",
+        "unchecked": "Not checked"
+      }
+    },
+    "findingStatus": {
+      "ok": "Reasonable explanation",
+      "risk": "Still a risk",
+      "unchecked": "Not checked"
+    },
+    "note": "Note (optional)",
+    "recommendation": "Officer's recommendation",
+    "recommendationHint": "Choose one, then choose the reason.",
+    "choices": {
+      "forward": "Send to the committee",
+      "postpone": "Postpone, ask for more data",
+      "decline": "Do not proceed"
+    },
+    "reason": "Reason",
+    "reasons": {
+      "healthy": "Healthy sales",
+      "explained": "The risk was explained during the survey",
+      "otherData": "Supported by data other than QRIS",
+      "shortHistory": "Not enough QRIS history",
+      "resurvey": "Needs another survey",
+      "otherApps": "Needs data from other payment apps",
+      "falling": "Sales keep falling",
+      "notOperating": "The business is not running",
+      "withdrawn": "The applicant withdrew"
+    },
+    "risksTitle": "You are sending this business on despite these risks:",
+    "risks": {
+      "category": "Analysis result: {{name}}",
+      "failedCheck": "Weak check: {{name}}",
+      "findingRisk": "Still a risk after the survey: {{name}}",
+      "findingUnchecked": "Not checked during the survey: {{name}}"
+    },
+    "explanationRequired": "Why send it on anyway? (required)",
+    "explanationOptional": "Further notes (optional)",
+    "officerName": "Officer's name",
+    "save": "Save and create the trail",
+    "errors": {
+      "decision": "Choose a recommendation",
+      "reason": "Choose a reason",
+      "explanation": "Explain why, in at least 20 characters"
+    },
+    "trail": {
+      "title": "Decision Trail",
+      "ready": "The Decision Trail is ready to print",
+      "notStored": "This trail is not stored. Print it or save it as a PDF before you close or reload the page.",
+      "print": "Print / save PDF",
+      "edit": "Change the decision",
+      "business": "Applicant",
+      "result": "Analysis result",
+      "assessedAt": "Assessed as of",
+      "noScore": "No score",
+      "note": "Note: {{note}}",
+      "risks": "Sent on despite these risks:",
+      "explanation": "Officer's explanation",
+      "officer": "Loan officer",
+      "committee": "Credit committee",
+      "nameAndDate": "Name and date",
+      "footer": "Sample data. An officer's recommendation, not the final credit decision.",
+      "transactions": "QRIS transactions",
+      "years": "Years in business",
+      "engine": "Number {{number}}. Scoring engine: {{engine}}. Data ID: {{merchant}}."
+    }
   },
   "aspects": {
     "capacity": "Capacity (ability to repay)",

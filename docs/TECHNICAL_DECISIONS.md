@@ -541,3 +541,27 @@ happens when there is too little data to score.
   "Perkiraan: data belum cukup" and describes the data, not the sales pattern.
 
 **Consequences:** with an older engine or generator the chart or the group is simply not shown.
+
+## FE-025: Step 4, the officer's decision, and a trail to print
+
+**Context:** the demo stopped at the engine's result. A bank also has to show what its officer did
+with that result, and why.
+
+**Decision:**
+- **The officer recommends, the committee decides:** "Teruskan ke komite", "Tunda, minta data
+  tambahan" or "Tidak dilanjutkan", each with its own standard reasons. "Penjualan sehat" is only
+  offered when the engine's category is Layak, and "Risiko sudah dijelaskan saat survei" only when
+  every finding is in order.
+- **Survey findings** answer the same questions as "Langkah berikutnya", plus whether the business is
+  running at its location. They start as "Belum dicek", so nothing is claimed for the officer.
+- **Going ahead despite a risk needs an explanation** of at least 20 characters. A risk is a category
+  other than Layak, a failed check, or a finding that is risky or unchecked (`risksToExplain` in
+  `lib/decision.ts`). The form and the trail list the risks.
+- **"Jejak Keputusan"** is an ordinary page printed with the browser (`window.print()`), so no PDF
+  library is needed. The `.paper` class gives it the light colours in dark mode too.
+- The assessment shown in step 3 is kept and reused, so the trail is about the result the officer
+  saw. A new dataset or a changed profile clears it.
+
+**Consequences:** nothing is stored: a reload loses the trail, and the page says so. The number
+(`JK-date-xxxx`) is random and only tells two printed versions apart. A real trail needs accounts,
+storage and a record of the committee's decision.

@@ -9,6 +9,9 @@ export const formatDate = (iso: string, locale: string) =>
     year: 'numeric',
   })
 
+export const formatDateTime = (d: Date, locale: string) =>
+  d.toLocaleString(locale === 'en' ? 'en-GB' : 'id-ID', { dateStyle: 'long', timeStyle: 'short' })
+
 /** "11 Oktober": the year is added only when it differs from the reference date's year. */
 export const formatDayMonth = (iso: string, reference: string, locale: string) =>
   iso.slice(0, 4) === reference.slice(0, 4)

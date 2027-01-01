@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { engineApi } from '@/lib/api/engine'
 import { generatorApi } from '@/lib/api/generator'
-import type { Dataset } from '@/lib/api/types'
+import type { Assessment, Dataset } from '@/lib/api/types'
 import type { MerchantProfile } from '@/store/wizard'
 
 /** FE-006: the loading screen stays up at least this long, even if the engine is faster. */
@@ -15,12 +15,14 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
  *
  * This is a POST, but it is modelled as a query: it is idempotent for our purpose, and a query
  * de-duplicates the double effect run of React StrictMode and gives retry/refetch for free.
- * gcTime 0 means coming back to this step always runs a fresh assessment.
+ * gcTime 0 means coming back to this step runs a fresh assessment, unless the officer already took
+ * a result to step 4: that one is passed as `known` and shown again (FE-025).
  */
-export function useAssessment(dataset: Dataset | null, profile: MerchantProfile | null) {
+export function useAssessment(dataset: Dataset | null, profile: MerchantProfile | null, known: Assessment | null = null) {
   return useQuery({
     queryKey: ['assessment', dataset?.dataset_id, profile],
     enabled: !!dataset && !!profile,
+    initialData: known ?? undefined,
     staleTime: Infinity,
     gcTime: 0,
     retry: false,

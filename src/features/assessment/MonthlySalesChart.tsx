@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 /** Above this many months the amounts no longer fit over the columns. */
 const MAX_LABELLED = 13
-const PLOT_HEIGHT = 'h-44'
+const PLOT_HEIGHT = 'h-44 print:h-28'
 
 const isPartial = (m: MonthlyRevenue) => m.days_covered < m.days_in_month
 
@@ -31,7 +31,7 @@ export function MonthlySalesChart({ months }: { months: MonthlyRevenue[] }) {
   const partial = months.filter(isPartial)
 
   return (
-    <Card>
+    <Card className="print:gap-2 print:py-0 print:ring-0">
       <CardHeader>
         <CardTitle className="text-lg">{t('result.monthly.title')}</CardTitle>
         <CardDescription className="text-base">{t('result.monthly.unit')}</CardDescription>

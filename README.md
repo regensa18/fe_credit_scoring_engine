@@ -10,6 +10,9 @@ the engine, and see an explained result. All data is synthetic.
 - **Data:** preset merchants, or your own through the "Atur sendiri" form (FE-015).
 - **Result page:** the verdict, next steps for the field survey, sales per month (FE-024), a score gauge and a score
   waterfall.
+- **Decision:** step 4 records the survey findings, the officer's recommendation and its reason, and
+  requires an explanation when a merchant goes to the committee despite a risk. The result is a
+  "Jejak Keputusan" to print or save as a PDF; it is not stored anywhere (FE-025).
 - **Two readers:** a switch shows the engine's summary and explanations for the loan officer
   ("Petugas") or in plain words for the business owner ("Pelaku usaha") (FE-017).
 - **Display:** Bahasa Indonesia or English, light or dark (FE-005, FE-016). The engine's own

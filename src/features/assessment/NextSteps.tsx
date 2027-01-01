@@ -2,24 +2,18 @@ import { ClipboardList, Info, MessageCircleQuestion, ShieldAlert } from 'lucide-
 import { useTranslation } from 'react-i18next'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { Assessment } from '@/lib/api/types'
-import { formatDayMonth } from '@/lib/format'
 import { nextSteps } from '@/lib/results'
+import { useRuleQuestion } from './useRuleQuestion'
 
 /**
  * FE-012: what the officer does next. Failed checks become questions to ask during the field
- * survey, required checks (approval blockers) first. When sales stopped, the continuity question
- * names the date instead of asking about "many days without sales" (FE-022).
+ * survey, required checks (approval blockers) first.
  */
 export function NextSteps({ assessment }: { assessment: Assessment }) {
-  const { t, i18n } = useTranslation()
-  const hold = assessment.score_hold
+  const { t } = useTranslation()
+  const question = useRuleQuestion(assessment)
   const steps = nextSteps(assessment)
   const blocking = new Set(assessment.rules.filter((r) => r.blocks_approval).map((r) => r.rule))
-
-  const question = (rule: string) =>
-    hold && rule === 'structural_irregularity_handling'
-      ? t(`rules.${rule}.checkStopped`, { date: formatDayMonth(hold.since, assessment.as_of, i18n.language) })
-      : t(`rules.${rule}.check`)
 
   return (
     <Card>
