@@ -14,6 +14,8 @@ the engine, and see an explained result. All data is synthetic.
   one (FE-026).
 - **Local context:** the photocopy shop sample is shown in two fictional areas. The area changes the
   reading and the survey question, never the score (FE-027).
+- **Conventional way:** a switch on the result page shows what a credit history would have said about the
+  same merchant, with a table of what each method answers. The credit histories are fictional (FE-028).
 - **Decision:** step 4 records the survey findings, the officer's recommendation and its reason, and
   requires an explanation when a merchant goes to the committee despite a risk. The result is a
   "Jejak Keputusan" to print or save as a PDF; it is not stored anywhere (FE-025).

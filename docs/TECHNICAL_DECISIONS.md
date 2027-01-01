@@ -607,3 +607,22 @@ show that without suggesting that the area changes the score.
 
 **Consequences:** the figures are made up and the 10-point limit is not calibrated. Merchants set up with
 "Atur sendiri" have no context. Real regional data would need a source and a backend service.
+
+## FE-028: The conventional way, next to the QRIS analysis
+
+**Context:** the demo has to show what the explainable QRIS result adds to the credit history check that
+lenders already do. Its audience knows SLIK well, so the comparison has to be fair.
+
+**Decision:**
+- **`MethodToggle`** swaps the whole result page for `ConventionalView`: the credit history result, the
+  loan record, what an officer can conclude, and a table of the questions each method answers.
+- **The credit histories are made up** (`lib/creditHistory.ts`, keyed by preset) and the page says so. They
+  are not derived from the engine's result: a credit history knows loans, not QRIS sales. The QRIS column
+  of the table is the real result, always the combined one (FE-026).
+- **Three stories:** no history (the default, also for "Atur sendiri"), a clean loan record next to falling
+  or stopped sales, and late payments that QRIS cannot see. So each method has a case where it knows more.
+- It shows a payment quality from 1 to 5, the scale officers know, without any bureau's name or layout.
+  A missing history is "belum ada dasar untuk menilai", not a bad sign.
+
+**Consequences:** nothing of it reaches the score, step 4 or the trail. A real comparison needs a bureau
+connection and the applicant's consent.

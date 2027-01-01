@@ -205,6 +205,83 @@
       "activeDays": "Days with sales",
       "period": "Data period"
     },
+    "method": {
+      "label": "Method",
+      "qris": "QRIS analysis",
+      "conventional": "Conventional way"
+    },
+    "conventional": {
+      "fictional": "Fictional example, not data from a credit bureau.",
+      "recordTitle": "Loan record",
+      "loan": "Loan type",
+      "loanType": "Working capital loan",
+      "loanStatus": "Status",
+      "longestDelay": "Longest delay",
+      "days": "{{days}} days",
+      "neverLate": "Never late",
+      "monthly": "Payment quality per month, {{from}} – {{to}}",
+      "monthsAt": "{{count}} months {{quality}}",
+      "quality": {
+        "1": "Current",
+        "2": "Special Mention"
+      },
+      "scale": "Scale of 1 to 5: 1 Current, 2 Special Mention, 3 Substandard, 4 Doubtful, 5 Loss.",
+      "conclusionTitle": "What the officer can conclude",
+      "stories": {
+        "none": {
+          "title": "No data found",
+          "desc": "The applicant has never had a recorded loan.",
+          "paid": "No record",
+          "running": "No record",
+          "basis": "None yet",
+          "conclusions": [
+            "There is no loan record. That is not a bad sign, but there is nothing to base an assessment on.",
+            "How the business is doing is not visible here, so the survey has to find out everything."
+          ]
+        },
+        "clean": {
+          "title": "Quality 1: Current",
+          "desc": "One earlier loan, paid off without arrears.",
+          "status": "Paid off",
+          "paid": "Yes, always on time",
+          "running": "None",
+          "basis": "Payment record of each month",
+          "conclusions": [
+            "The earlier loan was paid on time until it was paid off. That is a good sign about payment habits.",
+            "This record is about a past loan. Whether sales are rising, falling or have stopped is not visible here."
+          ]
+        },
+        "late": {
+          "title": "Quality 2: Special Mention",
+          "desc": "One loan is still running, and its payments are late.",
+          "status": "Still running",
+          "paid": "Late for the last 3 months",
+          "running": "Yes, 1 loan",
+          "basis": "Payment record of each month",
+          "conclusions": [
+            "Payments on the running loan were late in the last 3 months. This risk is not visible in the QRIS data.",
+            "Ask for the cause, and count the existing instalments before giving a new loan.",
+            "How sales are doing is not visible here."
+          ]
+        }
+      },
+      "compareTitle": "What does each one answer?",
+      "compareHint": "A credit history answers: how were earlier loans paid? The QRIS analysis answers: how is the business doing now, and why?",
+      "question": "Question",
+      "creditHistory": "Credit history",
+      "notVisible": "Not visible",
+      "rows": {
+        "outcome": "Result for this business",
+        "paid": "Were earlier loans paid on time?",
+        "running": "Are there other running loans?",
+        "active": "Is the business still selling?",
+        "trend": "Which way are sales going?",
+        "basis": "Basis of the result"
+      },
+      "basisQris": "An explanation for every check",
+      "basisNone": "Not enough QRIS history",
+      "complement": "The two complete each other. The QRIS analysis does not replace a credit history check."
+    },
     "area": {
       "title": "Local context",
       "trailTitle": "Local context (fictional example)",
