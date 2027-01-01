@@ -6,12 +6,15 @@ import { ErrorPanel } from '@/features/wizard/ErrorPanel'
 import { StepNav } from '@/features/wizard/StepNav'
 import type { Audience } from '@/lib/api/types'
 import { areaComparisons } from '@/lib/areaContext'
+import { creditHistoryFor } from '@/lib/creditHistory'
 import { cn } from '@/lib/utils'
 import { useWizard } from '@/store/wizard'
 import { AppSwitch, COMBINED, type AppView } from './AppSwitch'
 import { AreaContextCard } from './AreaContextCard'
 import { AudienceToggle } from './AudienceToggle'
 import { BusinessFacts } from './BusinessFacts'
+import { ConventionalView } from './ConventionalView'
+import { MethodToggle, type Method } from './MethodToggle'
 import { MonthlySalesChart } from './MonthlySalesChart'
 import { NextSteps } from './NextSteps'
 import { RuleCard } from './RuleCard'
@@ -36,6 +39,7 @@ function Reveal({ order, className, children }: { order: number; className?: str
  * Result page, in the order an officer needs it (FE-012): the verdict, what to do next, why
  * (sales per month, gauge and waterfall), the business in rupiah, then each check in detail.
  * A merchant with several payment apps gets a switch between each app and the whole (FE-026).
+ * A switch swaps the page for what a credit history would have shown (FE-028).
  * The engine's texts can be read as the loan officer's or the merchant's version (FE-017).
  */
 export function ResultStep() {
@@ -43,6 +47,7 @@ export function ResultStep() {
   const { dataset, profile, goTo, reset, startDecision, results: known, area, chooseArea } = useWizard()
   const results = useAssessment(dataset, profile, known)
   const [audience, setAudience] = useState<Audience>('loan_officer')
+  const [method, setMethod] = useState<Method>('qris')
   const [view, setView] = useState<AppView>(COMBINED)
 
   // Guard: step 3 without data (should not happen through the wizard) sends the user back.
@@ -52,6 +57,7 @@ export function ResultStep() {
   // FE-026: everything below follows the chosen payment app; the decision always uses them combined.
   const app = results.data?.apps.find((a) => a.app.key === view)
   const assessment = app?.assessment ?? results.data?.combined
+  const conventional = method === 'conventional'
   const areas = results.data ? areaComparisons(dataset.preset_id, results.data.combined) : []
   const shownDataset = app ? { ...dataset, summary: app.app.summary } : dataset
 
@@ -59,18 +65,28 @@ export function ResultStep() {
     <section className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-bold">{t('result.title')}</h2>
-        {assessment && <AudienceToggle value={audience} onChange={setAudience} />}
+        {assessment && !conventional && <AudienceToggle value={audience} onChange={setAudience} />}
       </div>
+
+      {results.data && <MethodToggle value={method} onChange={setMethod} />}
 
       {results.isError && (
         <ErrorPanel error={results.error} service="engine" onRetry={() => results.refetch()} />
       )}
 
-      {results.data && results.data.apps.length > 0 && (
+      {results.data && conventional && (
+        <ConventionalView
+          history={creditHistoryFor(dataset.preset_id)}
+          assessment={results.data.combined}
+          businessName={profile.businessName}
+        />
+      )}
+
+      {results.data && !conventional && results.data.apps.length > 0 && (
         <AppSwitch results={results.data} summary={dataset.summary} value={view} onChange={setView} />
       )}
 
-      {assessment && (
+      {assessment && !conventional && (
         <>
           <Reveal order={0}>
             <VerdictBanner assessment={assessment} businessName={profile.businessName} />

@@ -205,6 +205,83 @@
       "activeDays": "Hari ada penjualan",
       "period": "Periode data"
     },
+    "method": {
+      "label": "Cara menilai",
+      "qris": "Analisa QRIS",
+      "conventional": "Cara konvensional"
+    },
+    "conventional": {
+      "fictional": "Contoh fiktif, bukan data dari biro kredit.",
+      "recordTitle": "Catatan pinjaman",
+      "loan": "Jenis pinjaman",
+      "loanType": "Kredit modal kerja",
+      "loanStatus": "Status",
+      "longestDelay": "Tunggakan terlama",
+      "days": "{{days}} hari",
+      "neverLate": "Tidak pernah",
+      "monthly": "Kualitas pembayaran per bulan, {{from}} – {{to}}",
+      "monthsAt": "{{count}} bulan {{quality}}",
+      "quality": {
+        "1": "Lancar",
+        "2": "Dalam Perhatian Khusus"
+      },
+      "scale": "Skala 1 sampai 5: 1 Lancar, 2 Dalam Perhatian Khusus, 3 Kurang Lancar, 4 Diragukan, 5 Macet.",
+      "conclusionTitle": "Yang bisa disimpulkan petugas",
+      "stories": {
+        "none": {
+          "title": "Data tidak ditemukan",
+          "desc": "Pemohon belum pernah punya pinjaman yang tercatat.",
+          "paid": "Tidak ada catatan",
+          "running": "Tidak ada catatan",
+          "basis": "Belum ada",
+          "conclusions": [
+            "Tidak ada catatan pinjaman. Ini bukan berarti buruk, tetapi belum ada dasar untuk menilai.",
+            "Kondisi usahanya tidak terlihat dari sini, jadi semuanya perlu digali saat survei."
+          ]
+        },
+        "clean": {
+          "title": "Kualitas 1: Lancar",
+          "desc": "Satu pinjaman sebelumnya, sudah lunas tanpa tunggakan.",
+          "status": "Lunas",
+          "paid": "Ya, selalu lancar",
+          "running": "Tidak ada",
+          "basis": "Catatan pembayaran tiap bulan",
+          "conclusions": [
+            "Pinjaman sebelumnya dibayar lancar sampai lunas. Ini tanda baik tentang kebiasaan membayar.",
+            "Catatan ini tentang pinjaman yang lalu. Penjualan yang sedang naik, turun, atau berhenti tidak terlihat dari sini."
+          ]
+        },
+        "late": {
+          "title": "Kualitas 2: Dalam Perhatian Khusus",
+          "desc": "Satu pinjaman masih berjalan, pembayarannya sedang terlambat.",
+          "status": "Masih berjalan",
+          "paid": "Terlambat 3 bulan terakhir",
+          "running": "Ya, 1 pinjaman",
+          "basis": "Catatan pembayaran tiap bulan",
+          "conclusions": [
+            "Pembayaran pinjaman yang berjalan terlambat dalam 3 bulan terakhir. Risiko ini tidak terlihat dari data QRIS.",
+            "Tanyakan penyebabnya, dan hitung angsuran yang sudah ada sebelum memberi pinjaman baru.",
+            "Kondisi penjualannya tidak terlihat dari sini."
+          ]
+        }
+      },
+      "compareTitle": "Apa yang terjawab?",
+      "compareHint": "Riwayat kredit menjawab: bagaimana pinjaman sebelumnya dibayar? Analisa QRIS menjawab: bagaimana usahanya sekarang, dan kenapa?",
+      "question": "Pertanyaan",
+      "creditHistory": "Riwayat kredit",
+      "notVisible": "Tidak terlihat",
+      "rows": {
+        "outcome": "Hasil untuk usaha ini",
+        "paid": "Apakah pinjaman sebelumnya dibayar lancar?",
+        "running": "Apakah ada pinjaman lain yang berjalan?",
+        "active": "Apakah usaha masih aktif berjualan?",
+        "trend": "Bagaimana arah penjualannya?",
+        "basis": "Dasar hasilnya"
+      },
+      "basisQris": "Penjelasan untuk setiap pemeriksaan",
+      "basisNone": "Riwayat QRIS belum cukup",
+      "complement": "Keduanya saling melengkapi. Analisa QRIS tidak menggantikan pengecekan riwayat kredit."
+    },
     "area": {
       "title": "Konteks daerah",
       "trailTitle": "Konteks daerah (contoh fiktif)",
