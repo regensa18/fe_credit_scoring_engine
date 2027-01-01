@@ -46,12 +46,13 @@ export const RULE_ASPECT: Record<string, Aspect> = {
   recent_activity: 'condition',
 }
 
-export type RuleEffect = 'up' | 'down' | 'none' | 'notApplicable' | 'required'
+export type RuleEffect = 'up' | 'down' | 'none' | 'notApplicable' | 'required' | 'held'
 
-/** How a rule moved the score, in words the officer can read (no raw engine points). */
-export function effectOf(rule: RuleOutcome): RuleEffect {
+/** How a rule moved the score, in words the officer can read (no raw engine points). `scoreHeld`: there is no score to move (FE-022). */
+export function effectOf(rule: RuleOutcome, scoreHeld = false): RuleEffect {
   if (!rule.applicable) return 'notApplicable'
   if (rule.max_points === 0) return rule.blocks_approval ? 'required' : 'none'
+  if (scoreHeld) return 'held'
   if (rule.points > 0) return 'up'
   if (rule.points < 0) return 'down'
   return 'none'

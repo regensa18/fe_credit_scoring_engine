@@ -7,16 +7,17 @@ const STEPS: { step: Step; key: string }[] = [
   { step: 1, key: 'steps.data' },
   { step: 2, key: 'steps.merchant' },
   { step: 3, key: 'steps.result' },
+  { step: 4, key: 'steps.decision' },
 ]
 
 /**
  * Large step indicator (FE-006). Steps are not clickable: navigation is by Back/Next only.
- * On phones each label sits under its circle, and "Langkah 2 dari 3" is spelled out (FE-013).
+ * On phones each label sits under its circle, and "Langkah 2 dari 4" is spelled out (FE-013).
  */
 export function Stepper({ current }: { current: Step }) {
   const { t } = useTranslation()
   return (
-    <nav aria-label={t('steps.progress', { current, total: STEPS.length })} className="space-y-2">
+    <nav aria-label={t('steps.progress', { current, total: STEPS.length })} className="space-y-2 print:hidden">
       <p className="text-sm font-medium text-muted-foreground sm:hidden">
         {t('steps.progress', { current, total: STEPS.length })}
       </p>

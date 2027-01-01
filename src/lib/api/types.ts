@@ -4,7 +4,7 @@
 
 // ---------- generator ----------
 /** The engine decision a dataset is expected to get; 'unknown' when a custom pattern is set. */
-export type ExpectedDecision = 'eligible' | 'manual_review' | 'not_eligible' | 'unknown'
+export type ExpectedDecision = 'eligible' | 'manual_review' | 'not_eligible' | 'not_assessed' | 'unknown'
 
 export interface Shock {
   date: string
@@ -21,11 +21,13 @@ export interface DatasetParams {
   start_date: string
   seed: number | null
   shock: Shock | null
+  /** Customers move from payment app A to B; null or missing = one app. */
+  app_shift?: { start_share_b: number; end_share_b: number } | null
 }
 
 export interface Preset {
   id: string
-  group: 'standard' | 'with_shock'
+  group: 'standard' | 'with_shock' | 'data_coverage'
   params: DatasetParams
   expected_decision: ExpectedDecision
 }
@@ -49,7 +51,7 @@ export interface Catalog {
 
 /** POST /datasets/custom. Every `advanced` field is optional; left out = archetype/scale default. */
 export interface CustomDatasetBody {
-  general: Omit<DatasetParams, 'seed'>
+  general: Omit<DatasetParams, 'seed' | 'app_shift'>
   advanced?: {
     seed?: number
     merchant?: { merchant_id?: string; business_name?: string }
@@ -114,6 +116,12 @@ export interface SuggestedProfile {
   location_type: string
 }
 
+export interface DatasetApp {
+  key: string
+  name: string
+  summary: DatasetSummary
+}
+
 export interface Dataset {
   dataset_id: string
   merchant_id: string
@@ -121,6 +129,8 @@ export interface Dataset {
   params: DatasetParams
   expected_decision: ExpectedDecision
   summary: DatasetSummary
+  /** What each payment app sees; empty for one app. Optional: older generators don't send it. */
+  apps?: DatasetApp[]
   suggested_profile: SuggestedProfile
   advanced?: CustomDatasetBody['advanced'] | null
   created_at: string
@@ -138,7 +148,7 @@ export type CreateDatasetBody = { preset_id: string } | { params: Partial<Datase
 // ---------- engine ----------
 export type Decision = 'eligible' | 'manual_review' | 'not_eligible' | 'not_assessed'
 
-/** The same finding for two readers, both in Bahasa Indonesia (engine TD-017, FE-017). */
+/** The same finding for two readers (engine TD-017, FE-017). */
 export interface Explanation {
   /** For the BPR loan officer: measured values and limits. */
   loan_officer: string
@@ -156,6 +166,8 @@ export interface RuleOutcome {
   max_points: number
   blocks_approval: boolean
   explanation: Explanation
+  /** In English (engine TD-022). Optional, like the other `_en` fields: older engines don't send it. */
+  explanation_en?: Explanation
 }
 
 export interface ScoringConfig {
@@ -169,14 +181,42 @@ export interface Assessment {
   engine: string
   as_of: string
   score: number | null
+  /** Set when the business stopped selling, so it gets no score (engine TD-021). Optional: older engines don't send it. */
+  score_hold?: ScoreHold | null
   decision: Decision
   reason: string | null
+  reason_en?: string | null
   summary: Explanation
+  summary_en?: Explanation
   approval_blocked_by: string[]
   rules: RuleOutcome[]
   scoring: ScoringConfig & { best_possible: number }
   /** Sales in rupiah counted back from as_of, 30 days as a month; null when not assessed. Optional: older engines don't send it. */
   revenue_facts?: RevenueFacts | null
+  /** The uploaded files (engine TD-024). Optional: older engines read only one file and don't send it. */
+  sources?: SourceFile[]
+}
+
+export interface SourceFile {
+  name: string
+  transactions: number
+  first_date: string
+  last_date: string
+}
+
+export interface ScoreHold {
+  days_without_sales: number
+  /** First day without sales, YYYY-MM-DD */
+  since: string
+}
+
+/** Sales in one calendar month (engine TD-023). */
+export interface MonthlyRevenue {
+  /** YYYY-MM */
+  month: string
+  revenue: number
+  days_covered: number
+  days_in_month: number
 }
 
 export interface RevenueFacts {
@@ -187,6 +227,8 @@ export interface RevenueFacts {
   avg_month_first_90_days: number
   /** last 90 days / first 90 days - 1; null if the first 90 days had no sales */
   change_first_to_last_90_days: number | null
+  /** Calendar months, oldest first, empty months included. Optional: older engines don't send it. */
+  monthly?: MonthlyRevenue[]
 }
 
 export interface RulesResponse {

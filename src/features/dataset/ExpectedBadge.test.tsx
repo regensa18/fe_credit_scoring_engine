@@ -9,6 +9,7 @@ describe('ExpectedBadge', () => {
     ['eligible', 'Perkiraan: layak', 'border-green-600'],
     ['manual_review', 'Perkiraan: perlu dicek', 'border-amber-500'],
     ['not_eligible', 'Perkiraan: belum layak', 'border-red-600'],
+    ['not_assessed', 'Perkiraan: data belum cukup', 'border-slate-400'],
     ['unknown', 'Perkiraan: belum diketahui', 'border-slate-400'],
   ])('shows %s with the verdict colour and an icon', (value, text, border) => {
     render(<ExpectedBadge value={value} />)

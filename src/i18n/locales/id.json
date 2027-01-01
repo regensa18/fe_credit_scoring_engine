@@ -20,14 +20,16 @@
     "progress": "Langkah {{current}} dari {{total}}",
     "data": "Pilih Contoh",
     "merchant": "Data Usaha",
-    "result": "Hasil Analisa"
+    "result": "Hasil Analisa",
+    "decision": "Keputusan"
   },
   "dataset": {
     "title": "Pilih contoh usaha",
     "subtitle": "Setiap kartu adalah contoh pedagang dengan pola penjualan yang berbeda. Pilih satu, lalu tekan \"Lanjut\".",
     "groups": {
       "standard": "Pola penjualan",
-      "with_shock": "Pernah tutup sementara"
+      "with_shock": "Pernah tutup sementara",
+      "data_coverage": "Kelengkapan data"
     },
     "generating": "Menyiapkan data…",
     "selected": "Dipilih",
@@ -35,7 +37,16 @@
       "eligible": "Perkiraan: layak",
       "manual_review": "Perkiraan: perlu dicek",
       "not_eligible": "Perkiraan: belum layak",
+      "not_assessed": "Perkiraan: data belum cukup",
       "unknown": "Perkiraan: belum diketahui"
+    },
+    "twoApps": {
+      "name": "Dua aplikasi pembayaran",
+      "desc": "Pelanggan berpindah dari satu aplikasi QRIS ke yang lain. Total penjualan stabil."
+    },
+    "shortHistory": {
+      "name": "Riwayat masih pendek",
+      "desc": "Penjualan baik, tetapi baru {{months}} bulan memakai QRIS."
     },
     "closure": "Tutup {{days}} hari sejak {{date}}",
     "recovery": {
@@ -52,6 +63,7 @@
       "totalRevenue": "Total omzet",
       "avgDaily": "Rata-rata omzet per hari buka",
       "download": "Unduh riwayat transaksi",
+      "downloadApp": "{{app}} ({{count}} transaksi)",
       "downloadHint": "File CSV, bisa dibuka dengan Excel",
       "date": "Tanggal",
       "amount": "Nominal",
@@ -150,6 +162,10 @@
     },
     "assessedAs": "Dinilai per {{date}}",
     "blockedBy": "Syarat wajib belum terpenuhi: {{rules}}. Usaha ini belum bisa masuk kategori Layak, berapa pun skornya.",
+    "held": {
+      "title": "Skor ditahan: tidak ada transaksi {{days}} hari",
+      "desc": "Skor dari masa sebelum penjualan berhenti tidak menggambarkan kondisi usaha sekarang. Pastikan dulu apakah usaha masih berjalan."
+    },
     "score": "Skor",
     "scoreOutOf": "dari {{max}}",
     "gaugeLabel": "Skor {{score}} dari {{max}}, masuk zona {{zone}}",
@@ -189,6 +205,62 @@
       "activeDays": "Hari ada penjualan",
       "period": "Periode data"
     },
+    "area": {
+      "title": "Konteks daerah",
+      "trailTitle": "Konteks daerah (contoh fiktif)",
+      "hint": "Contoh fiktif: toko yang sama di dua daerah berbeda. Bandingkan penurunannya dengan toko di sekitarnya.",
+      "areas": {
+        "A": {
+          "name": "Daerah A: kampus pindah",
+          "note": "Kampus di dekat toko pindah pada awal tahun, jadi pembeli di sekitar berkurang."
+        },
+        "B": {
+          "name": "Daerah B: kampus tetap buka",
+          "note": "Kampus di dekat toko tetap buka dan pembeli di sekitar tetap ramai."
+        }
+      },
+      "shop": "Toko ini",
+      "around": "Toko sekitar",
+      "change": {
+        "down": "Turun {{pct}}%",
+        "flat": "Stabil",
+        "up": "Naik {{pct}}%"
+      },
+      "reading": {
+        "withArea": "Penurunan sejalan dengan daerahnya.",
+        "ownDecline": "Penurunan khusus di usaha ini."
+      },
+      "question": {
+        "withArea": "Apakah daerah ini akan ramai lagi, dan apa rencana pemilik jika tidak?",
+        "ownDecline": "Apa yang berubah di toko ini, padahal toko sekitar tidak turun sebanyak ini?"
+      },
+      "use": "Pakai untuk survei",
+      "used": "Dipakai untuk survei",
+      "noScoreChange": "Konteks tidak mengubah skor. Omzet tetap turun, jadi kemampuan bayar tetap perlu dicek."
+    },
+    "apps": {
+      "title": "Usaha ini menerima QRIS lewat {{count}} aplikasi",
+      "hint": "Bandingkan hasil dari setiap aplikasi dengan hasil gabungannya. Pilih kotak untuk melihat rinciannya.",
+      "combined": "Gabungan",
+      "verdict": {
+        "eligible": "Layak",
+        "manual_review": "Perlu Dicek",
+        "not_eligible": "Belum Layak",
+        "not_assessed": "Data Belum Cukup"
+      },
+      "moved": "Penjualan berpindah dari {{from}} ke {{to}}. Total penjualan tetap stabil.",
+      "viewingOne": "Anda sedang melihat data {{app}} saja. Keputusan tetap memakai hasil gabungan.",
+      "viewingCombined": "Anda sedang melihat hasil gabungan: gambaran usaha yang paling lengkap."
+    },
+    "monthly": {
+      "title": "Omzet QRIS per bulan",
+      "unit": "Dalam juta rupiah",
+      "empty": "Tidak ada penjualan: {{months}}",
+      "partial": "Belum sebulan penuh (warna lebih muda): {{months}}",
+      "showTable": "Lihat angka per bulan",
+      "month": "Bulan",
+      "sales": "Omzet"
+    },
     "rules": "Rincian pemeriksaan",
     "status": {
       "passed": "Baik",
@@ -199,6 +271,7 @@
       "up": "Menaikkan skor",
       "down": "Menurunkan skor",
       "none": "Tidak memengaruhi skor",
+      "held": "Skor ditahan, tidak dihitung",
       "notApplicable": "Tidak dinilai untuk usaha ini",
       "required": "Syarat wajib: tidak menambah skor, tetapi jika tidak terpenuhi usaha belum bisa masuk kategori Layak"
     },
@@ -212,7 +285,87 @@
       "merchantHint": "Bahasa sederhana untuk dibacakan atau ditunjukkan kepada pemilik usaha."
     },
     "engineNote": "Penjelasan sistem",
-    "startOver": "Mulai dari awal"
+    "startOver": "Mulai dari awal",
+    "toDecision": "Lanjut ke keputusan"
+  },
+  "decision": {
+    "title": "Keputusan petugas",
+    "subtitle": "Catat temuan survei dan rekomendasi Anda. Keputusan kredit akhir tetap di komite kredit.",
+    "findings": "Temuan survei",
+    "findingsHint": "Isi setelah survei lapangan. Yang belum sempat dicek biarkan \"Belum dicek\".",
+    "onSite": {
+      "title": "Usaha di lokasi",
+      "check": "Apakah usaha terlihat berjalan di lokasi?",
+      "status": {
+        "ok": "Ya",
+        "risk": "Tidak",
+        "unchecked": "Belum dicek"
+      }
+    },
+    "findingStatus": {
+      "ok": "Penjelasan wajar",
+      "risk": "Masih berisiko",
+      "unchecked": "Belum dicek"
+    },
+    "note": "Catatan (opsional)",
+    "recommendation": "Rekomendasi petugas",
+    "recommendationHint": "Pilih satu, lalu pilih alasannya.",
+    "choices": {
+      "forward": "Teruskan ke komite",
+      "postpone": "Tunda, minta data tambahan",
+      "decline": "Tidak dilanjutkan"
+    },
+    "reason": "Alasan",
+    "reasons": {
+      "healthy": "Penjualan sehat",
+      "explained": "Risiko sudah dijelaskan saat survei",
+      "otherData": "Didukung data lain di luar QRIS",
+      "shortHistory": "Riwayat QRIS belum cukup",
+      "resurvey": "Perlu survei ulang",
+      "otherApps": "Perlu data dari aplikasi pembayaran lain",
+      "falling": "Penjualan terus menurun",
+      "notOperating": "Usaha tidak berjalan",
+      "withdrawn": "Pemohon membatalkan"
+    },
+    "risksTitle": "Anda meneruskan usaha ini walaupun ada risiko berikut:",
+    "risks": {
+      "category": "Hasil analisa: {{name}}",
+      "failedCheck": "Pemeriksaan kurang baik: {{name}}",
+      "findingRisk": "Masih berisiko setelah survei: {{name}}",
+      "findingUnchecked": "Belum dicek saat survei: {{name}}"
+    },
+    "explanationRequired": "Kenapa tetap diteruskan? (wajib diisi)",
+    "explanationOptional": "Catatan tambahan (opsional)",
+    "officerName": "Nama petugas",
+    "save": "Simpan dan buat jejak",
+    "errors": {
+      "decision": "Pilih salah satu rekomendasi",
+      "reason": "Pilih salah satu alasan",
+      "explanation": "Jelaskan alasannya, minimal 20 huruf"
+    },
+    "trail": {
+      "title": "Jejak Keputusan",
+      "ready": "Jejak Keputusan siap dicetak",
+      "notStored": "Jejak ini tidak disimpan. Cetak atau simpan sebagai PDF sebelum menutup atau memuat ulang halaman.",
+      "print": "Cetak / simpan PDF",
+      "edit": "Ubah keputusan",
+      "business": "Calon debitur",
+      "result": "Hasil analisa",
+      "assessedAt": "Dinilai per",
+      "noScore": "Tidak ada skor",
+      "note": "Catatan: {{note}}",
+      "risks": "Diteruskan walaupun ada risiko berikut:",
+      "explanation": "Penjelasan petugas",
+      "officer": "Petugas",
+      "committee": "Komite kredit",
+      "nameAndDate": "Nama dan tanggal",
+      "footer": "Data contoh. Rekomendasi petugas, bukan keputusan kredit akhir.",
+      "sources": "Gabungan dari",
+      "source": "{{name}} ({{transactions}} transaksi)",
+      "transactions": "Transaksi QRIS",
+      "years": "Lama usaha (tahun)",
+      "engine": "Nomor {{number}}. Mesin penilaian: {{engine}}. ID data: {{merchant}}."
+    }
   },
   "aspects": {
     "capacity": "Kemampuan bayar (Capacity)",
@@ -238,7 +391,8 @@
     "structural_irregularity_handling": {
       "title": "Rutin berjualan",
       "summary": "Apakah usaha jarang libur tanpa alasan yang jelas?",
-      "check": "Tanyakan kenapa ada banyak hari tanpa penjualan. Apakah usaha buka setiap hari?"
+      "check": "Tanyakan kenapa ada banyak hari tanpa penjualan. Apakah usaha buka setiap hari?",
+      "checkStopped": "Kenapa tidak ada penjualan sejak {{date}}?"
     },
     "recent_activity": {
       "title": "Masih aktif berjualan",

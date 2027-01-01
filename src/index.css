@@ -52,7 +52,9 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
+/* .paper: the decision trail is white paper on screen and in print, also in dark mode (FE-025). */
+:root,
+.paper {
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
@@ -90,6 +92,8 @@
     --status-warning: #fbb315;
     --status-critical: #dc3c3d;
     --status-track: #efefef;
+    /* Columns of the monthly sales chart (dataviz reference palette, slot 1). */
+    --series-sales: #257de0;
 }
 
 .dark {
@@ -129,6 +133,7 @@
     --status-warning: #fbb315;
     --status-critical: #ef5a5b;
     --status-track: oklch(0.32 0 0);
+    --series-sales: #338ced;
 }
 
 @layer base {
@@ -169,4 +174,12 @@
   .step-in-forward,
   .step-in-back,
   .fade-up { animation: none; }
+}
+
+/* FE-025: printing the decision trail on A4. */
+@page { size: A4; margin: 12mm 13mm; }
+@media print {
+  html { font-size: 12.5px; color-scheme: light !important; }
+  body { background: white; }
+  .step-in-forward, .step-in-back { animation: none; }
 }

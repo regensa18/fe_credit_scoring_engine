@@ -9,6 +9,9 @@ import type {
   TransactionPage,
 } from './types'
 
+/** With `app`, only the export of that payment app. */
+const csvUrl = (id: string, app?: string) => `${GENERATOR_BASE}/datasets/${id}/csv${app ? `?app=${app}` : ''}`
+
 export const generatorApi = {
   catalog: () => request<Catalog>(`${GENERATOR_BASE}/catalog`),
   presets: () => request<Preset[]>(`${GENERATOR_BASE}/presets`),
@@ -29,6 +32,6 @@ export const generatorApi = {
   transactions: (id: string, limit = 20, offset = 0) =>
     request<TransactionPage>(`${GENERATOR_BASE}/datasets/${id}/transactions?limit=${limit}&offset=${offset}`),
   /** URL for a plain <a download> link. */
-  csvUrl: (id: string) => `${GENERATOR_BASE}/datasets/${id}/csv`,
-  csvBlob: (id: string) => requestBlob(`${GENERATOR_BASE}/datasets/${id}/csv`),
+  csvUrl,
+  csvBlob: (id: string, app?: string) => requestBlob(csvUrl(id, app)),
 }

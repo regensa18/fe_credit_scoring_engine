@@ -8,12 +8,19 @@ the engine, and see an explained result. All data is synthetic.
 **Status:** works end to end, worded for a rural bank (BPR) loan officer, on desktop and phones.
 
 - **Data:** preset merchants, or your own through the "Atur sendiri" form (FE-015).
-- **Result page:** the verdict, next steps for the field survey, a score gauge and a score
+- **Result page:** the verdict, next steps for the field survey, sales per month (FE-024), a score gauge and a score
   waterfall.
+- **Several payment apps:** a merchant with two apps shows the result of each app next to the combined
+  one (FE-026).
+- **Local context:** the photocopy shop sample is shown in two fictional areas. The area changes the
+  reading and the survey question, never the score (FE-027).
+- **Decision:** step 4 records the survey findings, the officer's recommendation and its reason, and
+  requires an explanation when a merchant goes to the committee despite a risk. The result is a
+  "Jejak Keputusan" to print or save as a PDF; it is not stored anywhere (FE-025).
 - **Two readers:** a switch shows the engine's summary and explanations for the loan officer
   ("Petugas") or in plain words for the business owner ("Pelaku usaha") (FE-017).
 - **Display:** Bahasa Indonesia or English, light or dark (FE-005, FE-016). The engine's own
-  texts are always in Bahasa Indonesia.
+  texts follow the chosen language (FE-023).
 
 The FE-numbers refer to [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md).
 

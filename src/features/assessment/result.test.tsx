@@ -1,12 +1,14 @@
 import { render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
-import '@/i18n'
+import { afterEach, describe, expect, it } from 'vitest'
+import i18n from '@/i18n'
 import type { Assessment } from '@/lib/api/types'
 import { NextSteps } from './NextSteps'
 import { RuleCard } from './RuleCard'
 import { ScoreGauge } from './ScoreGauge'
+import { ScoreHeldCard } from './ScoreHeldCard'
 import { ScoreWaterfall } from './ScoreWaterfall'
 import { SummaryPanel } from './SummaryPanel'
+import { VerdictBanner } from './VerdictBanner'
 
 // The engine response (before TD-020) for the seasonal fried-chicken stall that never reopened:
 // a perfect score, held back to manual review by the required "still trading" check. The engine
@@ -69,6 +71,100 @@ const blocked: Assessment = {
   ],
   scoring: { scale_max: 100, eligible_threshold: 80, review_threshold: 50, best_possible: 50 },
 }
+
+// The same stall as the engine answers since TD-021: sales stopped, so the score is held.
+const held: Assessment = {
+  ...blocked,
+  score: null,
+  score_hold: { days_without_sales: 82, since: '2025-10-11' },
+  rules: blocked.rules.map((r) => {
+    if (r.rule === 'trend_direction') return { ...r, applicable: false, points: 0, max_points: 0 }
+    if (r.rule === 'structural_irregularity_handling') return { ...r, passed: false, points: -15 }
+    return r
+  }),
+}
+
+describe('held score (FE-022)', () => {
+  it('shows the days without sales instead of a gauge and a waterfall', () => {
+    const { container } = render(
+      <>
+        <ScoreGauge assessment={held} />
+        <ScoreWaterfall assessment={held} />
+      </>,
+    )
+    expect(container).toBeEmptyDOMElement()
+    render(<ScoreHeldCard hold={held.score_hold!} />)
+    expect(screen.getByText('Skor ditahan: tidak ada transaksi 82 hari')).toBeInTheDocument()
+  })
+
+  it('asks why there are no sales since the date, not about many empty days', () => {
+    render(<NextSteps assessment={held} />)
+    expect(screen.getByText('Kenapa tidak ada penjualan sejak 11 Oktober?')).toBeInTheDocument()
+    expect(screen.queryByText(/banyak hari tanpa penjualan/)).toBeNull()
+  })
+
+  it('names the year when the assessment is in a later year', () => {
+    render(<NextSteps assessment={{ ...held, as_of: '2026-01-05' }} />)
+    expect(screen.getByText('Kenapa tidak ada penjualan sejak 11 Oktober 2025?')).toBeInTheDocument()
+  })
+
+  it('keeps the general question when the engine sends no score_hold', () => {
+    render(<NextSteps assessment={{ ...held, score: 70, score_hold: undefined }} />)
+    expect(screen.getByText(/banyak hari tanpa penjualan/)).toBeInTheDocument()
+  })
+
+  it('rule cards do not claim to move a score that does not exist', () => {
+    render(held.rules.map((r) => <RuleCard key={r.rule} rule={r} scoreHeld />))
+    expect(screen.getAllByText('Skor ditahan, tidak dihitung')).toHaveLength(2)
+    expect(screen.queryByText(/Menaikkan skor|Menurunkan skor/)).toBeNull()
+  })
+})
+
+describe('engine texts in English (FE-023)', () => {
+  afterEach(async () => {
+    await i18n.changeLanguage('id')
+  })
+
+  const rule = { ...blocked.rules[4], explanation_en: { loan_officer: 'e-officer-en', merchant: 'e-merchant-en' } }
+
+  it('follows the page language for both readers', async () => {
+    await i18n.changeLanguage('en')
+    const { rerender } = render(<RuleCard rule={rule} />)
+    expect(screen.getByText('e-officer-en')).toHaveAttribute('lang', 'en')
+    rerender(<RuleCard rule={rule} audience="merchant" />)
+    expect(screen.getByText('e-merchant-en')).toBeInTheDocument()
+  })
+
+  it('stays Indonesian in Indonesian mode', () => {
+    render(<RuleCard rule={rule} />)
+    expect(screen.getByText('e-officer')).toHaveAttribute('lang', 'id')
+  })
+
+  it('translates the summary and the not-assessed reason', async () => {
+    await i18n.changeLanguage('en')
+    const a: Assessment = {
+      ...blocked,
+      decision: 'not_assessed',
+      reason: 'alasan',
+      reason_en: 'the reason',
+      summary_en: { loan_officer: 'officer-en', merchant: 'merchant-en' },
+    }
+    render(
+      <>
+        <VerdictBanner assessment={a} businessName="x" />
+        <SummaryPanel assessment={a} audience="merchant" />
+      </>,
+    )
+    expect(screen.getByText('the reason')).toBeInTheDocument()
+    expect(screen.getByText('merchant-en')).toBeInTheDocument()
+  })
+
+  it('falls back to Indonesian when an older engine sends no English', async () => {
+    await i18n.changeLanguage('en')
+    render(<RuleCard rule={blocked.rules[4]} />)
+    expect(screen.getByText('e-officer')).toHaveAttribute('lang', 'id')
+  })
+})
 
 describe('result components (Bahasa Indonesia)', () => {
   it('gauge: a top score held back by a blocker highlights the decision, not "Layak"', () => {

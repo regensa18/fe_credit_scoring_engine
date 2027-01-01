@@ -20,14 +20,16 @@
     "progress": "Step {{current}} of {{total}}",
     "data": "Pick a Sample",
     "merchant": "Business Details",
-    "result": "Analysis Result"
+    "result": "Analysis Result",
+    "decision": "Decision"
   },
   "dataset": {
     "title": "Pick a sample business",
     "subtitle": "Each card is a sample seller with a different sales pattern. Pick one, then press \"Next\".",
     "groups": {
       "standard": "Sales patterns",
-      "with_shock": "Closed for a while"
+      "with_shock": "Closed for a while",
+      "data_coverage": "Amount of data"
     },
     "generating": "Preparing data…",
     "selected": "Selected",
@@ -35,7 +37,16 @@
       "eligible": "Expected: eligible",
       "manual_review": "Expected: needs checking",
       "not_eligible": "Expected: not yet eligible",
+      "not_assessed": "Expected: not enough data",
       "unknown": "Expected: unknown"
+    },
+    "twoApps": {
+      "name": "Two payment apps",
+      "desc": "Customers move from one QRIS app to the other. Total sales are steady."
+    },
+    "shortHistory": {
+      "name": "Short history",
+      "desc": "Good sales, but only {{months}} months on QRIS."
     },
     "closure": "Closed {{days}} days from {{date}}",
     "recovery": {
@@ -52,6 +63,7 @@
       "totalRevenue": "Total sales",
       "avgDaily": "Average sales per open day",
       "download": "Download transaction history",
+      "downloadApp": "{{app}} ({{count}} transactions)",
       "downloadHint": "CSV file, opens in Excel",
       "date": "Date",
       "amount": "Amount",
@@ -150,6 +162,10 @@
     },
     "assessedAs": "Assessed as of {{date}}",
     "blockedBy": "A required check is not met: {{rules}}. The business can't be in the Eligible category, whatever the score.",
+    "held": {
+      "title": "Score on hold: no transactions for {{days}} days",
+      "desc": "A score from before sales stopped does not describe the business today. First confirm whether it is still running."
+    },
     "score": "Score",
     "scoreOutOf": "out of {{max}}",
     "gaugeLabel": "Score {{score}} out of {{max}}, in the {{zone}} zone",
@@ -189,6 +205,62 @@
       "activeDays": "Days with sales",
       "period": "Data period"
     },
+    "area": {
+      "title": "Local context",
+      "trailTitle": "Local context (fictional example)",
+      "hint": "Fictional example: the same shop in two different areas. Compare its fall with the shops around it.",
+      "areas": {
+        "A": {
+          "name": "Area A: the campus moved",
+          "note": "The campus near the shop moved early in the year, so there are fewer customers around."
+        },
+        "B": {
+          "name": "Area B: the campus stayed",
+          "note": "The campus near the shop is still open and the area is as busy as before."
+        }
+      },
+      "shop": "This shop",
+      "around": "Shops nearby",
+      "change": {
+        "down": "Down {{pct}}%",
+        "flat": "Steady",
+        "up": "Up {{pct}}%"
+      },
+      "reading": {
+        "withArea": "The fall is in line with the area.",
+        "ownDecline": "The fall is specific to this business."
+      },
+      "question": {
+        "withArea": "Will this area get busy again, and what is the owner's plan if it does not?",
+        "ownDecline": "What changed at this shop, when the shops nearby did not fall this much?"
+      },
+      "use": "Use for the survey",
+      "used": "Used for the survey",
+      "noScoreChange": "Context does not change the score. Sales still fell, so the ability to repay still needs checking."
+    },
+    "apps": {
+      "title": "This business takes QRIS through {{count}} apps",
+      "hint": "Compare the result of each app with the combined result. Choose a box to see its details.",
+      "combined": "Combined",
+      "verdict": {
+        "eligible": "Eligible",
+        "manual_review": "Needs Checking",
+        "not_eligible": "Not Yet Eligible",
+        "not_assessed": "Not Enough Data"
+      },
+      "moved": "Sales moved from {{from}} to {{to}}. Total sales stayed steady.",
+      "viewingOne": "You are looking at {{app}} only. The decision still uses the combined result.",
+      "viewingCombined": "You are looking at the combined result: the most complete picture of the business."
+    },
+    "monthly": {
+      "title": "QRIS sales per month",
+      "unit": "In millions of rupiah",
+      "empty": "No sales: {{months}}",
+      "partial": "Not a full month (lighter colour): {{months}}",
+      "showTable": "See the monthly figures",
+      "month": "Month",
+      "sales": "Sales"
+    },
     "rules": "Check details",
     "status": {
       "passed": "Good",
@@ -199,6 +271,7 @@
       "up": "Raises the score",
       "down": "Lowers the score",
       "none": "Does not affect the score",
+      "held": "Score on hold, not counted",
       "notApplicable": "Not assessed for this business",
       "required": "Required check: adds no points, but if not met the business can't be in the Eligible category"
     },
@@ -212,7 +285,87 @@
       "merchantHint": "Plain words to read out or show to the business owner."
     },
     "engineNote": "System explanation",
-    "startOver": "Start over"
+    "startOver": "Start over",
+    "toDecision": "Continue to decision"
+  },
+  "decision": {
+    "title": "Officer's decision",
+    "subtitle": "Record your survey findings and recommendation. The final credit decision stays with the credit committee.",
+    "findings": "Survey findings",
+    "findingsHint": "Fill in after the field survey. Leave anything you could not check as \"Not checked\".",
+    "onSite": {
+      "title": "Business on site",
+      "check": "Does the business appear to be running at its location?",
+      "status": {
+        "ok": "Yes",
+        "risk": "No",
+        "unchecked": "Not checked"
+      }
+    },
+    "findingStatus": {
+      "ok": "Reasonable explanation",
+      "risk": "Still a risk",
+      "unchecked": "Not checked"
+    },
+    "note": "Note (optional)",
+    "recommendation": "Officer's recommendation",
+    "recommendationHint": "Choose one, then choose the reason.",
+    "choices": {
+      "forward": "Send to the committee",
+      "postpone": "Postpone, ask for more data",
+      "decline": "Do not proceed"
+    },
+    "reason": "Reason",
+    "reasons": {
+      "healthy": "Healthy sales",
+      "explained": "The risk was explained during the survey",
+      "otherData": "Supported by data other than QRIS",
+      "shortHistory": "Not enough QRIS history",
+      "resurvey": "Needs another survey",
+      "otherApps": "Needs data from other payment apps",
+      "falling": "Sales keep falling",
+      "notOperating": "The business is not running",
+      "withdrawn": "The applicant withdrew"
+    },
+    "risksTitle": "You are sending this business on despite these risks:",
+    "risks": {
+      "category": "Analysis result: {{name}}",
+      "failedCheck": "Weak check: {{name}}",
+      "findingRisk": "Still a risk after the survey: {{name}}",
+      "findingUnchecked": "Not checked during the survey: {{name}}"
+    },
+    "explanationRequired": "Why send it on anyway? (required)",
+    "explanationOptional": "Further notes (optional)",
+    "officerName": "Officer's name",
+    "save": "Save and create the trail",
+    "errors": {
+      "decision": "Choose a recommendation",
+      "reason": "Choose a reason",
+      "explanation": "Explain why, in at least 20 characters"
+    },
+    "trail": {
+      "title": "Decision Trail",
+      "ready": "The Decision Trail is ready to print",
+      "notStored": "This trail is not stored. Print it or save it as a PDF before you close or reload the page.",
+      "print": "Print / save PDF",
+      "edit": "Change the decision",
+      "business": "Applicant",
+      "result": "Analysis result",
+      "assessedAt": "Assessed as of",
+      "noScore": "No score",
+      "note": "Note: {{note}}",
+      "risks": "Sent on despite these risks:",
+      "explanation": "Officer's explanation",
+      "officer": "Loan officer",
+      "committee": "Credit committee",
+      "nameAndDate": "Name and date",
+      "footer": "Sample data. An officer's recommendation, not the final credit decision.",
+      "sources": "Combined from",
+      "source": "{{name}} ({{transactions}} transactions)",
+      "transactions": "QRIS transactions",
+      "years": "Years in business",
+      "engine": "Number {{number}}. Scoring engine: {{engine}}. Data ID: {{merchant}}."
+    }
   },
   "aspects": {
     "capacity": "Capacity (ability to repay)",
@@ -238,7 +391,8 @@
     "structural_irregularity_handling": {
       "title": "Sells regularly",
       "summary": "Does the business rarely close without a clear reason?",
-      "check": "Ask why there are many days without sales. Is the business open every day?"
+      "check": "Ask why there are many days without sales. Is the business open every day?",
+      "checkStopped": "Why have there been no sales since {{date}}?"
     },
     "recent_activity": {
       "title": "Still trading",

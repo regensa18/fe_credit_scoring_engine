@@ -497,3 +497,113 @@ about Rp 4.5 million). "Menahan persetujuan" suggested the system approves loans
 **Consequences:** the FE needs the engine from TD-020 for the recent figures; with an older
 engine it still works, without them. "30 days" and "3 months" are counted back from the
 assessment date, so they include any days without sales at the end.
+
+## FE-022: No number for a business that has stopped selling
+
+**Context:** the closed warung showed 70 while the open photocopy shop showed 55, and its page
+disagreed with itself (sales "Baik" beside a 92% fall). The engine now holds the score of a
+business that stopped selling and sends `score_hold` (engine TD-021).
+
+**Decision:**
+- **`ScoreHeldCard` replaces the gauge and the waterfall:** "Skor ditahan: tidak ada transaksi 82
+  hari", and why an old score would not help.
+- **The survey question names the date:** "Kenapa tidak ada penjualan sejak 11 Oktober?". The
+  general question stays for businesses with scattered days without sales. The year is shown only
+  when it differs from the assessment year.
+- **Rule cards say "Skor ditahan, tidak dihitung"** instead of "Menaikkan / Menurunkan skor".
+
+**Consequences:** `score_hold` is optional, so the page still works with an older engine. Deploy the
+engine first: an older page with the new engine shows no gauge and no explanation for it.
+
+## FE-023: The engine's texts follow the language switch
+
+**Context:** in English mode the summary, the rule explanations and the not-assessed reason were
+still in Bahasa Indonesia (FE-005, FE-017).
+
+**Decision:** the engine now sends each text in English too (`explanation_en`, `summary_en`,
+`reason_en`; engine TD-022). `EngineText` shows the version for the page language and sets `lang`.
+This replaces the "engine texts stay in Bahasa Indonesia" part of FE-005 and FE-017.
+
+**Consequences:** switching language needs no new request. With an older engine, English mode still
+shows the Indonesian text.
+
+## FE-024: Sales per month, and a sample without enough data
+
+**Context:** the fall in sales was only written in words and averages, and no sample showed what
+happens when there is too little data to score.
+
+**Decision:**
+- **`MonthlySalesChart`** shows the engine's `revenue_facts.monthly` (engine TD-023) right after the
+  next steps. It uses plain HTML columns in one colour, which print as they look, and a table with the
+  exact amounts. Months without sales are named under the chart, and a month the data covers only
+  partly is lighter, so neither is mistaken for the other.
+- **A "Kelengkapan data" group** on step 1 with a warung that has 4 months of history. Its card says
+  "Perkiraan: data belum cukup" and describes the data, not the sales pattern.
+
+**Consequences:** with an older engine or generator the chart or the group is simply not shown.
+
+## FE-025: Step 4, the officer's decision, and a trail to print
+
+**Context:** the demo stopped at the engine's result. A bank also has to show what its officer did
+with that result, and why.
+
+**Decision:**
+- **The officer recommends, the committee decides:** "Teruskan ke komite", "Tunda, minta data
+  tambahan" or "Tidak dilanjutkan", each with its own standard reasons. "Penjualan sehat" is only
+  offered when the engine's category is Layak, and "Risiko sudah dijelaskan saat survei" only when
+  every finding is in order.
+- **Survey findings** answer the same questions as "Langkah berikutnya", plus whether the business is
+  running at its location. They start as "Belum dicek", so nothing is claimed for the officer.
+- **Going ahead despite a risk needs an explanation** of at least 20 characters. A risk is a category
+  other than Layak, a failed check, or a finding that is risky or unchecked (`risksToExplain` in
+  `lib/decision.ts`). The form and the trail list the risks.
+- **"Jejak Keputusan"** is an ordinary page printed with the browser (`window.print()`), so no PDF
+  library is needed. The `.paper` class gives it the light colours in dark mode too.
+- The assessment shown in step 3 is kept and reused, so the trail is about the result the officer
+  saw. A new dataset or a changed profile clears it.
+
+**Consequences:** nothing is stored: a reload loses the trail, and the page says so. The number
+(`JK-date-xxxx`) is random and only tells two printed versions apart. A real trail needs accounts,
+storage and a record of the committee's decision.
+
+## FE-026: One merchant, two payment apps
+
+**Context:** a payment app can only score what it sees. The engine can combine several apps (engine
+TD-024), and the demo has to show what that changes.
+
+**Decision:**
+- **`AppSwitch`** on the result page shows each app and "Gabungan" side by side with score, category
+  and data period. Choosing one shows the whole page for it, including its own sales figures. It opens
+  on Gabungan, the real picture of the business.
+- All results are fetched together (`assessDataset`), so switching is instant. For Gabungan the front
+  end sends both exports in one request: the engine does the combining, not the browser.
+- **The decision always uses Gabungan**, whatever box was last open, and the trail lists the apps.
+- "Penjualan berpindah dari App A ke App B" is only shown when the figures say so: one app down, one
+  up, the total within 5% (`salesMoved` in `lib/apps.ts`).
+- Step 2 offers one download per app.
+
+**Consequences:** an engine before TD-024 reads only one of two files without saying so. The page
+notices the missing `sources` and sends the whole history as one file instead. The sample is made to
+show this effect; it is not evidence about real merchants.
+
+## FE-027: Local context, front end only
+
+**Context:** the same fall in sales means something else when every shop nearby fell too. The demo has to
+show that without suggesting that the area changes the score.
+
+**Decision:**
+- **`AreaContextCard`** shows the photocopy shop sample in two fictional areas: one where the surrounding
+  shops fell as well, one where they stayed steady. It is marked as a fictional example.
+- **The score and category never change.** The engine does not receive the context, and the card says that
+  the ability to repay still needs checking.
+- A fall within 10 percentage points of the area's reads "sejalan dengan daerahnya", a larger one "khusus
+  di usaha ini". The merchant's change is the engine's own (`change_first_to_last_90_days`), so it equals
+  the figure in "Ringkasan usaha".
+- **The officer chooses an area or none.** The chosen area's question joins the survey findings in step 4
+  and the trail; unchecked, it is a risk to explain like the others. Choosing another area drops a saved
+  decision and the answer about the earlier area.
+- The area figures are in `lib/areaContext.ts`, keyed by preset. This is a demo, so the generator and the
+  engine stay as they are.
+
+**Consequences:** the figures are made up and the 10-point limit is not calibrated. Merchants set up with
+"Atur sendiri" have no context. Real regional data would need a source and a backend service.

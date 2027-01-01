@@ -29,6 +29,15 @@ export function DatasetPreview({ dataset }: { dataset: Dataset }) {
     [t('dataset.preview.avgDaily'), formatIDR(s.avg_daily_revenue)],
   ]
 
+  // FE-026: with several payment apps the officer gets one export per app, as in real life.
+  const exports = dataset.apps?.length
+    ? dataset.apps.map((app) => ({
+        key: app.key as string | undefined,
+        label: t('dataset.preview.downloadApp', { app: app.name, count: formatNumber(app.summary.rows, lng) }),
+        file: `${dataset.merchant_id}-app-${app.key}.csv`,
+      }))
+    : [{ key: undefined, label: t('dataset.preview.download'), file: `${dataset.merchant_id}.csv` }]
+
   return (
     <Card>
       <CardHeader className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
@@ -37,18 +46,21 @@ export function DatasetPreview({ dataset }: { dataset: Dataset }) {
           <p className="font-mono text-sm break-all text-muted-foreground">{dataset.merchant_id}</p>
         </div>
         {/* FE-011: officers know Excel, not CSV; the hint says the file opens there. */}
-        <div className="w-full space-y-1 sm:w-auto">
-          <a
-            href={generatorApi.csvUrl(dataset.dataset_id)}
-            download={`${dataset.merchant_id}.csv`}
-            className={buttonVariants({
-              variant: 'secondary',
-              size: 'xl',
-              className: 'w-full border border-input sm:w-auto',
-            })}
-          >
-            <Download aria-hidden /> {t('dataset.preview.download')}
-          </a>
+        <div className="w-full space-y-2 sm:w-auto sm:space-x-2">
+          {exports.map(({ key, label, file }) => (
+            <a
+              key={file}
+              href={generatorApi.csvUrl(dataset.dataset_id, key)}
+              download={file}
+              className={buttonVariants({
+                variant: 'secondary',
+                size: 'xl',
+                className: 'w-full border border-input sm:w-auto',
+              })}
+            >
+              <Download aria-hidden /> {label}
+            </a>
+          ))}
           <p className="text-center text-sm text-muted-foreground sm:text-right">
             {t('dataset.preview.downloadHint')}
           </p>

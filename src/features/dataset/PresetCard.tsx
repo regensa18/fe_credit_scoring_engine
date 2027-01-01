@@ -5,8 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import type { Preset } from '@/lib/api/types'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { ARCHETYPE_ICONS } from './archetypeIcon'
 import { ExpectedBadge } from './ExpectedBadge'
+import { presetText } from './presetText'
 
 interface Props {
   preset: Preset
@@ -23,7 +23,7 @@ interface Props {
 export function PresetCard({ preset, businessLabel, selected, disabled, onSelect }: Props) {
   const { t, i18n } = useTranslation()
   const { params } = preset
-  const Icon = ARCHETYPE_ICONS[params.archetype] ?? CircleCheck
+  const { name, desc, icon: Icon } = presetText(preset)
 
   return (
     <button
@@ -51,9 +51,9 @@ export function PresetCard({ preset, businessLabel, selected, disabled, onSelect
             )}
           </div>
           <CardTitle className="text-lg">
-            {t(`archetypes.${params.archetype}.name`)} · {businessLabel}
+            {t(name)} · {businessLabel}
           </CardTitle>
-          <CardDescription className="text-base">{t(`archetypes.${params.archetype}.desc`)}</CardDescription>
+          <CardDescription className="text-base">{t(desc, { months: Math.round(params.days / 30) })}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           <Badge variant="outline">{t(`scales.${params.scale}`)}</Badge>

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { Assessment } from '@/lib/api/types'
 import { nextSteps } from '@/lib/results'
+import { useRuleQuestion } from './useRuleQuestion'
 
 /**
  * FE-012: what the officer does next. Failed checks become questions to ask during the field
@@ -10,6 +11,7 @@ import { nextSteps } from '@/lib/results'
  */
 export function NextSteps({ assessment }: { assessment: Assessment }) {
   const { t } = useTranslation()
+  const question = useRuleQuestion(assessment)
   const steps = nextSteps(assessment)
   const blocking = new Set(assessment.rules.filter((r) => r.blocks_approval).map((r) => r.rule))
 
@@ -38,7 +40,7 @@ export function NextSteps({ assessment }: { assessment: Assessment }) {
                     <Icon className="mt-0.5 size-5 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
                     <div>
                       <p className="font-semibold">{t(`rules.${rule}.title`)}</p>
-                      <p>{t(`rules.${rule}.check`)}</p>
+                      <p>{question(rule)}</p>
                     </div>
                   </li>
                 )
