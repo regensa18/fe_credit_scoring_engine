@@ -5,9 +5,11 @@ import { Button } from '@/components/ui/button'
 import { ErrorPanel } from '@/features/wizard/ErrorPanel'
 import { StepNav } from '@/features/wizard/StepNav'
 import type { Audience } from '@/lib/api/types'
+import { areaComparisons } from '@/lib/areaContext'
 import { cn } from '@/lib/utils'
 import { useWizard } from '@/store/wizard'
 import { AppSwitch, COMBINED, type AppView } from './AppSwitch'
+import { AreaContextCard } from './AreaContextCard'
 import { AudienceToggle } from './AudienceToggle'
 import { BusinessFacts } from './BusinessFacts'
 import { MonthlySalesChart } from './MonthlySalesChart'
@@ -38,7 +40,7 @@ function Reveal({ order, className, children }: { order: number; className?: str
  */
 export function ResultStep() {
   const { t } = useTranslation()
-  const { dataset, profile, goTo, reset, startDecision, results: known } = useWizard()
+  const { dataset, profile, goTo, reset, startDecision, results: known, area, chooseArea } = useWizard()
   const results = useAssessment(dataset, profile, known)
   const [audience, setAudience] = useState<Audience>('loan_officer')
   const [view, setView] = useState<AppView>(COMBINED)
@@ -50,6 +52,7 @@ export function ResultStep() {
   // FE-026: everything below follows the chosen payment app; the decision always uses them combined.
   const app = results.data?.apps.find((a) => a.app.key === view)
   const assessment = app?.assessment ?? results.data?.combined
+  const areas = results.data ? areaComparisons(dataset.preset_id, results.data.combined) : []
   const shownDataset = app ? { ...dataset, summary: app.app.summary } : dataset
 
   return (
@@ -84,6 +87,11 @@ export function ResultStep() {
           {assessment.revenue_facts?.monthly && (
             <Reveal order={2}>
               <MonthlySalesChart months={assessment.revenue_facts.monthly} />
+            </Reveal>
+          )}
+          {areas.length > 0 && (
+            <Reveal order={2}>
+              <AreaContextCard areas={areas} value={area} onChange={chooseArea} />
             </Reveal>
           )}
           {assessment.score_hold && (

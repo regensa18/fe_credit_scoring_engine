@@ -12,6 +12,11 @@ export type DecisionChoice = (typeof DECISIONS)[number]
 /** Asked for every merchant, next to the questions from the failed checks. */
 export const ON_SITE = 'on_site'
 
+/** The question of the area the officer chose, if any (FE-027). Its key names the area: another area is another question. */
+export type ChosenArea = { key: string } | null
+const AREA = 'area_'
+export const isArea = (key: string) => key.startsWith(AREA)
+
 export const MIN_EXPLANATION = 20
 
 export interface Finding {
@@ -20,8 +25,12 @@ export interface Finding {
 }
 export type Findings = Record<string, Finding>
 
-/** The survey questions to answer: the on-site check, then the same ones as "Langkah berikutnya". */
-export const findingKeys = (a: Assessment): string[] => [ON_SITE, ...nextSteps(a).checks]
+/** The survey questions to answer: the on-site check, the same ones as "Langkah berikutnya", then the area's. */
+export const findingKeys = (a: Assessment, area: ChosenArea = null): string[] => [
+  ON_SITE,
+  ...nextSteps(a).checks,
+  ...(area ? [AREA + area.key] : []),
+]
 
 const REASONS: Record<DecisionChoice, string[]> = {
   forward: ['healthy', 'explained', 'otherData'],
@@ -33,10 +42,10 @@ const REASONS: Record<DecisionChoice, string[]> = {
  * Standard reasons for a decision, without the ones the page itself contradicts: "healthy sales" needs
  * the engine's best category, "explained during the survey" needs every finding to be in order.
  */
-export const reasonsFor = (decision: DecisionChoice, a: Assessment, findings: Findings): string[] =>
+export const reasonsFor = (decision: DecisionChoice, a: Assessment, findings: Findings, area: ChosenArea = null): string[] =>
   REASONS[decision].filter((r) => {
     if (r === 'healthy') return a.decision === 'eligible'
-    if (r === 'explained') return findingKeys(a).every((k) => findings[k]?.status === 'ok')
+    if (r === 'explained') return findingKeys(a, area).every((k) => findings[k]?.status === 'ok')
     return true
   })
 
@@ -48,8 +57,9 @@ export interface Risk {
 }
 
 /** FE-025: everything an officer accepts by sending this merchant on to the committee. Empty = nothing to explain. */
-export function risksToExplain(a: Assessment, findings: Findings): Risk[] {
-  const withStatus = (status: FindingStatus) => findingKeys(a).filter((k) => (findings[k]?.status ?? 'unchecked') === status)
+export function risksToExplain(a: Assessment, findings: Findings, area: ChosenArea = null): Risk[] {
+  const withStatus = (status: FindingStatus) =>
+    findingKeys(a, area).filter((k) => (findings[k]?.status ?? 'unchecked') === status)
   return [
     ...(a.decision === 'eligible' ? [] : [{ kind: 'category' as const }]),
     ...a.rules.filter((r) => r.applicable && !r.passed).map((r) => ({ kind: 'failedCheck' as const, key: r.rule })),

@@ -585,3 +585,25 @@ TD-024), and the demo has to show what that changes.
 **Consequences:** an engine before TD-024 reads only one of two files without saying so. The page
 notices the missing `sources` and sends the whole history as one file instead. The sample is made to
 show this effect; it is not evidence about real merchants.
+
+## FE-027: Local context, front end only
+
+**Context:** the same fall in sales means something else when every shop nearby fell too. The demo has to
+show that without suggesting that the area changes the score.
+
+**Decision:**
+- **`AreaContextCard`** shows the photocopy shop sample in two fictional areas: one where the surrounding
+  shops fell as well, one where they stayed steady. It is marked as a fictional example.
+- **The score and category never change.** The engine does not receive the context, and the card says that
+  the ability to repay still needs checking.
+- A fall within 10 percentage points of the area's reads "sejalan dengan daerahnya", a larger one "khusus
+  di usaha ini". The merchant's change is the engine's own (`change_first_to_last_90_days`), so it equals
+  the figure in "Ringkasan usaha".
+- **The officer chooses an area or none.** The chosen area's question joins the survey findings in step 4
+  and the trail; unchecked, it is a risk to explain like the others. Choosing another area drops a saved
+  decision and the answer about the earlier area.
+- The area figures are in `lib/areaContext.ts`, keyed by preset. This is a demo, so the generator and the
+  engine stay as they are.
+
+**Consequences:** the figures are made up and the 10-point limit is not calibrated. Merchants set up with
+"Atur sendiri" have no context. Real regional data would need a source and a backend service.

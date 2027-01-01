@@ -205,6 +205,39 @@
       "activeDays": "Hari ada penjualan",
       "period": "Periode data"
     },
+    "area": {
+      "title": "Konteks daerah",
+      "trailTitle": "Konteks daerah (contoh fiktif)",
+      "hint": "Contoh fiktif: toko yang sama di dua daerah berbeda. Bandingkan penurunannya dengan toko di sekitarnya.",
+      "areas": {
+        "A": {
+          "name": "Daerah A: kampus pindah",
+          "note": "Kampus di dekat toko pindah pada awal tahun, jadi pembeli di sekitar berkurang."
+        },
+        "B": {
+          "name": "Daerah B: kampus tetap buka",
+          "note": "Kampus di dekat toko tetap buka dan pembeli di sekitar tetap ramai."
+        }
+      },
+      "shop": "Toko ini",
+      "around": "Toko sekitar",
+      "change": {
+        "down": "Turun {{pct}}%",
+        "flat": "Stabil",
+        "up": "Naik {{pct}}%"
+      },
+      "reading": {
+        "withArea": "Penurunan sejalan dengan daerahnya.",
+        "ownDecline": "Penurunan khusus di usaha ini."
+      },
+      "question": {
+        "withArea": "Apakah daerah ini akan ramai lagi, dan apa rencana pemilik jika tidak?",
+        "ownDecline": "Apa yang berubah di toko ini, padahal toko sekitar tidak turun sebanyak ini?"
+      },
+      "use": "Pakai untuk survei",
+      "used": "Dipakai untuk survei",
+      "noScoreChange": "Konteks tidak mengubah skor. Omzet tetap turun, jadi kemampuan bayar tetap perlu dicek."
+    },
     "apps": {
       "title": "Usaha ini menerima QRIS lewat {{count}} aplikasi",
       "hint": "Bandingkan hasil dari setiap aplikasi dengan hasil gabungannya. Pilih kotak untuk melihat rinciannya.",

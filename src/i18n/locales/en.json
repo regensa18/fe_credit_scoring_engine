@@ -205,6 +205,39 @@
       "activeDays": "Days with sales",
       "period": "Data period"
     },
+    "area": {
+      "title": "Local context",
+      "trailTitle": "Local context (fictional example)",
+      "hint": "Fictional example: the same shop in two different areas. Compare its fall with the shops around it.",
+      "areas": {
+        "A": {
+          "name": "Area A: the campus moved",
+          "note": "The campus near the shop moved early in the year, so there are fewer customers around."
+        },
+        "B": {
+          "name": "Area B: the campus stayed",
+          "note": "The campus near the shop is still open and the area is as busy as before."
+        }
+      },
+      "shop": "This shop",
+      "around": "Shops nearby",
+      "change": {
+        "down": "Down {{pct}}%",
+        "flat": "Steady",
+        "up": "Up {{pct}}%"
+      },
+      "reading": {
+        "withArea": "The fall is in line with the area.",
+        "ownDecline": "The fall is specific to this business."
+      },
+      "question": {
+        "withArea": "Will this area get busy again, and what is the owner's plan if it does not?",
+        "ownDecline": "What changed at this shop, when the shops nearby did not fall this much?"
+      },
+      "use": "Use for the survey",
+      "used": "Used for the survey",
+      "noScoreChange": "Context does not change the score. Sales still fell, so the ability to repay still needs checking."
+    },
     "apps": {
       "title": "This business takes QRIS through {{count}} apps",
       "hint": "Compare the result of each app with the combined result. Choose a box to see its details.",

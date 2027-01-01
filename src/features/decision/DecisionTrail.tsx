@@ -4,8 +4,10 @@ import { useTranslation } from 'react-i18next'
 import { EngineText } from '@/components/EngineText'
 import { Button } from '@/components/ui/button'
 import { MonthlySalesChart } from '@/features/assessment/MonthlySalesChart'
+import { useAreaText } from '@/features/assessment/useAreaText'
 import { StepNav } from '@/features/wizard/StepNav'
 import type { Assessment, Dataset } from '@/lib/api/types'
+import type { AreaComparison } from '@/lib/areaContext'
 import { findingKeys, risksToExplain } from '@/lib/decision'
 import { formatDate, formatDateTime, formatNumber } from '@/lib/format'
 import { useWizard, type DecisionRecord, type MerchantProfile } from '@/store/wizard'
@@ -15,6 +17,7 @@ interface Props {
   dataset: Dataset
   profile: MerchantProfile
   assessment: Assessment
+  area: AreaComparison | null
   record: DecisionRecord
 }
 
@@ -68,13 +71,14 @@ function Signature({ role, name }: { role: string; name?: string }) {
  * FE-025: "Jejak Keputusan", one sheet with the data, the result, the findings and the
  * recommendation. What is on screen is what prints: a white page in both themes, at most two A4.
  */
-export function DecisionTrail({ dataset, profile, assessment: a, record }: Props) {
+export function DecisionTrail({ dataset, profile, assessment: a, area, record }: Props) {
   const { t, i18n } = useTranslation()
   const { editDecision, reset } = useWizard()
-  const text = useDecisionText(a)
+  const text = useDecisionText(a, area)
+  const areaText = useAreaText()
   const lng = i18n.language
   const s = dataset.summary
-  const risks = record.decision === 'forward' ? risksToExplain(a, record.findings) : []
+  const risks = record.decision === 'forward' ? risksToExplain(a, record.findings, area) : []
   const score = a.score_hold
     ? t('result.held.title', { days: a.score_hold.days_without_sales })
     : a.score === null
@@ -184,9 +188,26 @@ export function DecisionTrail({ dataset, profile, assessment: a, record }: Props
           </Section>
         )}
 
+        {area && (
+          <div className="break-inside-avoid">
+            <Section title={t('result.area.trailTitle')}>
+              <p>
+                <strong>{areaText.name(area)}.</strong> {areaText.note(area)}
+              </p>
+              <p>
+                {t('result.area.shop')}: <strong>{areaText.change(area.shopChange)}</strong>. {t('result.area.around')}:{' '}
+                <strong>{areaText.change(area.areaChange)}</strong>.
+              </p>
+              <p>
+                <strong>{areaText.reading(area)}</strong> {t('result.area.noScoreChange')}
+              </p>
+            </Section>
+          </div>
+        )}
+
         <Section title={t('decision.findings')}>
           <ul className="divide-y">
-            {findingKeys(a).map((key) => {
+            {findingKeys(a, area).map((key) => {
               const f = record.findings[key]
               return (
                 <Item key={key} title={text.title(key)} outcome={text.status(key, f.status)}>

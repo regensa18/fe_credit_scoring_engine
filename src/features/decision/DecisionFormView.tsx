@@ -8,10 +8,11 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { StepNav } from '@/features/wizard/StepNav'
 import type { Assessment } from '@/lib/api/types'
+import type { AreaComparison } from '@/lib/areaContext'
 import { DECISIONS, FINDING_STATUSES, findingKeys, reasonsFor, risksToExplain } from '@/lib/decision'
 import { cn } from '@/lib/utils'
 import { useWizard } from '@/store/wizard'
-import { decisionSchema, emptyDraft, type DecisionDraft, type DecisionForm } from './schema'
+import { decisionSchema, startDraft, type DecisionDraft, type DecisionForm } from './schema'
 import { useDecisionText } from './useDecisionText'
 
 /** A large radio button: the whole box is the target, and the native dot stays visible (FE-008). */
@@ -31,16 +32,16 @@ function Choice({ children, className, ...input }: React.ComponentProps<'input'>
 }
 
 /** FE-025: survey findings, the recommendation, a standard reason, and an explanation when going ahead despite a risk. */
-export function DecisionFormView({ assessment }: { assessment: Assessment }) {
+export function DecisionFormView({ assessment, area }: { assessment: Assessment; area: AreaComparison | null }) {
   const { t } = useTranslation()
   const { decisionDraft, saveDraft, recordDecision, goTo } = useWizard()
-  const text = useDecisionText(assessment)
+  const text = useDecisionText(assessment, area)
   const { register, handleSubmit, control, setValue, getValues, formState } = useForm<DecisionDraft, unknown, DecisionForm>({
-    resolver: zodResolver(decisionSchema(assessment)),
-    defaultValues: decisionDraft ?? emptyDraft(assessment),
+    resolver: zodResolver(decisionSchema(assessment, area)),
+    defaultValues: startDraft(assessment, area, decisionDraft),
   })
   const [decision, findings] = useWatch({ control, name: ['decision', 'findings'] })
-  const risks = risksToExplain(assessment, findings)
+  const risks = risksToExplain(assessment, findings, area)
   const mustExplain = decision === 'forward' && risks.length > 0
   const errors = formState.errors
   const error = (id: string, message?: string) =>
@@ -63,7 +64,7 @@ export function DecisionFormView({ assessment }: { assessment: Assessment }) {
           <CardDescription className="text-base">{t('decision.findingsHint')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          {findingKeys(assessment).map((key) => (
+          {findingKeys(assessment, area).map((key) => (
             <fieldset key={key} className="space-y-3">
               <legend className="text-base">
                 <strong className="block">{text.title(key)}</strong>
@@ -110,7 +111,7 @@ export function DecisionFormView({ assessment }: { assessment: Assessment }) {
           {decision && (
             <fieldset key={decision} className="space-y-2" aria-describedby="reason-error">
               <legend className="mb-2 text-base font-semibold">{t('decision.reason')}</legend>
-              {reasonsFor(decision, assessment, findings).map((r) => (
+              {reasonsFor(decision, assessment, findings, area).map((r) => (
                 <Choice key={r} value={r} {...register('reason')}>
                   {t(`decision.reasons.${r}`)}
                 </Choice>

@@ -1,16 +1,21 @@
 import { useTranslation } from 'react-i18next'
+import { useAreaText } from '@/features/assessment/useAreaText'
 import { useRuleQuestion } from '@/features/assessment/useRuleQuestion'
 import type { Assessment } from '@/lib/api/types'
-import { ON_SITE, type FindingStatus, type Risk } from '@/lib/decision'
+import type { AreaComparison } from '@/lib/areaContext'
+import { isArea, ON_SITE, type FindingStatus, type Risk } from '@/lib/decision'
 
 /** The words for findings and risks, shared by the form and the printed trail. */
-export function useDecisionText(assessment: Assessment) {
+export function useDecisionText(assessment: Assessment, area: AreaComparison | null) {
   const { t } = useTranslation()
   const ruleQuestion = useRuleQuestion(assessment)
-  const title = (key: string) => (key === ON_SITE ? t('decision.onSite.title') : t(`rules.${key}.title`))
+  const areaText = useAreaText()
+  const title = (key: string) =>
+    key === ON_SITE ? t('decision.onSite.title') : isArea(key) ? t('result.area.title') : t(`rules.${key}.title`)
   return {
     title,
-    question: (key: string) => (key === ON_SITE ? t('decision.onSite.check') : ruleQuestion(key)),
+    question: (key: string) =>
+      key === ON_SITE ? t('decision.onSite.check') : isArea(key) && area ? areaText.question(area) : ruleQuestion(key),
     status: (key: string, status: FindingStatus) =>
       t(key === ON_SITE ? `decision.onSite.status.${status}` : `decision.findingStatus.${status}`),
     risk: (r: Risk) =>

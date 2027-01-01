@@ -12,6 +12,8 @@ the engine, and see an explained result. All data is synthetic.
   waterfall.
 - **Several payment apps:** a merchant with two apps shows the result of each app next to the combined
   one (FE-026).
+- **Local context:** the photocopy shop sample is shown in two fictional areas. The area changes the
+  reading and the survey question, never the score (FE-027).
 - **Decision:** step 4 records the survey findings, the officer's recommendation and its reason, and
   requires an explanation when a merchant goes to the committee despite a risk. The result is a
   "Jejak Keputusan" to print or save as a PDF; it is not stored anywhere (FE-025).

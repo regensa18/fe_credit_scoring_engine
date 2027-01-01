@@ -33,6 +33,8 @@ interface WizardState {
   customForm: CustomForm | null
   /** The result the officer took to step 4, so the decision is about exactly what they saw. */
   results: AssessmentSet | null
+  /** The area chosen on the result page; its question joins the survey findings (FE-027). */
+  area: string | null
   decisionDraft: DecisionDraft | null
   decisionRecord: DecisionRecord | null
   goTo: (step: Step) => void
@@ -42,6 +44,8 @@ interface WizardState {
   saveCustomForm: (form: CustomForm) => void
   /** Step 3 -> 4. The decision is always about the combined result (FE-026). */
   startDecision: (results: AssessmentSet) => void
+  /** A saved decision was about another area, so it goes; the draft stays. */
+  chooseArea: (area: string | null) => void
   saveDraft: (draft: DecisionDraft) => void
   recordDecision: (form: DecisionForm) => void
   /** Back to the form, filled in; saving again makes a new trail with its own number. */
@@ -49,7 +53,7 @@ interface WizardState {
   reset: () => void
 }
 
-const noDecision = { results: null, decisionDraft: null, decisionRecord: null }
+const noDecision = { results: null, area: null, decisionDraft: null, decisionRecord: null }
 const initial = { step: 1 as Step, direction: 1 as const, dataset: null, profile: null, customForm: null, ...noDecision }
 
 const sameProfile = (a: MerchantProfile | null, b: MerchantProfile) =>
@@ -65,6 +69,7 @@ export const useWizard = create<WizardState>()((set) => ({
     set((s) => ({ profile, step: 3, direction: 1, ...(sameProfile(s.profile, profile) ? {} : noDecision) })),
   saveCustomForm: (customForm) => set({ customForm }),
   startDecision: (results) => set({ results, step: 4, direction: 1 }),
+  chooseArea: (area) => set({ area, decisionRecord: null }),
   saveDraft: (decisionDraft) => set({ decisionDraft }),
   recordDecision: (form) => {
     const savedAt = new Date()

@@ -7,6 +7,7 @@ import {
   MIN_EXPLANATION,
   reasonsFor,
   risksToExplain,
+  type ChosenArea,
   type DecisionChoice,
 } from '@/lib/decision'
 
@@ -23,7 +24,7 @@ export type DecisionDraft = z.infer<typeof draft>
 export type DecisionForm = DecisionDraft & { decision: DecisionChoice; reason: string }
 
 /** All required fields are checked together, so the officer sees every gap at once. Messages are i18n keys. */
-export const decisionSchema = (assessment: Assessment) =>
+export const decisionSchema = (assessment: Assessment, area: ChosenArea = null) =>
   draft
     .superRefine((v, ctx) => {
       const require = (ok: boolean, field: keyof DecisionDraft, message: string) => {
@@ -31,18 +32,18 @@ export const decisionSchema = (assessment: Assessment) =>
       }
       require(!!v.decision, 'decision', 'decision.errors.decision')
       if (v.decision) {
-        require(reasonsFor(v.decision, assessment, v.findings).includes(v.reason ?? ''), 'reason', 'decision.errors.reason')
-        const risky = v.decision === 'forward' && risksToExplain(assessment, v.findings).length > 0
+        require(reasonsFor(v.decision, assessment, v.findings, area).includes(v.reason ?? ''), 'reason', 'decision.errors.reason')
+        const risky = v.decision === 'forward' && risksToExplain(assessment, v.findings, area).length > 0
         require(!risky || v.explanation.length >= MIN_EXPLANATION, 'explanation', 'decision.errors.explanation')
       }
       require(v.officerName.length > 0, 'officerName', 'merchant.errors.required')
     })
     .transform((v) => v as DecisionForm)
 
-export const emptyDraft = (assessment: Assessment): DecisionDraft => ({
-  findings: Object.fromEntries(findingKeys(assessment).map((k) => [k, { status: 'unchecked', note: '' }])),
-  decision: null,
-  reason: null,
-  explanation: '',
-  officerName: '',
+/** The form to start with: what was filled in before, for the questions that are asked now. */
+export const startDraft = (assessment: Assessment, area: ChosenArea, saved: DecisionDraft | null): DecisionDraft => ({
+  ...(saved ?? { decision: null, reason: null, explanation: '', officerName: '' }),
+  findings: Object.fromEntries(
+    findingKeys(assessment, area).map((k) => [k, saved?.findings[k] ?? { status: 'unchecked', note: '' }]),
+  ),
 })
