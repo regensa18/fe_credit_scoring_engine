@@ -1,7 +1,8 @@
 import { create } from 'zustand'
 import type { CustomForm } from '@/features/dataset/customize/buildBody'
 import type { DecisionDraft, DecisionForm } from '@/features/decision/schema'
-import type { Assessment, Dataset } from '@/lib/api/types'
+import type { Dataset } from '@/lib/api/types'
+import type { AssessmentSet } from '@/lib/apps'
 import { trailNumber } from '@/lib/decision'
 
 export type Step = 1 | 2 | 3 | 4
@@ -31,7 +32,7 @@ interface WizardState {
   /** The last "Atur sendiri" form, so going back to step 1 shows what was filled in. */
   customForm: CustomForm | null
   /** The result the officer took to step 4, so the decision is about exactly what they saw. */
-  assessment: Assessment | null
+  results: AssessmentSet | null
   decisionDraft: DecisionDraft | null
   decisionRecord: DecisionRecord | null
   goTo: (step: Step) => void
@@ -39,8 +40,8 @@ interface WizardState {
   chooseDataset: (dataset: Dataset) => void
   submitProfile: (profile: MerchantProfile) => void
   saveCustomForm: (form: CustomForm) => void
-  /** Step 3 -> 4. */
-  startDecision: (assessment: Assessment) => void
+  /** Step 3 -> 4. The decision is always about the combined result (FE-026). */
+  startDecision: (results: AssessmentSet) => void
   saveDraft: (draft: DecisionDraft) => void
   recordDecision: (form: DecisionForm) => void
   /** Back to the form, filled in; saving again makes a new trail with its own number. */
@@ -48,7 +49,7 @@ interface WizardState {
   reset: () => void
 }
 
-const noDecision = { assessment: null, decisionDraft: null, decisionRecord: null }
+const noDecision = { results: null, decisionDraft: null, decisionRecord: null }
 const initial = { step: 1 as Step, direction: 1 as const, dataset: null, profile: null, customForm: null, ...noDecision }
 
 const sameProfile = (a: MerchantProfile | null, b: MerchantProfile) =>
@@ -63,7 +64,7 @@ export const useWizard = create<WizardState>()((set) => ({
   submitProfile: (profile) =>
     set((s) => ({ profile, step: 3, direction: 1, ...(sameProfile(s.profile, profile) ? {} : noDecision) })),
   saveCustomForm: (customForm) => set({ customForm }),
-  startDecision: (assessment) => set({ assessment, step: 4, direction: 1 }),
+  startDecision: (results) => set({ results, step: 4, direction: 1 }),
   saveDraft: (decisionDraft) => set({ decisionDraft }),
   recordDecision: (form) => {
     const savedAt = new Date()

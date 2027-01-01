@@ -21,6 +21,8 @@ export interface DatasetParams {
   start_date: string
   seed: number | null
   shock: Shock | null
+  /** Customers move from payment app A to B; null or missing = one app. */
+  app_shift?: { start_share_b: number; end_share_b: number } | null
 }
 
 export interface Preset {
@@ -49,7 +51,7 @@ export interface Catalog {
 
 /** POST /datasets/custom. Every `advanced` field is optional; left out = archetype/scale default. */
 export interface CustomDatasetBody {
-  general: Omit<DatasetParams, 'seed'>
+  general: Omit<DatasetParams, 'seed' | 'app_shift'>
   advanced?: {
     seed?: number
     merchant?: { merchant_id?: string; business_name?: string }
@@ -114,6 +116,12 @@ export interface SuggestedProfile {
   location_type: string
 }
 
+export interface DatasetApp {
+  key: string
+  name: string
+  summary: DatasetSummary
+}
+
 export interface Dataset {
   dataset_id: string
   merchant_id: string
@@ -121,6 +129,8 @@ export interface Dataset {
   params: DatasetParams
   expected_decision: ExpectedDecision
   summary: DatasetSummary
+  /** What each payment app sees; empty for one app. Optional: older generators don't send it. */
+  apps?: DatasetApp[]
   suggested_profile: SuggestedProfile
   advanced?: CustomDatasetBody['advanced'] | null
   created_at: string
@@ -183,6 +193,15 @@ export interface Assessment {
   scoring: ScoringConfig & { best_possible: number }
   /** Sales in rupiah counted back from as_of, 30 days as a month; null when not assessed. Optional: older engines don't send it. */
   revenue_facts?: RevenueFacts | null
+  /** The uploaded files (engine TD-024). Optional: older engines read only one file and don't send it. */
+  sources?: SourceFile[]
+}
+
+export interface SourceFile {
+  name: string
+  transactions: number
+  first_date: string
+  last_date: string
 }
 
 export interface ScoreHold {

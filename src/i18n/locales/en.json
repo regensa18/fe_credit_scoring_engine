@@ -40,6 +40,10 @@
       "not_assessed": "Expected: not enough data",
       "unknown": "Expected: unknown"
     },
+    "twoApps": {
+      "name": "Two payment apps",
+      "desc": "Customers move from one QRIS app to the other. Total sales are steady."
+    },
     "shortHistory": {
       "name": "Short history",
       "desc": "Good sales, but only {{months}} months on QRIS."
@@ -59,6 +63,7 @@
       "totalRevenue": "Total sales",
       "avgDaily": "Average sales per open day",
       "download": "Download transaction history",
+      "downloadApp": "{{app}} ({{count}} transactions)",
       "downloadHint": "CSV file, opens in Excel",
       "date": "Date",
       "amount": "Amount",
@@ -200,6 +205,20 @@
       "activeDays": "Days with sales",
       "period": "Data period"
     },
+    "apps": {
+      "title": "This business takes QRIS through {{count}} apps",
+      "hint": "Compare the result of each app with the combined result. Choose a box to see its details.",
+      "combined": "Combined",
+      "verdict": {
+        "eligible": "Eligible",
+        "manual_review": "Needs Checking",
+        "not_eligible": "Not Yet Eligible",
+        "not_assessed": "Not Enough Data"
+      },
+      "moved": "Sales moved from {{from}} to {{to}}. Total sales stayed steady.",
+      "viewingOne": "You are looking at {{app}} only. The decision still uses the combined result.",
+      "viewingCombined": "You are looking at the combined result: the most complete picture of the business."
+    },
     "monthly": {
       "title": "QRIS sales per month",
       "unit": "In millions of rupiah",
@@ -308,6 +327,8 @@
       "committee": "Credit committee",
       "nameAndDate": "Name and date",
       "footer": "Sample data. An officer's recommendation, not the final credit decision.",
+      "sources": "Combined from",
+      "source": "{{name}} ({{transactions}} transactions)",
       "transactions": "QRIS transactions",
       "years": "Years in business",
       "engine": "Number {{number}}. Scoring engine: {{engine}}. Data ID: {{merchant}}."

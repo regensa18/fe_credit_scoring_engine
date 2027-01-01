@@ -565,3 +565,23 @@ with that result, and why.
 **Consequences:** nothing is stored: a reload loses the trail, and the page says so. The number
 (`JK-date-xxxx`) is random and only tells two printed versions apart. A real trail needs accounts,
 storage and a record of the committee's decision.
+
+## FE-026: One merchant, two payment apps
+
+**Context:** a payment app can only score what it sees. The engine can combine several apps (engine
+TD-024), and the demo has to show what that changes.
+
+**Decision:**
+- **`AppSwitch`** on the result page shows each app and "Gabungan" side by side with score, category
+  and data period. Choosing one shows the whole page for it, including its own sales figures. It opens
+  on Gabungan, the real picture of the business.
+- All results are fetched together (`assessDataset`), so switching is instant. For Gabungan the front
+  end sends both exports in one request: the engine does the combining, not the browser.
+- **The decision always uses Gabungan**, whatever box was last open, and the trail lists the apps.
+- "Penjualan berpindah dari App A ke App B" is only shown when the figures say so: one app down, one
+  up, the total within 5% (`salesMoved` in `lib/apps.ts`).
+- Step 2 offers one download per app.
+
+**Consequences:** an engine before TD-024 reads only one of two files without saying so. The page
+notices the missing `sources` and sends the whole history as one file instead. The sample is made to
+show this effect; it is not evidence about real merchants.

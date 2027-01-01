@@ -7,7 +7,7 @@ import { MonthlySalesChart } from '@/features/assessment/MonthlySalesChart'
 import { StepNav } from '@/features/wizard/StepNav'
 import type { Assessment, Dataset } from '@/lib/api/types'
 import { findingKeys, risksToExplain } from '@/lib/decision'
-import { formatDate, formatDateTime } from '@/lib/format'
+import { formatDate, formatDateTime, formatNumber } from '@/lib/format'
 import { useWizard, type DecisionRecord, type MerchantProfile } from '@/store/wizard'
 import { useDecisionText } from './useDecisionText'
 
@@ -141,9 +141,24 @@ export function DecisionTrail({ dataset, profile, assessment: a, record }: Props
               [t('result.score'), score],
               [t('decision.trail.assessedAt'), formatDate(a.as_of, lng)],
               [t('result.facts.period'), `${formatDate(s.period_start, lng)} – ${formatDate(s.period_end, lng)}`],
-              [t('decision.trail.transactions'), s.rows.toLocaleString(lng === 'en' ? 'en-GB' : 'id-ID')],
+              [t('decision.trail.transactions'), formatNumber(s.rows, lng)],
             ]}
           />
+          {a.sources && a.sources.length > 1 && (
+            <p>
+              {t('decision.trail.sources')}:{' '}
+              <strong>
+                {a.sources
+                  .map((f) =>
+                    t('decision.trail.source', {
+                      name: f.name.replace(/\.csv$/i, ''),
+                      transactions: formatNumber(f.transactions, lng),
+                    }),
+                  )
+                  .join(', ')}
+              </strong>
+            </p>
+          )}
           {a.reason && <EngineText id={a.reason} en={a.reason_en} />}
         </Section>
 

@@ -55,7 +55,7 @@ const profile: MerchantProfile = {
 const open = (a: Assessment) => {
   useWizard.getState().chooseDataset(dataset)
   useWizard.getState().submitProfile(profile)
-  useWizard.getState().startDecision(a)
+  useWizard.getState().startDecision({ combined: a, apps: [] })
   render(<DecisionStep />)
 }
 const choose = (name: string) => fireEvent.click(screen.getByRole('radio', { name }))
@@ -136,7 +136,7 @@ describe('decision trail (FE-025)', () => {
   const record = (a: Assessment) => {
     useWizard.getState().chooseDataset(dataset)
     useWizard.getState().submitProfile(profile)
-    useWizard.getState().startDecision(a)
+    useWizard.getState().startDecision({ combined: a, apps: [] })
     const findings = { on_site: { status: 'unchecked' as const, note: '' } } as Record<string, { status: 'unchecked'; note: string }>
     for (const r of a.rules) findings[r.rule] = { status: 'unchecked', note: '' }
     useWizard.getState().recordDecision({ findings, decision: 'postpone', reason: 'resurvey', explanation: '', officerName: 'P' })
@@ -153,6 +153,17 @@ describe('decision trail (FE-025)', () => {
     expect(screen.getByText('Data Belum Cukup')).toBeInTheDocument()
     expect(screen.getByText('Tidak ada skor')).toBeInTheDocument()
     expect(screen.getByText('Riwayat kurang.')).toBeInTheDocument()
+  })
+
+  it('lists the payment apps it is based on (FE-026)', () => {
+    record({
+      ...declining,
+      sources: [
+        { name: 'App A.csv', transactions: 5451, first_date: '2025-01-01', last_date: '2025-12-31' },
+        { name: 'App B.csv', transactions: 4811, first_date: '2025-01-01', last_date: '2025-12-31' },
+      ],
+    })
+    expect(screen.getByText('App A (5.451 transaksi), App B (4.811 transaksi)')).toBeInTheDocument()
   })
 
   it('follows the page language', async () => {
@@ -183,11 +194,11 @@ describe('decision trail (FE-025)', () => {
   it('is dropped with a new dataset or a changed profile, and kept when nothing changed', () => {
     record(declining)
     useWizard.getState().submitProfile({ ...profile })
-    expect(useWizard.getState().assessment).toBe(declining)
+    expect(useWizard.getState().results?.combined).toBe(declining)
     useWizard.getState().submitProfile({ ...profile, city: 'Bantul' })
-    expect(useWizard.getState()).toMatchObject({ assessment: null, decisionDraft: null, decisionRecord: null })
-    useWizard.getState().startDecision(declining)
+    expect(useWizard.getState()).toMatchObject({ results: null, decisionDraft: null, decisionRecord: null })
+    useWizard.getState().startDecision({ combined: declining, apps: [] })
     useWizard.getState().chooseDataset(dataset)
-    expect(useWizard.getState().assessment).toBeNull()
+    expect(useWizard.getState().results).toBeNull()
   })
 })

@@ -36,7 +36,7 @@ export function MonthlySalesChart({ months }: { months: MonthlyRevenue[] }) {
         <CardTitle className="text-lg">{t('result.monthly.title')}</CardTitle>
         <CardDescription className="text-base">{t('result.monthly.unit')}</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 print:space-y-1">
         <div aria-hidden className="flex">
           {months.map((m, i) => (
             <div key={m.month} className="group relative min-w-0 flex-1" data-month={m.month}>

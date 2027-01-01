@@ -40,6 +40,10 @@
       "not_assessed": "Perkiraan: data belum cukup",
       "unknown": "Perkiraan: belum diketahui"
     },
+    "twoApps": {
+      "name": "Dua aplikasi pembayaran",
+      "desc": "Pelanggan berpindah dari satu aplikasi QRIS ke yang lain. Total penjualan stabil."
+    },
     "shortHistory": {
       "name": "Riwayat masih pendek",
       "desc": "Penjualan baik, tetapi baru {{months}} bulan memakai QRIS."
@@ -59,6 +63,7 @@
       "totalRevenue": "Total omzet",
       "avgDaily": "Rata-rata omzet per hari buka",
       "download": "Unduh riwayat transaksi",
+      "downloadApp": "{{app}} ({{count}} transaksi)",
       "downloadHint": "File CSV, bisa dibuka dengan Excel",
       "date": "Tanggal",
       "amount": "Nominal",
@@ -200,6 +205,20 @@
       "activeDays": "Hari ada penjualan",
       "period": "Periode data"
     },
+    "apps": {
+      "title": "Usaha ini menerima QRIS lewat {{count}} aplikasi",
+      "hint": "Bandingkan hasil dari setiap aplikasi dengan hasil gabungannya. Pilih kotak untuk melihat rinciannya.",
+      "combined": "Gabungan",
+      "verdict": {
+        "eligible": "Layak",
+        "manual_review": "Perlu Dicek",
+        "not_eligible": "Belum Layak",
+        "not_assessed": "Data Belum Cukup"
+      },
+      "moved": "Penjualan berpindah dari {{from}} ke {{to}}. Total penjualan tetap stabil.",
+      "viewingOne": "Anda sedang melihat data {{app}} saja. Keputusan tetap memakai hasil gabungan.",
+      "viewingCombined": "Anda sedang melihat hasil gabungan: gambaran usaha yang paling lengkap."
+    },
     "monthly": {
       "title": "Omzet QRIS per bulan",
       "unit": "Dalam juta rupiah",
@@ -308,6 +327,8 @@
       "committee": "Komite kredit",
       "nameAndDate": "Nama dan tanggal",
       "footer": "Data contoh. Rekomendasi petugas, bukan keputusan kredit akhir.",
+      "sources": "Gabungan dari",
+      "source": "{{name}} ({{transactions}} transaksi)",
       "transactions": "Transaksi QRIS",
       "years": "Lama usaha (tahun)",
       "engine": "Nomor {{number}}. Mesin penilaian: {{engine}}. ID data: {{merchant}}."
