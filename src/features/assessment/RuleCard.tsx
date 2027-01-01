@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, CircleCheck, CircleMinus, CircleX, ShieldAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { EngineText } from '@/components/EngineText'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { Audience, RuleOutcome } from '@/lib/api/types'
@@ -12,12 +13,20 @@ import { STATUS } from './status'
  * and the engine's own explanation for the chosen reader (FE-007, FE-012, FE-017). This list is
  * also the table view of the charts.
  */
-export function RuleCard({ rule, audience = 'loan_officer' }: { rule: RuleOutcome; audience?: Audience }) {
+export function RuleCard({
+  rule,
+  audience = 'loan_officer',
+  scoreHeld = false,
+}: {
+  rule: RuleOutcome
+  audience?: Audience
+  scoreHeld?: boolean
+}) {
   const { t } = useTranslation()
   const status = !rule.applicable ? 'notApplicable' : rule.passed ? 'passed' : 'failed'
   const Icon = { passed: CircleCheck, failed: CircleX, notApplicable: CircleMinus }[status]
   const iconColor = { passed: STATUS.good, failed: STATUS.critical, notApplicable: undefined }[status]
-  const effect = effectOf(rule)
+  const effect = effectOf(rule, scoreHeld)
   const EffectIcon = effect === 'up' ? ArrowUp : effect === 'down' ? ArrowDown : null
   const aspect = RULE_ASPECT[rule.rule]
 
@@ -64,10 +73,7 @@ export function RuleCard({ rule, audience = 'loan_officer' }: { rule: RuleOutcom
         </p>
         <div className="rounded-lg bg-muted/50 p-3">
           <p className="text-sm text-muted-foreground">{t('result.engineNote')}</p>
-          {/* The engine's own explanation, always in Bahasa Indonesia (FE-005). */}
-          <p lang="id" className="text-base">
-            {rule.explanation[audience]}
-          </p>
+          <EngineText id={rule.explanation[audience]} en={rule.explanation_en?.[audience]} className="text-base" />
         </div>
       </CardContent>
     </Card>

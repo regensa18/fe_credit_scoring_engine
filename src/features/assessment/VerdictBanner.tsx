@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { EngineText } from '@/components/EngineText'
 import type { Assessment } from '@/lib/api/types'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -16,12 +17,8 @@ export function VerdictBanner({ assessment, businessName }: { assessment: Assess
         <p className="text-sm font-medium opacity-80">{businessName}</p>
         <p className="text-2xl leading-tight font-bold sm:text-3xl">{t(`result.verdict.${assessment.decision}`)}</p>
         <p className="text-lg">{t(`result.verdictDesc.${assessment.decision}`)}</p>
-        {/* The engine's reason for not_assessed, always in Bahasa Indonesia (FE-005). */}
-        {assessment.reason && (
-          <p lang="id" className="text-base">
-            {assessment.reason}
-          </p>
-        )}
+        {/* The engine's reason for not_assessed. */}
+        {assessment.reason && <EngineText id={assessment.reason} en={assessment.reason_en} className="text-base" />}
         <p className="text-sm opacity-80">{t('result.assessedAs', { date: formatDate(assessment.as_of, i18n.language) })}</p>
         <p className="font-mono text-xs break-all opacity-70">{assessment.merchant_id}</p>
       </div>

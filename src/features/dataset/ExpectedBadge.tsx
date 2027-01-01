@@ -3,13 +3,14 @@ import { Badge } from '@/components/ui/badge'
 import type { Decision, ExpectedDecision } from '@/lib/api/types'
 import { DECISION_STYLE } from '@/features/assessment/status'
 
-const KNOWN: ExpectedDecision[] = ['eligible', 'manual_review', 'not_eligible', 'unknown']
+const KNOWN: ExpectedDecision[] = ['eligible', 'manual_review', 'not_eligible', 'not_assessed', 'unknown']
 
-/** The decision 'unknown' shares the "not assessed" look: a grey circle with a question mark. */
+/** 'unknown' shares the "not assessed" look: a grey circle with a question mark. */
 const STYLE_OF: Record<ExpectedDecision, Decision> = {
   eligible: 'eligible',
   manual_review: 'manual_review',
   not_eligible: 'not_eligible',
+  not_assessed: 'not_assessed',
   unknown: 'not_assessed',
 }
 

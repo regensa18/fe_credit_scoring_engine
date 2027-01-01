@@ -90,6 +90,8 @@
     --status-warning: #fbb315;
     --status-critical: #dc3c3d;
     --status-track: #efefef;
+    /* Columns of the monthly sales chart (dataviz reference palette, slot 1). */
+    --series-sales: #257de0;
 }
 
 .dark {
@@ -129,6 +131,7 @@
     --status-warning: #fbb315;
     --status-critical: #ef5a5b;
     --status-track: oklch(0.32 0 0);
+    --series-sales: #338ced;
 }
 
 @layer base {

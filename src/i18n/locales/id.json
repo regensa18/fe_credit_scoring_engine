@@ -27,7 +27,8 @@
     "subtitle": "Setiap kartu adalah contoh pedagang dengan pola penjualan yang berbeda. Pilih satu, lalu tekan \"Lanjut\".",
     "groups": {
       "standard": "Pola penjualan",
-      "with_shock": "Pernah tutup sementara"
+      "with_shock": "Pernah tutup sementara",
+      "data_coverage": "Kelengkapan data"
     },
     "generating": "Menyiapkan data…",
     "selected": "Dipilih",
@@ -35,7 +36,12 @@
       "eligible": "Perkiraan: layak",
       "manual_review": "Perkiraan: perlu dicek",
       "not_eligible": "Perkiraan: belum layak",
+      "not_assessed": "Perkiraan: data belum cukup",
       "unknown": "Perkiraan: belum diketahui"
+    },
+    "shortHistory": {
+      "name": "Riwayat masih pendek",
+      "desc": "Penjualan baik, tetapi baru {{months}} bulan memakai QRIS."
     },
     "closure": "Tutup {{days}} hari sejak {{date}}",
     "recovery": {
@@ -150,6 +156,10 @@
     },
     "assessedAs": "Dinilai per {{date}}",
     "blockedBy": "Syarat wajib belum terpenuhi: {{rules}}. Usaha ini belum bisa masuk kategori Layak, berapa pun skornya.",
+    "held": {
+      "title": "Skor ditahan: tidak ada transaksi {{days}} hari",
+      "desc": "Skor dari masa sebelum penjualan berhenti tidak menggambarkan kondisi usaha sekarang. Pastikan dulu apakah usaha masih berjalan."
+    },
     "score": "Skor",
     "scoreOutOf": "dari {{max}}",
     "gaugeLabel": "Skor {{score}} dari {{max}}, masuk zona {{zone}}",
@@ -189,6 +199,15 @@
       "activeDays": "Hari ada penjualan",
       "period": "Periode data"
     },
+    "monthly": {
+      "title": "Omzet QRIS per bulan",
+      "unit": "Dalam juta rupiah",
+      "empty": "Tidak ada penjualan: {{months}}",
+      "partial": "Belum sebulan penuh (warna lebih muda): {{months}}",
+      "showTable": "Lihat angka per bulan",
+      "month": "Bulan",
+      "sales": "Omzet"
+    },
     "rules": "Rincian pemeriksaan",
     "status": {
       "passed": "Baik",
@@ -199,6 +218,7 @@
       "up": "Menaikkan skor",
       "down": "Menurunkan skor",
       "none": "Tidak memengaruhi skor",
+      "held": "Skor ditahan, tidak dihitung",
       "notApplicable": "Tidak dinilai untuk usaha ini",
       "required": "Syarat wajib: tidak menambah skor, tetapi jika tidak terpenuhi usaha belum bisa masuk kategori Layak"
     },
@@ -238,7 +258,8 @@
     "structural_irregularity_handling": {
       "title": "Rutin berjualan",
       "summary": "Apakah usaha jarang libur tanpa alasan yang jelas?",
-      "check": "Tanyakan kenapa ada banyak hari tanpa penjualan. Apakah usaha buka setiap hari?"
+      "check": "Tanyakan kenapa ada banyak hari tanpa penjualan. Apakah usaha buka setiap hari?",
+      "checkStopped": "Kenapa tidak ada penjualan sejak {{date}}?"
     },
     "recent_activity": {
       "title": "Masih aktif berjualan",

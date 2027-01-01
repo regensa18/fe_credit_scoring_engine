@@ -497,3 +497,47 @@ about Rp 4.5 million). "Menahan persetujuan" suggested the system approves loans
 **Consequences:** the FE needs the engine from TD-020 for the recent figures; with an older
 engine it still works, without them. "30 days" and "3 months" are counted back from the
 assessment date, so they include any days without sales at the end.
+
+## FE-022: No number for a business that has stopped selling
+
+**Context:** the closed warung showed 70 while the open photocopy shop showed 55, and its page
+disagreed with itself (sales "Baik" beside a 92% fall). The engine now holds the score of a
+business that stopped selling and sends `score_hold` (engine TD-021).
+
+**Decision:**
+- **`ScoreHeldCard` replaces the gauge and the waterfall:** "Skor ditahan: tidak ada transaksi 82
+  hari", and why an old score would not help.
+- **The survey question names the date:** "Kenapa tidak ada penjualan sejak 11 Oktober?". The
+  general question stays for businesses with scattered days without sales. The year is shown only
+  when it differs from the assessment year.
+- **Rule cards say "Skor ditahan, tidak dihitung"** instead of "Menaikkan / Menurunkan skor".
+
+**Consequences:** `score_hold` is optional, so the page still works with an older engine. Deploy the
+engine first: an older page with the new engine shows no gauge and no explanation for it.
+
+## FE-023: The engine's texts follow the language switch
+
+**Context:** in English mode the summary, the rule explanations and the not-assessed reason were
+still in Bahasa Indonesia (FE-005, FE-017).
+
+**Decision:** the engine now sends each text in English too (`explanation_en`, `summary_en`,
+`reason_en`; engine TD-022). `EngineText` shows the version for the page language and sets `lang`.
+This replaces the "engine texts stay in Bahasa Indonesia" part of FE-005 and FE-017.
+
+**Consequences:** switching language needs no new request. With an older engine, English mode still
+shows the Indonesian text.
+
+## FE-024: Sales per month, and a sample without enough data
+
+**Context:** the fall in sales was only written in words and averages, and no sample showed what
+happens when there is too little data to score.
+
+**Decision:**
+- **`MonthlySalesChart`** shows the engine's `revenue_facts.monthly` (engine TD-023) right after the
+  next steps. It uses plain HTML columns in one colour, which print as they look, and a table with the
+  exact amounts. Months without sales are named under the chart, and a month the data covers only
+  partly is lighter, so neither is mistaken for the other.
+- **A "Kelengkapan data" group** on step 1 with a warung that has 4 months of history. Its card says
+  "Perkiraan: data belum cukup" and describes the data, not the sales pattern.
+
+**Consequences:** with an older engine or generator the chart or the group is simply not shown.

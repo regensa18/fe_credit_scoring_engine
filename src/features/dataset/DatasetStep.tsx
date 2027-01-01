@@ -10,8 +10,9 @@ import { useWizard } from '@/store/wizard'
 import { CustomizePanel } from './customize/CustomizePanel'
 import { DEFAULT_FORM } from './customize/buildBody'
 import { PresetCard } from './PresetCard'
+import { presetText } from './presetText'
 
-const GROUPS: Preset['group'][] = ['standard', 'with_shock']
+const GROUPS: Preset['group'][] = ['standard', 'with_shock', 'data_coverage']
 /** Selection id of the "Atur sendiri" card. */
 const CUSTOM = 'custom'
 const CUSTOM_FORM_ID = 'customize-form'
@@ -61,8 +62,9 @@ export function DatasetStep() {
         <ErrorPanel error={presets.error} service="generator" onRetry={() => presets.refetch()} />
       )}
 
+      {/* An older generator may not have every group. */}
       {presets.data &&
-        GROUPS.map((group) => (
+        GROUPS.filter((group) => presets.data.some((p) => p.group === group)).map((group) => (
           <div key={group} className="space-y-3">
             <h3 className="text-lg font-semibold">{t(`dataset.groups.${group}`)}</h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -112,7 +114,7 @@ export function DatasetStep() {
             <>
               <span className="text-muted-foreground">{t('dataset.selectedLabel')} </span>
               <strong>
-                {t(`archetypes.${selected.params.archetype}.name`)} ·{' '}
+                {t(presetText(selected).name)} ·{' '}
                 {businessLabel(selected.params.business_type)}
               </strong>
             </>

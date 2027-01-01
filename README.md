@@ -8,12 +8,12 @@ the engine, and see an explained result. All data is synthetic.
 **Status:** works end to end, worded for a rural bank (BPR) loan officer, on desktop and phones.
 
 - **Data:** preset merchants, or your own through the "Atur sendiri" form (FE-015).
-- **Result page:** the verdict, next steps for the field survey, a score gauge and a score
+- **Result page:** the verdict, next steps for the field survey, sales per month (FE-024), a score gauge and a score
   waterfall.
 - **Two readers:** a switch shows the engine's summary and explanations for the loan officer
   ("Petugas") or in plain words for the business owner ("Pelaku usaha") (FE-017).
 - **Display:** Bahasa Indonesia or English, light or dark (FE-005, FE-016). The engine's own
-  texts are always in Bahasa Indonesia.
+  texts follow the chosen language (FE-023).
 
 The FE-numbers refer to [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md).
 

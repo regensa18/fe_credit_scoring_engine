@@ -1,5 +1,6 @@
 import { MessageSquareText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { EngineText } from '@/components/EngineText'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { Assessment, Audience } from '@/lib/api/types'
 
@@ -18,10 +19,7 @@ export function SummaryPanel({ assessment, audience }: { assessment: Assessment;
         )}
       </CardHeader>
       <CardContent>
-        {/* Written by the engine, always in Bahasa Indonesia (FE-005). */}
-        <p lang="id" className="text-lg">
-          {assessment.summary[audience]}
-        </p>
+        <EngineText id={assessment.summary[audience]} en={assessment.summary_en?.[audience]} className="text-lg" />
       </CardContent>
     </Card>
   )

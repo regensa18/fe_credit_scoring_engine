@@ -9,10 +9,12 @@ import { cn } from '@/lib/utils'
 import { useWizard } from '@/store/wizard'
 import { AudienceToggle } from './AudienceToggle'
 import { BusinessFacts } from './BusinessFacts'
+import { MonthlySalesChart } from './MonthlySalesChart'
 import { NextSteps } from './NextSteps'
 import { RuleCard } from './RuleCard'
 import { RunningScreen } from './RunningScreen'
 import { ScoreGauge } from './ScoreGauge'
+import { ScoreHeldCard } from './ScoreHeldCard'
 import { ScoreWaterfall } from './ScoreWaterfall'
 import { SummaryPanel } from './SummaryPanel'
 import { useAssessment } from './useAssessment'
@@ -29,7 +31,7 @@ function Reveal({ order, className, children }: { order: number; className?: str
 
 /**
  * Result page, in the order an officer needs it (FE-012): the verdict, what to do next, why
- * (gauge and waterfall), the business in rupiah, then each check in detail.
+ * (sales per month, gauge and waterfall), the business in rupiah, then each check in detail.
  * The engine's texts can be read as the loan officer's or the merchant's version (FE-017).
  */
 export function ResultStep() {
@@ -67,6 +69,16 @@ export function ResultStep() {
           <Reveal order={1}>
             <NextSteps assessment={assessment.data} />
           </Reveal>
+          {assessment.data.revenue_facts?.monthly && (
+            <Reveal order={2}>
+              <MonthlySalesChart months={assessment.data.revenue_facts.monthly} />
+            </Reveal>
+          )}
+          {assessment.data.score_hold && (
+            <Reveal order={2}>
+              <ScoreHeldCard hold={assessment.data.score_hold} />
+            </Reveal>
+          )}
           {assessment.data.score !== null && (
             <Reveal order={2} className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <ScoreGauge assessment={assessment.data} />
@@ -81,7 +93,7 @@ export function ResultStep() {
               <h3 className="text-xl font-semibold">{t('result.rules')}</h3>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {assessment.data.rules.map((r) => (
-                  <RuleCard key={r.rule} rule={r} audience={audience} />
+                  <RuleCard key={r.rule} rule={r} audience={audience} scoreHeld={!!assessment.data.score_hold} />
                 ))}
               </div>
             </Reveal>

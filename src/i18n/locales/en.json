@@ -27,7 +27,8 @@
     "subtitle": "Each card is a sample seller with a different sales pattern. Pick one, then press \"Next\".",
     "groups": {
       "standard": "Sales patterns",
-      "with_shock": "Closed for a while"
+      "with_shock": "Closed for a while",
+      "data_coverage": "Amount of data"
     },
     "generating": "Preparing data…",
     "selected": "Selected",
@@ -35,7 +36,12 @@
       "eligible": "Expected: eligible",
       "manual_review": "Expected: needs checking",
       "not_eligible": "Expected: not yet eligible",
+      "not_assessed": "Expected: not enough data",
       "unknown": "Expected: unknown"
+    },
+    "shortHistory": {
+      "name": "Short history",
+      "desc": "Good sales, but only {{months}} months on QRIS."
     },
     "closure": "Closed {{days}} days from {{date}}",
     "recovery": {
@@ -150,6 +156,10 @@
     },
     "assessedAs": "Assessed as of {{date}}",
     "blockedBy": "A required check is not met: {{rules}}. The business can't be in the Eligible category, whatever the score.",
+    "held": {
+      "title": "Score on hold: no transactions for {{days}} days",
+      "desc": "A score from before sales stopped does not describe the business today. First confirm whether it is still running."
+    },
     "score": "Score",
     "scoreOutOf": "out of {{max}}",
     "gaugeLabel": "Score {{score}} out of {{max}}, in the {{zone}} zone",
@@ -189,6 +199,15 @@
       "activeDays": "Days with sales",
       "period": "Data period"
     },
+    "monthly": {
+      "title": "QRIS sales per month",
+      "unit": "In millions of rupiah",
+      "empty": "No sales: {{months}}",
+      "partial": "Not a full month (lighter colour): {{months}}",
+      "showTable": "See the monthly figures",
+      "month": "Month",
+      "sales": "Sales"
+    },
     "rules": "Check details",
     "status": {
       "passed": "Good",
@@ -199,6 +218,7 @@
       "up": "Raises the score",
       "down": "Lowers the score",
       "none": "Does not affect the score",
+      "held": "Score on hold, not counted",
       "notApplicable": "Not assessed for this business",
       "required": "Required check: adds no points, but if not met the business can't be in the Eligible category"
     },
@@ -238,7 +258,8 @@
     "structural_irregularity_handling": {
       "title": "Sells regularly",
       "summary": "Does the business rarely close without a clear reason?",
-      "check": "Ask why there are many days without sales. Is the business open every day?"
+      "check": "Ask why there are many days without sales. Is the business open every day?",
+      "checkStopped": "Why have there been no sales since {{date}}?"
     },
     "recent_activity": {
       "title": "Still trading",
